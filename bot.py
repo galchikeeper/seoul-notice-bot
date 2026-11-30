@@ -14,6 +14,7 @@ from pathlib import Path
 
 import sources as S
 import myhome as MH
+import extra_sources as XS
 import elyes_ocr as OCR
 import eligibility as ELIG
 from pdfparse import fetch_types, type_lines, fmt_num
@@ -49,6 +50,8 @@ DEFAULT_STATE = {
     "soco_last_board_id": 6645,
     "hillstate_count": 28,
     "spacereits": {k: "" for k in S.SPACEREITS},
+    "applyhome_seen": [],   # 청약홈·GH 직접 수집 — 빈 목록으로 시작해 지금 접수 중인 공고도 처음에 알린다
+    "gh_seen": [],
     "apply_hold": [],    # 신청 시작 전이라 카드를 미룬 공고(시작 시각 뒤 실행에서 발송)
     "tracking": [],      # 접수 진행 중인 공고 — 신규가 아니어도 마감을 계속 본다
     "checked": "",
@@ -337,9 +340,39 @@ def collect(state: dict, today: dt.date):
     else:
         print("myhome: MYHOME_API_KEY 없음 — 건너뜀")
 
+    # (G) 청약홈·GH 직접 수집 — 마이홈에 안 올라오는 공고(2026-11-30: 의왕 백운밸리 리젠시빌 란트·안양냉천 행복주택 누락)
+    for label, key, fetch, src in (("청약홈", "applyhome_seen", XS.fetch_applyhome, "applyhome"),
+                                    ("GH", "gh_seen", XS.fetch_gh, "gh")):
+        mk = lambda x, src=src: extra_notice(src, x, today)
+        try:
+            rows = fetch(today)
+            board(label, key, [{**x, "mine": True} for x in rows], mk)
+            cur = {n.get("board_id") for n in news}
+            for x in rows:                              # 접수 중인 동안은 마감 추적에 올린다(마감 당일 카드)
+                nn = mk(x)
+                if x.get("end") and nn["board_id"] not in cur and (nn.get("days_left") or 0) >= 0:
+                    open_now.append(nn)
+        except Exception as e:
+            errors.append(f"{label} 확인 실패: {type(e).__name__}")
+
     news = dedupe(news, state)
     news.sort(key=priority)
     return news, errors, open_now
+
+
+def extra_notice(src: str, x: dict, today: dt.date) -> dict:
+    """청약홈(src=applyhome)·GH(src=gh) 항목 → 공고 1건. 마감은 날짜만(시각 모름). 조건표가 없어 카드 관문이 '공고문 확인'으로 보낸다."""
+    end = x.get("end") or ""
+    left = S.dday_days(end, today) if end else None
+    kicker = "청약홈" if src == "applyhome" else "GH"
+    title = x["title"]
+    region = (x.get("region") or "") + (" " + "·".join(x["cities"]) if x.get("cities") else "")
+    return {"board_id": f"{src}:{x['id']}", "source": src, "title": f"{kicker} — {title}", "name": title[:40],
+            "raw_title": title, "kicker": f"{kicker} {x.get('kind') or '모집공고'}".strip(), "addr": region.strip(),
+            "deadline": end or "공고문 확인", "days_left": left,
+            "dday": ("D-DAY" if left == 0 else f"D-{left}") if left is not None else "",
+            "urgent": left is not None and 0 <= left <= URGENT_DAYS,
+            "is_recruit": True, "types": [], "url": x["url"], "apply_url": x["url"], "site": "", "pdf": None}
 
 
 def myhome_notice(x: dict) -> dict:

@@ -146,8 +146,34 @@ def notices(items: list[dict], today: dt.date, log=print) -> list[dict]:
             "suplyTyNm": str(x0.get("suplyTyNm") or ""), "region": f"{x0.get('brtcNm') or ''} {x0.get('signguNm') or ''}".strip(),
             "deadline": end.isoformat() if end else "", "days_left": left,
             "url": str(x0.get("pcUrl") or x0.get("url") or "https://www.myhome.go.kr"), "types": types})
+    out = _merge_same_title(out, log)
     log(f"myhome: 공고 {len(out)}건(범위 안) · 범위 밖 제외 {outside}건 · 지역 확인 불가 {unknown}건")
     return out
+
+
+def _title_key(t: str) -> str:
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", re.sub(r"^\s*\[?\s*정정\s*공고\s*\]?", "", t or "").replace("공고문", "공고"))
+
+
+def _merge_same_title(out: list[dict], log=print) -> list[dict]:
+    """같은 제목의 일반공고·정정공고는 번호가 달라도 한 건으로 합친다(2026-11-30: 삼전·강동천호·수서 행복주택 카드가 2번 나감).
+    번호가 큰(나중에 올라온) 쪽을 남기고, 단지 유형은 합친다. 접수 마감은 더 늦은 쪽."""
+    best: dict[str, dict] = {}
+    for x in out:
+        k = _title_key(x["title"])
+        if len(k) < 10 or k not in best:
+            best[k + ("" if len(k) >= 10 else "|" + x["id"])] = x
+            continue
+        cur = best[k]
+        keep, drop = (x, cur) if str(x["id"]).isdigit() and str(cur["id"]).isdigit() and int(x["id"]) > int(cur["id"]) else (cur, x)
+        for t in drop["types"]:
+            if t not in keep["types"]:
+                keep["types"].append(t)
+        if (drop.get("deadline") or "") > (keep.get("deadline") or ""):
+            keep["deadline"], keep["days_left"] = drop["deadline"], drop["days_left"]
+        log(f"myhome: 같은 제목 합침 — {keep['title'][:30]} ({drop['id']}→{keep['id']})")
+        best[k] = keep
+    return list(best.values())
 
 
 def fetch_notices(today: dt.date, log=print) -> list[dict]:

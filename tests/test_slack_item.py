@@ -125,6 +125,7 @@ class Hold(unittest.TestCase):
                "apply_start": start, "url": "u", "addr": "", "pdf": None}
         with mock.patch.object(S, "fetch_soco", return_value=[dict(row)]), \
              mock.patch.object(S, "fetch_hillstate", side_effect=Exception("x")), \
+             mock.patch("extra_sources.fetch_applyhome", return_value=[]), mock.patch("extra_sources.fetch_gh", return_value=[]), \
              mock.patch.object(bot, "_not_started", side_effect=lambda s, t: s == "12/30(수) 00:00"):
             return bot.collect(state, dt.date(2026, 11, 27))
 

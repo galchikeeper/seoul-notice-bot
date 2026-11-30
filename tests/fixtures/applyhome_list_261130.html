@@ -1,0 +1,2707 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1, maximum-scale=1" />
+	<meta name="format-detection" content="telephone=no" />
+	<link rel="icon" type="image/ico" href="https://static.applyhome.co.kr/images/kabhom/common/favicon.ico" />
+	<link rel="apple-touch-icon" href="https://static.applyhome.co.kr/images/kabhom/common/phone.png"/>
+	<link rel="shortcut icon" href="https://static.applyhome.co.kr/images/kabhom/common/phone.png"/> 
+	
+	<link rel="stylesheet" type="text/css" href="/css/kabhom/main/leftSubMenu.css"/>
+	<link rel="stylesheet" type="text/css" href="/css/kabhom/main/hom.css"/>	
+	<link rel="stylesheet" type="text/css" href="/css/kabhom/main/scrap/virtual.css"/>
+	
+	
+	
+	<!-- 배너 슬라이드 추가링크 -->
+	<!-- <link rel="stylesheet" href="/css/kabhom/main/vendors/swiper.min.css">
+    <script src="/js/kabhom/plugin/swiper.min.js"></script> -->
+   
+	<title>청약홈 | APT분양정보</title>
+	
+	<script src="https://static.applyhome.co.kr/js/kabhom/plugin/jquery.3.7.0.min.js"></script>
+	<script src="https://static.applyhome.co.kr/js/kabhom/plugin/jquery-ui.min.js"></script>
+	<script src="/js/kabhom/main/site.js"></script>
+	
+	<!-- 성능제어 Netfunnel, 키보드보안 -->
+	<script src="/js/kabhom/com/com.js"></script>
+	
+	<!-- 성능제어 Netfunnel -->
+	<script src="https://static.applyhome.co.kr/netfunnel/netfunnel.js"></script>
+	<script src="https://static.applyhome.co.kr/netfunnel/netfunnel_skin.js"></script>
+	
+	<script>
+	document.domain = "applyhome.co.kr";
+	
+	window.onpageshow = function(event) {
+		if(event.persisted) {
+			
+			window.location.reload(true);
+		}
+	}
+	$(document).ready(function() {
+		if(gfn_isMobile()) {
+			$('#divTab').css("display","none");
+		}
+		
+		var gnbTree = $("#gnbTree > li > button");
+		$(gnbTree).on("click", function() {
+				 $(this).parents("li").siblings("li").children("ul").slideUp();
+				 $(this).parents("li").siblings("li").children("button").removeClass("on");
+				 $(this).siblings("ul").slideToggle();
+				 $(this).addClass("on");
+		 });
+	});
+	
+		
+		var strPopupYn = 'N';
+		
+		
+		if(window.name == "iframeDialog" && strPopupYn == 'Y')
+		{
+			parent.document.location.href = "/co/coz/selectComplexLoginView.do";
+		}
+
+		$(function(){
+			 
+			 /**
+			 * Description	: 상단 lnb_wrap setting
+			 */
+			$navi = $("#naviUl li").last();
+			var umid = $navi.data("umid");
+			if(umid != null) {
+				$navi.append($("#menu"+umid).next("ul").clone());
+				$navi.find('a').removeAttr('id');
+			}
+			
+			
+			var strMenuId = "menu" + $("#naviUl li").eq(1).data('mid');
+			$('#gnb #' + strMenuId).addClass('lnb_active');
+			
+			
+			
+			
+			if(gfn_getCookie("COA01M04_POPUP02") == "Y")
+			{
+			    $("#snb .info-wrap").addClass("hide");
+			}
+		});
+		
+	// Form input을 name=value 형식의 object로 변환	
+	$.fn.formToObject = function() {
+		var obj = null;
+		try {
+			if (this[0].tagName && this[0].tagName.toUpperCase() == "FORM") {
+				var arr = this.serializeArray();
+				if(arr) {
+					obj = {};
+					$.each(arr, function(){
+						obj[this.name] = this.value;
+					})
+				}
+			}
+		} catch (e) {
+			alert(e.message);
+		} finally {
+			return obj;
+		}
+	};
+	
+	function formToString(form) {
+		var formData = new FormData($form);
+		
+		var object = {};
+		formData.forEach(function(value, key){
+		    object[key] = value;
+		});
+		var json = JSON.stringify(object);
+	}
+	
+	function fn_openPopup(url, title) {
+//	    if(gfn_isMobile() == false) {
+	        window.open(url, title);
+//	    }
+	}
+	
+	//팝업창에서 excepion 화면 닫기
+	function fn_closeKabExceptionDialog(){
+    	$(".ui-dialog").remove();
+    }
+	
+	</script>
+</head>
+<body>
+<div id="wrap">
+	<a href="#gnb" class="skip-link">주메뉴 바로가기</a>
+	<a href="#subContent" class="skip-link">본문 바로가기</a>	
+	<div id="snb">
+		<div class="info-wrap">
+			<div>
+				<p><span>청약문의 1644-7445</span>(월~금 09:00~17:30)</p>
+				<button class="btn-close txt-indent color-wh">닫기</button>
+			</div>
+		</div>
+		<div id="header">
+			<div class="my-area">
+				<h1><a href="javascript:$net.href('/co/coa/selectMainView.do');" class="txt-indent">청약HOME</a></h1>
+				<div>
+					
+						<button type="button" class="btn-search txt-indent">검색</button>
+					
+					<button type="button" class="btn-menu txt-indent">메인 메뉴</button>
+				</div>
+			</div>
+			
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	
+			<div class="search-area">
+				<div class="search-wrap">
+					<div class="search-btn"><button type="button" class="btn-close txt-indent">닫기</button></div>
+					<div class="search-box">
+						<form name="konanSearchform" id="konanSearchform" action="" method="POST"></form>
+						<input type="search" id="mainSchTxt" name="mainSchTxt" placeholder="검색어 입력" autocomplete="off" />
+						<!-- <button type="button" class="btn-search-delete txt-indent">삭제</button> -->
+						<button type="button" id="btnKonanSearch" class="btn-search txt-indent">검색</button>
+					</div>
+					<div class="search-autobox">
+						<div class="left-box">
+							<ul id="autolist"></ul>
+						</div>
+					</div>
+				</div>
+				
+				<div class="search-txt">찾으시는 메뉴명과 관심 지역명을 검색해보세요(순위확인서, 대구, 역삼 등)</div>
+			</div>
+			<div class="search-shadow"></div>
+			
+			<script>
+			$(function () {
+			    var searchTerm = "";
+			    $("#mainSchTxt").autocomplete({
+			        source: function (request, response) {
+			            searchTerm = request.term;
+			            $.ajax({
+			                url: "/co/coz/searchSuggestResult.do",
+			                data: { term: searchTerm },
+			                type: "GET",
+			                success: function(data) {
+			                    //console.log(data);
+			                    var jsonData = (typeof data === "string") ? JSON.parse(data) : data;
+			                    var html = "";
+			                    $.each(jsonData.suggestions.s || [], function(index, item) {
+			                        var itemTxt = item.keyword || '';
+			                        //자동완성 API 호출값에 URL이 포함되어지면 해당 ID값 호출 처리
+			                        //console.log(item.addtional || '');
+			                        var url = item.addtional[0] || '';			                        
+			                        var searchRegex = searchTerm.replace(/[.*+?^$()|[]\\]/g, '\\$&');
+			                        var highlighted = itemTxt.replace(new RegExp('(' + searchRegex + ')', 'gi'),'<span>$1</span>');
+			                        html += '<li data-url="'+url+'"><a href="'+url+'">';
+			                        if(!url || url.length === 0) {
+			                            html += highlighted;
+			                        }else {
+			                            html += highlighted + ' ≫';
+			                        }
+			                        html += '<div class="url-box"></div></a></li>';
+			                    });
+			                    $("#autolist").html(html).show();
+			                    //response(data);
+			                    response([]);
+			                }
+			            });
+			        },
+			        minLength: 1,
+			        delay: 300
+			    });
+			    $("#mainSchTxt").on("keydown", function(e) {
+			        if(e.keyCode === 13) {
+			            e.preventDefault();
+			            var chkArr = search.checkSearchCondition();
+			            var searchTxt = $("#mainSchTxt").val();
+			            var recordCountPerPage = 10;
+			            if(searchTxt.length > 1) {
+			                if ( chkArr ) {
+				                $('#konanSearchform').append( $('<input/>', {type:'hidden',id:'schTxt', name:'schTxt', value:searchTxt}) );
+				                $('#konanSearchform').append( $('<input/>', {type:'hidden',id:'recordCountPerPage', name:'recordCountPerPage', value:recordCountPerPage}) );
+					    		$net.submit("konanSearchform", "/co/coz/integratedSearchResultView.do");
+			                }
+			            }else {
+			                alert('검색어를 2글자 이상 입력해주세요.');
+			                return false;
+			            }
+			        }
+			    });
+			    $("#btnKonanSearch").on("click", function(e) {
+			        e.preventDefault();
+			        var chkArr = search.checkSearchCondition();
+			        var searchTxt = $("#mainSchTxt").val();
+			        var recordCountPerPage = 10;
+		            if(searchTxt.length > 1) {
+		                if ( chkArr ) {
+			                $('#konanSearchform').append( $('<input/>', {type:'hidden',id:'schTxt', name:'schTxt', value:searchTxt}) );
+			                $('#konanSearchform').append( $('<input/>', {type:'hidden',id:'recordCountPerPage', name:'recordCountPerPage', value:recordCountPerPage}) );
+				    		$net.submit("konanSearchform", "/co/coz/integratedSearchResultView.do");
+		                }
+		            }else {
+		                alert('검색어를 2글자 이상 입력해주세요.');
+		                return false;
+		            }
+			    });
+			    $(document).on("mouseenter", "#autolist li", function(e) {
+			        var $currentLi = $(this);
+			        $("#autolist li").not(this).find("div").empty().removeData("inited"); //다른 li의 div값을 비움
+			        
+			        if($currentLi.find("div").data("inited")) return; //이미 만들었다면 스킵하기
+			        
+			        var selectedTxt = $(this).children("a").first().text().replace("≫", "").trim();
+			        var url = $(this).data("url");
+			        if(url){
+			            var html = '<span>'+url+'</spna><span class="search-url">'+selectedTxt+'로 바로 이동</span>';
+				        $currentLi.find("div").html(html).data("inited", true);
+			        }
+			    });
+			    $(document).on("click", "#autolist li a", function(e) {
+			        e.preventDefault();
+			        var chkArr = search.checkSearchCondition();
+			        var selectedTxt = $(this).text().replace("≫", "").trim();
+			        var url = $(this).closest("li").data("url");
+			        var recordCountPerPage = 10;
+			        $("#autolist").val(selectedTxt);
+			        if(url){
+			            $net.href(""+url+"");
+			        }else{
+			            if ( chkArr ) {
+				            $('#konanSearchform').append( $('<input/>', {type:'hidden',id:'schTxt', name:'schTxt', value:selectedTxt}) );
+				            $('#konanSearchform').append( $('<input/>', {type:'hidden',id:'recordCountPerPage', name:'recordCountPerPage', value:recordCountPerPage}) );
+				    		$net.submit("konanSearchform", "/co/coz/integratedSearchResultView.do");
+			            }
+			        }
+			    });
+			    $(document).on("click", function(e) {
+			        if(!$(e.target).closest(".search-area").length) {
+			            $("#mainSchTxt").val("");
+			            $("#autolist").hide();
+			        }
+			    });
+			    $("#mainSchTxt").on("input", function(e) {
+					if(!e.target.value) {
+						$("#autolist").empty();
+					}
+				});
+			});
+			
+			var search = {
+			    checkSearchCondition : function() {
+					
+		    		var regApct = /[\%\&\<\>\"\']/gi;		
+		    		if(regApct.test($('#mainSchTxt').val()))
+		    		{
+		    			alert("검색어에 허용되지 않는 특수문자가 존재합니다.");	
+		    			$('#mainSchTxt').focus();
+		    			return false;
+		    		}
+		    		
+		    		var regApct = /(<([^>]+)>)/gi;		
+		    		if(regApct.test($('#mainSchTxt').val()))
+		    		{
+		    			alert("검색어에 허용되지 않는 문자스크립트가 존재합니다.");	
+		    			$('#mainSchTxt').val('');
+		    			$('#mainSchTxt').focus();
+		    			return false;
+		    		}
+		    		return true;
+		    	}
+			}
+			</script>
+		</div>
+		<div class="scrolling">
+			<nav id="gnb">
+				<div class="btn-box">
+					<div>
+					
+						
+							<a href="javascript:$net.href('/co/cob/selectSubscrptBnkbSbscrbDesc.do');" class="btn-login">마이페이지</a>
+						
+						
+					
+					</div>
+					<button type="button" class="btn-close txt-indent">닫기</button>
+				</div>
+				
+	<ul class="main">
+		<li>
+			<a href="#">청약신청</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do');" id="menu639">APT</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do');" id="menu667">특별공급</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=01&ty=10');" id="menu100085">1순위/2순위</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=04&ty=10');" id="menu100133">무순위</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=11&ty=10');" id="menu100337">임의공급</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=06&ty=20');" id="menu100164">불법행위재공급</a></li>
+							<li><a href="javascript:$net.href('/ap/apa/selectAptSpsplySubscrptReqstList.do');" id="menu668">청약신청 내역조회</a></li>
+							<li><a href="javascript:$net.href('/ap/apa/selectAptSpsplySubscrptCanclList.do');" id="menu669">청약취소</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apb/reqst/selectSubscrtReqstUOMainView.do');" id="menu640">오피스텔/생활숙박시설/도시형/민간임대</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/apb/reqst/selectSubscrtReqstUOMainView.do');" id="menu670">청약신청</a></li>
+							<li><a href="javascript:$net.href('/ap/apb/selectUrbtyOfctlSubscrptReqstList.do');" id="menu671">청약신청 내역조회</a></li>
+							<li><a href="javascript:$net.href('/ap/apb/selectUrbtyOfctlSubscrptCanclList.do');" id="menu672">청약취소</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apc/reqst/selectSubscrtReqstPRMainView.do');" id="menu641">공공지원민간임대</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/apc/reqst/selectSubscrtReqstPRMainView.do');" id="menu673">청약신청</a></li>
+							<li><a href="javascript:$net.href('/ap/apc/selectPrvateRentSubscrptReqstList.do');" id="menu674">청약신청 내역조회</a></li>
+							<li><a href="javascript:$net.href('/ap/apc/selectPrvateRentSubscrptCanclList.do');" id="menu675">청약취소</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약당첨조회</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/wa/waa/selectAptPrzwinDescList.do');" id="menu646">APT</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/wab/selectOfctlUrbtyPrzwinHouseList.do');" id="menu647">오피스텔/생활숙박시설/도시형/민간임대</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/wac/selectPrvateRentPrzwinHouseList.do');" id="menu648">공공지원민간임대</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/wad/selectMxtrHouseDrwtList.do');" id="menu649">주택조합 동·호수 추첨결과</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약자격확인</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ra/rab/selectHshldInfoProvdAgreRequestView.do');" id="menu100022">세대구성원 등록/조회</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ra/rab/selectHshldMbInfoProvdAgreView.do');" id="menu100127">세대구성원 동의</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/co/cob/selectSubscrptLmttCnList.do');" id="menu100128">청약제한사항확인</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apd/selectHousePosesnList.do');" id="menu100129">주택소유확인</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apd/selectSubscrptBnkbSbscrbDesc.do');" id="menu100276">청약통장</a>
+						<ul>
+							<li><a href="javascript:NetFunnel.href('/ap/apd/selectSubscrptBnkbSbscrbDesc.do', '');" id="menu100277">가입내역</a></li>
+							<li><a href="javascript:$net.href('/cu/cud/selectRankCnfrmnIssuView.do');" id="menu100278">순위확인서 발급</a></li>
+							<li><a href="javascript:$net.href('/cu/cue/selectRankCnfrmnIssuView.do');" id="menu100279">순위확인서 발급내역</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/co/coc/selectSubscrptQualfDiagMain.do');" id="menu100312">청약자격진단</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">공고단지 청약연습</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ap/apr/reqst/selectSubscrtReqstAptMainView.do');" id="menu100280">공고단지</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/apr/reqst/selectSubscrtReqstAptMainView.do');" id="menu100281">청약연습</a></li>
+							<li><a href="javascript:$net.href('/ra/raa/selectAptSpsplyPreparSubscrptReqstList.do');" id="menu100282">연습내역 조회</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apg/selectAddpntCalculatorView.do');" id="menu100125">청약가점계산기</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/app/reqst/selectSubscrtReqstAptMainView.do');" id="menu100126">청약가상체험</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약일정 및 통계</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ai/aib/selectSubscrptCalenderView.do');" id="menu651">청약캘린더(청약일정)</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/cu/cuc/selectSubscrptAllimiView.do');" id="menu652">청약알리미 신청</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aia/selectAPTLttotPblancListView.do');" id="menu650">분양정보/경쟁률</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ai/aia/selectAPTLttotPblancListView.do');" id="menu686">APT</a></li>
+							<li><a href="javascript:$net.href('/ai/aia/selectOtherLttotPblancListView.do');" id="menu687">오피스텔/생활숙박시설/도시형/(공공지원)민간임대</a></li>
+							<li><a href="javascript:$net.href('/ai/aia/selectAPTRemndrLttotPblancListView.do');" id="menu818">APT 잔여세대</a></li>
+							<li><a href="javascript:$net.href('/ap/apk/selectAPTLttotPblancListView.do');" id="menu100383">민간사전청약</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbAllSbscrbStusView.do');" id="menu654">청약통장 통계</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbAllSbscrbStusView.do');" id="menu688">전체 현황</a></li>
+							<li><a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbAcctoSbscrbStusView.do');" id="menu689">통장별 현황</a></li>
+							<li><a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbSbscrbPdAcctoStusView.do');" id="menu690">가입기간별 현황</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aie/selectLttotPblancSubscrtReqstPrzwinList.do');" id="menu100445">청약정보 통계</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ai/aie/selectLttotPblancSubscrtReqstPrzwinList.do');" id="menu100446">분양/신청/당첨현황</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약제도안내</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ar/ara/selectSubscrptIntroHouseView.do');" id="menu655">APT</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroHouseView.do');" id="menu692">청약주택</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroBnkbView.do');" id="menu693">청약통장</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroQualfView.do');" id="menu694">청약자격</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroSpetialView.do');" id="menu695">특별공급</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroHowToReqstView.do');" id="menu696">청약신청방법</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroPreawnerSlctnView.do');" id="menu697">당첨자 선정</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroRemndrHshldView.do');" id="menu761">잔여세대</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ar/arb/selectPROUSubscriptionHouseInfoView.do');" id="menu656">오피스텔/생활숙박시설/도시형/(공공지원)민간임대</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ar/arb/selectPROUSubscriptionHouseInfoView.do');" id="menu698">청약주택</a></li>
+							<li><a href="javascript:$net.href('/ar/arb/selectPROUSubscriptionReqstMthInfoView.do');" id="menu699">청약신청방법</a></li>
+							<li><a href="javascript:$net.href('/ar/arb/selectPROUSubscrptIntroPreawnerSlctn.do');" id="menu700">당첨자 선정</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ar/arb/selectsubscriptionDepositInfoView.do');" id="menu657">주택청약 상품정보</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aic/selectSpecltSubscrptRndAreaList.do');" id="menu100121">규제지역정보</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ar/ard/selectSubscriptVocabularyView.do');" id="menu658">주택청약 용어설명</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약소통방</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/cu/cua/selectNoticeListView.do');" id="menu660">공지사항</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/cu/cub/selectFAQList.do');" id="menu661">자주묻는질문</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/waa/selectAptPrzwinCnfrmnList.do');" id="menu100156">APT당첨사실조회</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/cu/cui/selectAdvPrzwnerCanclView.do');" id="menu100382">사전청약 당첨취소자 조회</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/rs/rsa/selectResaleListView.do');" id="menu100174">분양권 정보(전매제한등)</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aia/selectAPTMvnPrearngeHsHldcoList.do');" id="menu100267">입주(예정)정보</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">본인전송정보</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/as/asa/selectMySendInfoList.do');" id="menu100449">본인전송정보 확인</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+	</ul>
+
+			</nav>
+			<footer>
+				<div class="cs-box">
+					<strong class="txt-phone">청약문의</strong>
+					<div>
+						<strong class="num-phone">1644-칠사사오</strong>
+						<span>문의 시간  <strong>월~금 09:00 ~ 17:30</strong> </span>
+						<p>상담은 법적 효력 없는 참고용입니다.</p>
+					</div>
+				</div>
+				<div class="family-box">
+					<ul>
+						<li><a href="javascript:$net.href('/kabbnk/cn/cna/selectMainView.do');">대행은행</a></li>
+						<li><a href="javascript:$net.href('/kabbiz/cm/cma/selectMainView.do');">사업주체</a></li>
+					</ul>
+				</div>
+				<h2><a href="javascript:$net.href('/co/coa/selectMainView.do');" class="logo-bottom txt-indent">한국부동산원 청약 HOME</a></h2>
+				<div class="policy-box">
+					<ul>
+						<li><a href="javascript:$net.href('/co/coz/selectIndvdlinfoPolicyView.do');">개인정보처리방침</a></li>
+						<li><a href="javascript:$net.href('/co/coz/selectMobileUseInfoView.do');">모바일 사용에 대한 안내</a></li>
+						<li><a href="javascript:$net.href('/co/coz/selectMailColctDenialView.do');">이메일 추출방지정책 </a></li>
+						<li><a href="javascript:$net.href('/co/coz/selectSecurityProgrmView.do');">보안프로그램</a></li>
+						<li><a href="javascript:$net.href('/co/coz/selectCrtfctCopyView.do');">공동인증서 관리</a></li>
+						<li><a href="http://remote.kais.kr" target="_blank" rel="noreferrer">원격연결</a></li>
+						<li><a href="#" class="menu-sitemap">사이트맵</a></li>
+					</ul>
+					<div class="info-sitemap">
+ 						<div class="site-wrap">
+							<a class="btn-close txt-indent color-wh">닫기</a>            	
+							
+	<ul class="main">
+		<li>
+			<a href="#">청약신청</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do');" class="title" id="menu639">APT</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do');" id="menu667">특별공급</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=01&ty=10');" id="menu100085">1순위/2순위</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=04&ty=10');" id="menu100133">무순위</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=11&ty=10');" id="menu100337">임의공급</a></li>
+							<li><a href="javascript:$net.href('/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=06&ty=20');" id="menu100164">불법행위재공급</a></li>
+							<li><a href="javascript:$net.href('/ap/apa/selectAptSpsplySubscrptReqstList.do');" id="menu668">청약신청 내역조회</a></li>
+							<li><a href="javascript:$net.href('/ap/apa/selectAptSpsplySubscrptCanclList.do');" id="menu669">청약취소</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apb/reqst/selectSubscrtReqstUOMainView.do');" class="title" id="menu640">오피스텔/생활숙박시설/도시형/민간임대</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/apb/reqst/selectSubscrtReqstUOMainView.do');" id="menu670">청약신청</a></li>
+							<li><a href="javascript:$net.href('/ap/apb/selectUrbtyOfctlSubscrptReqstList.do');" id="menu671">청약신청 내역조회</a></li>
+							<li><a href="javascript:$net.href('/ap/apb/selectUrbtyOfctlSubscrptCanclList.do');" id="menu672">청약취소</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apc/reqst/selectSubscrtReqstPRMainView.do');" class="title" id="menu641">공공지원민간임대</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/apc/reqst/selectSubscrtReqstPRMainView.do');" id="menu673">청약신청</a></li>
+							<li><a href="javascript:$net.href('/ap/apc/selectPrvateRentSubscrptReqstList.do');" id="menu674">청약신청 내역조회</a></li>
+							<li><a href="javascript:$net.href('/ap/apc/selectPrvateRentSubscrptCanclList.do');" id="menu675">청약취소</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약당첨조회</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/wa/waa/selectAptPrzwinDescList.do');" class="title" id="menu646">APT</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/wab/selectOfctlUrbtyPrzwinHouseList.do');" class="title" id="menu647">오피스텔/생활숙박시설/도시형/민간임대</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/wac/selectPrvateRentPrzwinHouseList.do');" class="title" id="menu648">공공지원민간임대</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/wad/selectMxtrHouseDrwtList.do');" class="title" id="menu649">주택조합 동·호수 추첨결과</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약자격확인</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ra/rab/selectHshldInfoProvdAgreRequestView.do');" class="title" id="menu100022">세대구성원 등록/조회</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ra/rab/selectHshldMbInfoProvdAgreView.do');" class="title" id="menu100127">세대구성원 동의</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/co/cob/selectSubscrptLmttCnList.do');" class="title" id="menu100128">청약제한사항확인</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apd/selectHousePosesnList.do');" class="title" id="menu100129">주택소유확인</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apd/selectSubscrptBnkbSbscrbDesc.do');" class="title" id="menu100276">청약통장</a>
+						<ul>
+							<li><a href="javascript:NetFunnel.href('/ap/apd/selectSubscrptBnkbSbscrbDesc.do', '');" id="menu100277">가입내역</a></li>
+							<li><a href="javascript:$net.href('/cu/cud/selectRankCnfrmnIssuView.do');" id="menu100278">순위확인서 발급</a></li>
+							<li><a href="javascript:$net.href('/cu/cue/selectRankCnfrmnIssuView.do');" id="menu100279">순위확인서 발급내역</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/co/coc/selectSubscrptQualfDiagMain.do');" class="title" id="menu100312">청약자격진단</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">공고단지 청약연습</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ap/apr/reqst/selectSubscrtReqstAptMainView.do');" class="title" id="menu100280">공고단지</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ap/apr/reqst/selectSubscrtReqstAptMainView.do');" id="menu100281">청약연습</a></li>
+							<li><a href="javascript:$net.href('/ra/raa/selectAptSpsplyPreparSubscrptReqstList.do');" id="menu100282">연습내역 조회</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/apg/selectAddpntCalculatorView.do');" class="title" id="menu100125">청약가점계산기</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ap/app/reqst/selectSubscrtReqstAptMainView.do');" class="title" id="menu100126">청약가상체험</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약일정 및 통계</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ai/aib/selectSubscrptCalenderView.do');" class="title" id="menu651">청약캘린더(청약일정)</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/cu/cuc/selectSubscrptAllimiView.do');" class="title" id="menu652">청약알리미 신청</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aia/selectAPTLttotPblancListView.do');" class="title" id="menu650">분양정보/경쟁률</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ai/aia/selectAPTLttotPblancListView.do');" id="menu686">APT</a></li>
+							<li><a href="javascript:$net.href('/ai/aia/selectOtherLttotPblancListView.do');" id="menu687">오피스텔/생활숙박시설/도시형/(공공지원)민간임대</a></li>
+							<li><a href="javascript:$net.href('/ai/aia/selectAPTRemndrLttotPblancListView.do');" id="menu818">APT 잔여세대</a></li>
+							<li><a href="javascript:$net.href('/ap/apk/selectAPTLttotPblancListView.do');" id="menu100383">민간사전청약</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbAllSbscrbStusView.do');" class="title" id="menu654">청약통장 통계</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbAllSbscrbStusView.do');" id="menu688">전체 현황</a></li>
+							<li><a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbAcctoSbscrbStusView.do');" id="menu689">통장별 현황</a></li>
+							<li><a href="javascript:$net.href('/ai/aie/selectSubscrptBnkbSbscrbPdAcctoStusView.do');" id="menu690">가입기간별 현황</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aie/selectLttotPblancSubscrtReqstPrzwinList.do');" class="title" id="menu100445">청약정보 통계</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ai/aie/selectLttotPblancSubscrtReqstPrzwinList.do');" id="menu100446">분양/신청/당첨현황</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약제도안내</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/ar/ara/selectSubscrptIntroHouseView.do');" class="title" id="menu655">APT</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroHouseView.do');" id="menu692">청약주택</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroBnkbView.do');" id="menu693">청약통장</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroQualfView.do');" id="menu694">청약자격</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroSpetialView.do');" id="menu695">특별공급</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroHowToReqstView.do');" id="menu696">청약신청방법</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroPreawnerSlctnView.do');" id="menu697">당첨자 선정</a></li>
+							<li><a href="javascript:$net.href('/ar/ara/selectSubscrptIntroRemndrHshldView.do');" id="menu761">잔여세대</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ar/arb/selectPROUSubscriptionHouseInfoView.do');" class="title" id="menu656">오피스텔/생활숙박시설/도시형/(공공지원)민간임대</a>
+						<ul>
+							<li><a href="javascript:$net.href('/ar/arb/selectPROUSubscriptionHouseInfoView.do');" id="menu698">청약주택</a></li>
+							<li><a href="javascript:$net.href('/ar/arb/selectPROUSubscriptionReqstMthInfoView.do');" id="menu699">청약신청방법</a></li>
+							<li><a href="javascript:$net.href('/ar/arb/selectPROUSubscrptIntroPreawnerSlctn.do');" id="menu700">당첨자 선정</a></li>
+						</ul>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ar/arb/selectsubscriptionDepositInfoView.do');" class="title" id="menu657">주택청약 상품정보</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aic/selectSpecltSubscrptRndAreaList.do');" class="title" id="menu100121">규제지역정보</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ar/ard/selectSubscriptVocabularyView.do');" class="title" id="menu658">주택청약 용어설명</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">청약소통방</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/cu/cua/selectNoticeListView.do');" class="title" id="menu660">공지사항</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/cu/cub/selectFAQList.do');" class="title" id="menu661">자주묻는질문</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/wa/waa/selectAptPrzwinCnfrmnList.do');" class="title" id="menu100156">APT당첨사실조회</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/cu/cui/selectAdvPrzwnerCanclView.do');" class="title" id="menu100382">사전청약 당첨취소자 조회</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/rs/rsa/selectResaleListView.do');" class="title" id="menu100174">분양권 정보(전매제한등)</a>
+					</li>
+					<li>
+						<a href="javascript:$net.href('/ai/aia/selectAPTMvnPrearngeHsHldcoList.do');" class="title" id="menu100267">입주(예정)정보</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+		<li>
+			<a href="#">본인전송정보</a>
+			<div class="sub-wrap">
+				<ul class="sub">
+					<li>
+						<a href="javascript:$net.href('/as/asa/selectMySendInfoList.do');" class="title" id="menu100449">본인전송정보 확인</a>
+					</li>
+				</ul>
+			</div>
+		</li>
+	</ul>
+
+						</div>
+					</div>
+				</div>
+				<p class="txt-address">(우)41068 대구광역시 동구 이노밸리로 291 (신서동)</p>
+				<p class="txt-copyright">COPYRIGHT ⓒ KOREA REAL ESTATE BOARD, ALL RIGHTS RESERVED.</p>
+			</footer>
+		</div>
+	</div>
+
+	<div id="content" class="sub_content">
+		<div class="sub_visu info">
+			<div class="sub_visu_box">
+				<div class="sub_visu_txt">
+					<h5>
+				
+					
+						청약일정 및 통계
+					
+					
+				
+					</h5>
+					
+					
+					<div class="lnb_wrap">
+						<ul class="lnb_box" id="naviUl">
+							<li><a href="javascript:$net.href('/co/coa/selectMainView.do');"><i class="xi-home"></i><span class="blind">홈으로</span></a></li>
+							<li class="mo_none" data-mid="636"><i class="xi-angle-right-thin"></i> 청약일정 및 통계</li>
+					
+						
+							<li class="mo_none" data-mid="650" data-umid="636"><i class="xi-angle-right-thin"></i> 분양정보/경쟁률</li>
+							 
+							<li data-mid="687" data-umid="650">
+								<a href="#a"><i class="xi-angle-right-thin"></i> 오피스텔/생활숙박시설/도시형/(공공지원)민간임대 <img src="https://static.applyhome.co.kr/images/kabhom/common/lnb_arw.png" alt=""></a>
+							</li>
+							
+						
+						
+						
+						
+						
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+<!-- 배너 슬라이드 추가 스크립트 -->
+    <!-- <script>
+    var swiper = new Swiper('.swiper-container',{
+        autoplay: {
+            delay: 4000,
+            disableOnInteraction: false,
+        },
+        spaceBetween: 30,
+        effect: 'fade',
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+  </script> -->
+
+
+<div class="sub_content_box" id="subContent">
+	<h4 class="sub_tit">오피스텔/생활숙박시설/도시형생활주택/(공공지원)민간임대/경쟁률</h4>
+	<div class="line_box noti_line">
+		<div class="line_content">
+			<p>청약예정 또는 과거 5년 이내 공급주택의 분양정보와 경쟁률을 확인하실 수 있습니다.</p>
+		</div>
+	</div>
+	<h5 class="sub_sub_tit mb_10">주택조회 <span>(최대 12개월까지 조회가능)</span></h5>
+	<div class="search_wrap">
+		<div class="search_box search_01">
+			<form name="pbSearchForm" id="pbSearchForm">
+				<div class="search_row">
+					<div class="select_st">
+						<label for="start_year" class="blind">시작년도</label>
+						<select name="beginPd" id="start_year">
+							
+								
+									
+									
+									
+										
+											<option value="202611">2026년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202610">2026년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202609">2026년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202608">2026년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202607">2026년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202606">2026년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202605">2026년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202604">2026년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202603">2026년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202602">2026년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+										<option value="202601" selected="selected">2026년 01월</option>
+									
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202512">2025년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202511">2025년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202510">2025년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202509">2025년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202508">2025년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202507">2025년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202506">2025년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202505">2025년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202504">2025년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202503">2025년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202502">2025년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202501">2025년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202412">2024년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202411">2024년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202410">2024년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202409">2024년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202408">2024년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202407">2024년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202406">2024년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202405">2024년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202404">2024년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202403">2024년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202402">2024년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202401">2024년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202312">2023년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202311">2023년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202310">2023년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202309">2023년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202308">2023년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202307">2023년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202306">2023년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202305">2023년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202304">2023년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202303">2023년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202302">2023년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202301">2023년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202212">2022년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202211">2022년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202210">2022년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202209">2022년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202208">2022년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202207">2022년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202206">2022년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202205">2022년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202204">2022년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202203">2022년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202202">2022년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+									
+										
+											<option value="202201">2022년 01월</option>
+										
+									
+								
+							
+						</select>
+					</div>
+					<span>~</span>
+					<div class="select_st end_year">
+						<label for="end_year" class="blind">마침년도</label>
+						<select name="endPd" id="end_year">
+							
+								
+									
+									
+										
+											<option value="202612">2026년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202611">2026년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202610">2026년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202609">2026년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202608">2026년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202607">2026년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202606">2026년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202605">2026년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202604">2026년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202603">2026년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202602">2026년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202601">2026년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202512">2025년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202511">2025년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202510">2025년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202509">2025년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202508">2025년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202507">2025년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202506">2025년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202505">2025년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202504">2025년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202503">2025년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202502">2025년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202501">2025년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202412">2024년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202411">2024년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202410">2024년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202409">2024년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202408">2024년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202407">2024년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202406">2024년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202405">2024년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202404">2024년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202403">2024년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202402">2024년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202401">2024년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202312">2023년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202311">2023년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202310">2023년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202309">2023년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202308">2023년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202307">2023년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202306">2023년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202305">2023년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202304">2023년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202303">2023년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202302">2023년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202301">2023년 01월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202212">2022년 12월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202211">2022년 11월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202210">2022년 10월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202209">2022년 09월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202208">2022년 08월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202207">2022년 07월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202206">2022년 06월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202205">2022년 05월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202204">2022년 04월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202203">2022년 03월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202202">2022년 02월</option>
+										
+									
+								
+							
+								
+									
+									
+										
+											<option value="202201">2022년 01월</option>
+										
+									
+								
+							
+						</select>
+					</div>
+				</div>
+				<div class="search_row">
+					<div class="select_st">
+						<label for="cate01" class="blind">주택구분</label>
+						<select name="searchHouseSecd" id="cate01">
+							<option value="">주택구분 전체</option>
+							
+								
+									
+									
+										<option value="0201">도시형생활주택</option>
+									
+								
+							
+								
+									
+									
+										<option value="0202">오피스텔</option>
+									
+								
+							
+								
+									
+									
+										<option value="0203">민간임대</option>
+									
+								
+							
+								
+									
+									
+										<option value="0204">생활형숙박시설</option>
+									
+								
+							
+								
+									
+									
+										<option value="0303">공공지원민간임대</option>
+									
+								
+							
+						</select>
+					</div>
+					<div class="select_st">
+						<label for="cate02" class="blind">공급지역</label>
+						<select name="suplyAreaCode" id="cate02">
+							<option value="">공급지역 전체</option>
+							
+								
+									
+									
+										<option value="강원">강원</option>
+									
+								
+							
+								
+									
+									
+										<option value="경기">경기</option>
+									
+								
+							
+								
+									
+									
+										<option value="경남">경남</option>
+									
+								
+							
+								
+									
+									
+										<option value="경북">경북</option>
+									
+								
+							
+								
+									
+									
+										<option value="광주">광주</option>
+									
+								
+							
+								
+									
+									
+										<option value="대구">대구</option>
+									
+								
+							
+								
+									
+									
+										<option value="대전">대전</option>
+									
+								
+							
+								
+									
+									
+										<option value="부산">부산</option>
+									
+								
+							
+								
+									
+									
+										<option value="서울">서울</option>
+									
+								
+							
+								
+									
+									
+										<option value="세종">세종</option>
+									
+								
+							
+								
+									
+									
+										<option value="울산">울산</option>
+									
+								
+							
+								
+									
+									
+										<option value="인천">인천</option>
+									
+								
+							
+								
+									
+									
+										<option value="전남">전남</option>
+									
+								
+							
+								
+									
+									
+										<option value="전북">전북</option>
+									
+								
+							
+								
+									
+									
+										<option value="제주">제주</option>
+									
+								
+							
+								
+									
+									
+										<option value="충남">충남</option>
+									
+								
+							
+								
+									
+									
+										<option value="충북">충북</option>
+									
+								
+							
+						</select>
+					</div>
+					<label for="houseNm" class="blind">주택명(시행사명)</label>
+					<input type="text" placeholder="주택명(시행사명)" id="houseNm" name="houseNm" value="" maxlength="50" oninput="chkMaxLen(this)">
+					<button type="button" class="search_btn"><img src="https://static.applyhome.co.kr/images/kabhom/board/ic_search.png" alt=""/> 조회</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<h5 class="sub_sub_tit mb_10">조회 결과</h5>
+	<ul class="bul_list line_list">
+		<li>주택명을 클릭하시면 입주자모집공고 정보를 확인하실 수 있습니다.</li>
+		<li>주택명, 청약기간, 당첨자발표는 각 항목명을 클릭하시면 해당 항목별 오름 또는 내림차순으로 정렬됩니다.</li>
+		<li>본 정보는 사실과 차이가 있을 수 있으니 청약신청 시 반드시 해당 "입주자모집공고" 내용을 확인 후 그에 따라 신청하시기 바랍니다.</li>
+	</ul>
+
+	<div class="txt_r">
+		<p class="total_txt dis_in_imp">
+			<span>총게시물 : <b class="color_blue">151</b></span>
+		</p>
+	</div>
+
+	<div class="tbl_scroll mt_10">
+		<table class="tbl_st tbl_tb tbl_bg_n tbl_center mTbl type35">
+			<caption class="blind">오피스텔/생활숙박시설/도시형/(공공지원)민간임대 분양정보/경쟁률 검색 조회결과</caption>
+			<colgroup>
+				<col style="width:7%;">
+				<col style="width:11%;">
+				<col style="width:auto">
+				<col style="width:11%">
+				<col style="width:12%">
+				<col style="width:10%">
+				<col style="width:12%;">
+				<col style="width:10%">
+				<col style="width:8%">
+			</colgroup>
+			<thead>
+				<tr id="listThead" data-odrsecd="" data-odrmth="" data-odrmthnext="01">
+					<th scope="col">지역</th>
+					<th scope="col">주택구분</th>
+					<th scope="col"><button type='button' class="orderby" data-odrsecd="01" data-odrmth="01">주택명 <span><i class="xi-caret-up-min"></i><i class="xi-caret-down-min"></i><b class="blind">순으로 정렬</b></span></button></th>
+					<th scope="col">시행사</th>
+					<th scope="col">문의처</th>
+					<th scope="col">모집공고일</th>
+					<th scope="col"><button type='button' class="orderby" data-odrsecd="02" data-odrmth="01">청약기간 <span><i class="xi-caret-up-min"></i><i class="xi-caret-down-min"></i></span><b class="blind">순으로 정렬</b></button></th>
+					<th scope="col"><button type='button' class="orderby" data-odrsecd="03" data-odrmth="01">당첨자발표 <span><i class="xi-caret-up-min"></i><i class="xi-caret-down-min"></i></span><b class="blind">순으로 정렬</b></button></th>
+					<th scope="col">경쟁률</th>
+				</tr>
+			</thead>
+			<tbody>
+				
+					
+					
+						
+							<tr data-pbno="2026950099" data-hmno="2026950099" data-hsecd="02" data-honm="더샵 퍼스트월드">
+								<td>서울</td>
+								<td class="word_cut">오피스텔</td>
+								<td class="txt_l"><a href="#a"><b>더샵 퍼스트월드<img src="https://static.applyhome.co.kr/images/kabhom/board/ic_new.png" alt="NEW" class="new_ic"/></b></a></td>
+								<td class="word_cut">우리자산신탁 주식회사</td>
+								<td><a href="tel:1599-9996" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1599-9996</a></td>
+								<td>2026-11-26</td>
+								<td>2026-12-01 ~ 2026-12-01</td>
+								<td>2026-12-04</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='0'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026850058" data-hmno="2026850058" data-hsecd="03" data-honm="부경경마공원역 대방 디에트르 더리버(AP1BL)">
+								<td>부산</td>
+								<td class="word_cut">공공지원민간임대</td>
+								<td class="txt_l"><a href="#a"><b>부경경마공원역 대방 디에트르 더리버(AP1BL)</b></a></td>
+								<td class="word_cut">대방건설 주식회사</td>
+								<td><a href="tel:1688-9005" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1688-9005</a></td>
+								<td>2026-11-23</td>
+								<td>2026-11-30 ~ 2026-12-01</td>
+								<td>2026-12-04</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026850057" data-hmno="2026850057" data-hsecd="03" data-honm="의왕 백운밸리 리젠시빌 란트">
+								<td>경기</td>
+								<td class="word_cut">공공지원민간임대</td>
+								<td class="txt_l"><a href="#a"><b>의왕 백운밸리 리젠시빌 란트</b></a></td>
+								<td class="word_cut">주식회사 리젠시빌주택</td>
+								<td><a href="tel:1899-0757" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1899-0757</a></td>
+								<td>2026-11-23</td>
+								<td>2026-11-30 ~ 2026-11-30</td>
+								<td>2026-12-03</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026950097" data-hmno="2026950097" data-hsecd="02" data-honm="힐스테이트 오송레이크센트럴 2단지">
+								<td>충북</td>
+								<td class="word_cut">오피스텔</td>
+								<td class="txt_l"><a href="#a"><b>힐스테이트 오송레이크센트럴 2단지</b></a></td>
+								<td class="word_cut">(주)무궁화신탁</td>
+								<td><a href="tel:1600-3698" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1600-3698</a></td>
+								<td>2026-11-20</td>
+								<td>2026-11-25 ~ 2026-11-25</td>
+								<td>2026-12-04</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026950089" data-hmno="2026950089" data-hsecd="02" data-honm="청라 아크원 푸르지오">
+								<td>인천</td>
+								<td class="word_cut">오피스텔</td>
+								<td class="txt_l"><a href="#a"><b>청라 아크원 푸르지오</b></a></td>
+								<td class="word_cut">(주)청라스마트시티</td>
+								<td><a href="tel:1551-6881" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1551-6881</a></td>
+								<td>2026-11-20</td>
+								<td>2026-12-07 ~ 2026-12-07</td>
+								<td>2026-12-11</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='0'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026950098" data-hmno="2026950098" data-hsecd="02" data-honm="아르뮤제자이">
+								<td>경기</td>
+								<td class="word_cut">오피스텔</td>
+								<td class="txt_l"><a href="#a"><b>아르뮤제자이</b></a></td>
+								<td class="word_cut">우리자산신탁(주)</td>
+								<td><a href="tel:1833-3367" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1833-3367</a></td>
+								<td>2026-11-19</td>
+								<td>2026-11-24 ~ 2026-11-24</td>
+								<td>2026-12-01</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026850056" data-hmno="2026850056" data-hsecd="03" data-honm="서면 지원 더뷰 드림아파트(공공지원민간임대)">
+								<td>부산</td>
+								<td class="word_cut">공공지원민간임대</td>
+								<td class="txt_l"><a href="#a"><b>서면 지원 더뷰 드림아파트(공공지원민간임대)</b></a></td>
+								<td class="word_cut">(주)지원홀딩스</td>
+								<td><a href="tel:051-441-3800" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 051-441-3800</a></td>
+								<td>2026-11-17</td>
+								<td>2026-11-24 ~ 2026-11-25</td>
+								<td>2026-12-01</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026950090" data-hmno="2026950090" data-hsecd="02" data-honm="중화역 라온프라이빗 센트로">
+								<td>서울</td>
+								<td class="word_cut">오피스텔</td>
+								<td class="txt_l"><a href="#a"><b>중화역 라온프라이빗 센트로</b></a></td>
+								<td class="word_cut">중화3재정비촉진구역도시환경정비사업토지등소유자</td>
+								<td><a href="tel:1555-6223" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1555-6223</a></td>
+								<td>2026-11-12</td>
+								<td>2026-11-25 ~ 2026-11-26</td>
+								<td>2026-12-02</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026950095" data-hmno="2026950095" data-hsecd="02" data-honm="신대방역 더하이브퍼스트">
+								<td>서울</td>
+								<td class="word_cut">도시형생활주택</td>
+								<td class="txt_l"><a href="#a"><b>신대방역 더하이브퍼스트</b></a></td>
+								<td class="word_cut">코리아신탁(주)</td>
+								<td><a href="tel:1600-3990" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 1600-3990</a></td>
+								<td>2026-11-06</td>
+								<td>2026-11-16 ~ 2026-11-18</td>
+								<td>2026-11-24</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+							<tr data-pbno="2026850055" data-hmno="2026850055" data-hsecd="03" data-honm="힐스테이트 회룡역파크뷰">
+								<td>경기</td>
+								<td class="word_cut">공공지원민간임대</td>
+								<td class="txt_l"><a href="#a"><b>힐스테이트 회룡역파크뷰</b></a></td>
+								<td class="word_cut">신한자산신탁 주식회사</td>
+								<td><a href="tel:031-827-1800" class="btn_org" style="padding:3px; font-size:0.83rem;display:inline-block;">☎ 031-827-1800</a></td>
+								<td>2026-11-05</td>
+								<td>2026-11-10 ~ 2026-11-10</td>
+								<td>2026-11-13</td>
+								<td>
+		    
+		
+									<button type="button" class="btn_tbl btn_cp" data-show='1'>경쟁률</button>
+				
+		
+	
+								</td>
+							</tr>
+						
+					
+				
+			</tbody>
+		</table>
+	</div>
+
+	<div class="paging_wrap">
+		<div class="pageview">
+			<div id="paging">
+				<a href="?pageIndex=1" onclick="fn_link_page(1);return false; " class="arrow"><span class="blind">처음으로</span></a><a href="?pageIndex=1" onclick="fn_link_page(1);return false; " class="arrow arw_prev"><span class="blind">이전 페이지로</span></a><div class="page_box"><a href="javasctipt:void(0)" onclick="return false; " class="active" title="현재페이지">1</a><a href="?pageIndex=2" onclick="fn_link_page(2);return false; ">2</a><a href="?pageIndex=3" onclick="fn_link_page(3);return false; ">3</a><a href="?pageIndex=4" onclick="fn_link_page(4);return false; ">4</a><a href="?pageIndex=5" onclick="fn_link_page(5);return false; ">5</a><a href="?pageIndex=6" onclick="fn_link_page(6);return false; ">6</a><a href="?pageIndex=7" onclick="fn_link_page(7);return false; ">7</a><a href="?pageIndex=8" onclick="fn_link_page(8);return false; ">8</a><a href="?pageIndex=9" onclick="fn_link_page(9);return false; ">9</a><a href="?pageIndex=10" onclick="fn_link_page(10);return false; ">10</a></div><a href="?pageIndex=11" onclick="fn_link_page(11);return false; " class="arrow"><span class="blind">다음 페이지로</span></a><a href="?pageIndex=16" onclick="fn_link_page(16);return false; " class="arrow arw_next"><span class="blind">맨끝으로</span></a>
+
+				<input type="hidden" id="pageIndex" name="pageIndex"/>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="netFunnel" style="display:none;"></div>
+<script>
+
+$(document).ready(function() {
+	var oOptions = new Object();
+	oOptions.CallBack = "fn_netfunnelCallback";
+	NetFunnel.load("netFunnel", "/co/coz/netFunnelCallBack.do", oOptions, "ACT_32");
+});
+
+
+function fn_netfunnelCallback() {
+	return false;
+}
+
+$(function(){
+    var responseMessage = "";
+    if (responseMessage != "") {
+        alert(responseMessage);
+    }
+});
+
+
+var search = {
+	checkSearchCondition : function() {
+		
+		var startYear = new Date( $('#start_year').val().substring(0, 4), $('#start_year').val().substring(4, 6), '01');
+		var endYear = new Date( $('#end_year').val().substring(0, 4), $('#end_year').val().substring(4, 6), '01' );
+		if ( !startYear || !endYear ) {
+			alert( '올바른 조회조건(년월)을 선택해 주십시오.');
+			return false;
+		} else if ( startYear > endYear ) {
+			alert( '마침년월은 시작년월보다 미래여야 합니다.');
+			return false;
+		}
+		var dif = endYear - startYear;
+		var cDay = 24 * 60 * 60 * 1000;
+		var cMonth = cDay * 30;
+		var cYear = cMonth * 12;
+		var searchPd = parseInt(dif/cMonth);
+		if ( searchPd > 11 ) {
+			alert( '검색기간은 최대 12개월까지 가능합니다.' );
+			return false;
+		}
+		
+		if ( !$date.isYYYYMM($('#start_year').val()) ) {
+	        alert('시작년월이 올바른 형식이 아닙니다.');
+	        return false;
+	    }
+		if ( !$date.isYYYYMM($('#end_year').val()) ) {
+	        alert('마침년월이 올바른 형식이 아닙니다.');
+	        return false;
+	    }
+		
+		
+		if ( $('#houseNm').val().length > 50 ) {
+			alert("주택명(건설업체명)은(는)  50자 이상 입력할수 없습니다.");	
+			$('#houseNm').val('');
+			return false;
+		}
+		
+		
+		var regApct = /[\%\&\<\>\"\']/gi;		
+		if(regApct.test($('#houseNm').val()))
+		{
+			alert("주택명(건설업체명)에 허용되지 않는 특수문자가 존재합니다.");	
+			$('#houseNm').focus();
+			return false;
+		}
+		
+		
+		var regApct = /(<([^>]+)>)/gi;		
+		if(regApct.test($('#houseNm').val()))
+		{
+			alert("주택명(건설업체명)에 허용되지 않는 문자스크립트가 존재합니다.");	
+			$('#houseNm').val('');
+			$('#houseNm').focus();
+			return false;
+		}
+		
+		return true;
+	}
+	, submit : function(pageIndex) {
+		$('#pbSearchForm').append( $('<input/>', {type:'hidden', name:'pageIndex', value:pageIndex}) );
+		$net.submit("pbSearchForm", "/ai/aia/selectOtherLttotPblancListView.do");
+	}
+}
+
+
+function fn_link_page(pageIndex) {
+	$('#pbSearchForm').append( $('<input/>', {type:'hidden', name:'orderbySecd', value:$('#listThead').data('odrsecd')}) );
+	$('#pbSearchForm').append( $('<input/>', {type:'hidden', name:'orderbyMth', value:$('#listThead').data('odrmth')}) );
+
+	$('#pbSearchForm').append( $('<input/>', {type:'hidden', name:'pageSelAt', value:'Y'}) );
+	var check = search.checkSearchCondition();
+	if ( check ) {
+		search.submit(pageIndex);
+	}
+}
+
+$(function() {
+	
+	if ( !gfn_isNull($('#listThead').data('odrsecd')) ) {
+		$('.orderby').each(function() {
+			if ( $('#listThead').data('odrsecd') == $(this).data('odrsecd') ) {
+				$(this).data('odrmth', $('#listThead').data('odrmthnext'));
+			} else {
+				$(this).data('odrmth', '01');
+			}
+		});
+		
+		$('.orderby').each(function() {
+			if ( $(this).data('odrmth') == '02' ) {
+				$(this).children('span').remove();
+				$(this).append( $('<i/>', {'class':'xi-caret-down-min'}) );
+			} else if ( $(this).data('odrmth') == '03' ) {
+				$(this).children('span').remove();
+				$(this).append( $('<i/>', {'class':'xi-caret-up-min'}) );
+			}
+		});
+	}
+	
+	
+	$(".tbl_st").on('click', '.txt_l a', function() {
+		if($('#pbDeFrm')){
+			$('#pbDeFrm').remove();
+		}
+		
+		var pbDeFrm = $('<form/>', {name:'pbDeFrm', id:'pbDeFrm'});
+		
+		$('.paging_wrap').after(pbDeFrm);
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'houseManageNo', id:'houseManageNo', value:$(this).parent().parent().data('hmno')}));
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'pblancNo', id:'pblancNo', value:$(this).parent().parent().data('pbno')}));
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'houseSecd', id:'houseSecd', value:$(this).parent().parent().data('hsecd')}));
+		
+		var oPopupOptions = new Object();
+		
+		oPopupOptions.title = "입주자모집공고 정보";
+		oPopupOptions.url = "/ai/aia/selectPRMOLttotPblancDetailView.do";
+		oPopupOptions.height = "800";
+		oPopupOptions.resizable = false;
+		oPopupOptions.formId = "pbDeFrm";
+		oPopupOptions.clazz ='pop_w_900';
+		
+		$pop.dialog(oPopupOptions);
+	});
+	
+	
+	$(".tbl_st td").on('click', '.btn_cp', function() {
+	    // 오피스텔의 경우 전문이 공고 다음날 내려가기 때문에 접수일 부터 경쟁률을 보여주기로 함.
+	    if($(this).data('show') == 0) {
+	        alert('접수일 부터 확인이 가능합니다.');
+		    return ;
+		}
+	    
+		if($('#pbRsFrm')){
+			$('#pbRsFrm').remove();
+		}
+		
+		var pbDeFrm = $('<form/>', {name:'pbRsFrm', id:'pbRsFrm'});
+		
+		$('.paging_wrap').after(pbDeFrm);
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'houseManageNo', id:'houseManageNo', value:$(this).parent().parent().data('hmno')}));
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'pblancNo', id:'pblancNo', value:$(this).parent().parent().data('pbno')}));
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'houseSecd', id:'houseSecd', value:$(this).parent().parent().data('hsecd')}));
+		pbDeFrm.append( $('<input/>', {type:'hidden', name:'houseNm', id:'houseNm', value:$(this).parent().parent().data('honm')}));
+		
+		var oPopupOptions = new Object();
+		
+		oPopupOptions.title = "청약접수 경쟁률";
+		oPopupOptions.url = "/ai/aia/selectPRMOCompetitionPopup.do";
+		oPopupOptions.height = "800";
+		oPopupOptions.resizable = false;
+		oPopupOptions.formId = "pbRsFrm";
+		oPopupOptions.clazz ='pop_w_900';
+		
+		$pop.dialog(oPopupOptions);
+	});		
+	
+	
+	$('.search_wrap .search_btn').click(function() {
+		var check = search.checkSearchCondition();
+		if ( check ) {
+			search.submit(1);
+		}
+		
+	});
+	
+	
+	$('.search_box').on('keyup', function(event) {
+		if (event.keyCode == 13) {
+			event.preventDefault();
+			$('.search_btn').trigger('click');
+		}
+	});
+	
+	
+	$('.orderby').on('click', function() {
+		var mth = $(this).data('odrmth');
+		if ( gfn_isNull(mth) ) {
+			mth = '01';
+		}
+		
+		$('#pbSearchForm').append( $('<input/>', {type:'hidden', name:'orderbySecd', value:$(this).data('odrsecd')}) );
+		$('#pbSearchForm').append( $('<input/>', {type:'hidden', name:'orderbyMth', value:mth}) );
+		
+		var check = search.checkSearchCondition();
+		if ( check ) {
+			search.submit();
+		}
+	});
+	
+	
+	$('#btnalarm').on('click', function(e) {
+		
+		$net.href("/cu/cuc/selectSubscrptAllimiView.do?INTRST=PRMO");
+	});
+});
+</script>
+
+
+
+	</div>
+	<ul class="navigation-wrap txt-indent"></ul>
+	<div class="shadow"></div>
+</div>
+<div id="divForPopup"></div>
+
+
+<div class="loding_wrap" id="commonProgressBar">
+	<div class="lod_wrap_box">
+		<div class="lod_box">
+			<i class="xi-spinner-2 xi-spin"></i>
+			<p>처리중입니다.</p>
+		</div>
+	</div>
+</div>
+
+	
+<script>
+	var gvPgmId = "AIA02M01";
+</script>
+<script src="/js/kabhom/com/hom.core.js"></script>
+<script src="/js/kabhom/util/hom.all.js"></script>
+<script src="/js/kabhom/main/leftMenucommon.js"></script>
+</body>
+</html>

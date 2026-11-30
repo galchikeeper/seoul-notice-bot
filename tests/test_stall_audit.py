@@ -54,6 +54,7 @@ class Myhome(unittest.TestCase):
         with mock.patch.object(S, "fetch_soco", return_value=[]), mock.patch.object(S, "fetch_hillstate", boom), \
              mock.patch.object(S, "fetch_sh", boom), mock.patch.object(S, "elyes_regions", boom), \
              mock.patch.object(bot.MH, "fetch_notices", return_value=[x]), \
+             mock.patch("extra_sources.fetch_applyhome", return_value=[]), mock.patch("extra_sources.fetch_gh", return_value=[]), \
              mock.patch.dict(os.environ, {"MYHOME_API_KEY": "k"}):
             st = {**bot.DEFAULT_STATE, "myhome_seen": ["9"]}
             news, errors, open_now = bot.collect(st, TODAY)
@@ -63,19 +64,22 @@ class Myhome(unittest.TestCase):
         json.dumps(st)
 
 
+DAY = dt.date(2026, 12, 15)          # 실제 오늘과 다른 날 — 시험이 실행 시각에 따라 달라지지 않게(2026-11-30 17시 이후 실패)
+
+
 class Passed(unittest.TestCase):
     def test_passed_and_flag(self):                          # today≠실제 날짜면 정오 기준
-        self.assertTrue(bot.deadline_passed("11/30(월) 10:00", TODAY))
-        self.assertFalse(bot.deadline_passed("11/30(월) 17:00", TODAY))
-        self.assertFalse(bot.deadline_passed("11/30(월)", TODAY))
-        self.assertFalse(bot.deadline_passed("12/1(화) 09:00", TODAY))
-        c = bot.slack_item({"title": "t", "name": "n", "deadline": "11/30(월) 10:00", "url": "u", "types": [], "elig": []},
-                           TODAY, fetch_pdf=False)
+        self.assertTrue(bot.deadline_passed("12/15(화) 10:00", DAY))
+        self.assertFalse(bot.deadline_passed("12/15(화) 17:00", DAY))
+        self.assertFalse(bot.deadline_passed("12/15(화)", DAY))
+        self.assertFalse(bot.deadline_passed("12/16(수) 09:00", DAY))
+        c = bot.slack_item({"title": "t", "name": "n", "deadline": "12/15(화) 10:00", "url": "u", "types": [], "elig": []},
+                           DAY, fetch_pdf=False)
         self.assertTrue(any("마감 시각이 지났을" in f for f in c["flags"]))
 
     def test_no_deadline_flag(self):
         c = bot.slack_item({"title": "SH — x", "name": "x", "deadline": "", "url": "u", "types": [], "elig": []},
-                           TODAY, fetch_pdf=False)
+                           DAY, fetch_pdf=False)
         self.assertIn("⏰ 마감일 확인 필요", c["flags"])
 
 
@@ -86,7 +90,8 @@ class Hold(unittest.TestCase):
         boom = mock.Mock(side_effect=RuntimeError("x"))
         with mock.patch.object(S, "fetch_soco", return_value=[dict(item)]), \
              mock.patch.object(S, "fetch_hillstate", boom), mock.patch.object(S, "fetch_sh", boom), \
-             mock.patch.object(S, "elyes_regions", boom), mock.patch.dict(os.environ, {"MYHOME_API_KEY": ""}):
+             mock.patch.object(S, "elyes_regions", boom), mock.patch.dict(os.environ, {"MYHOME_API_KEY": ""}), \
+             mock.patch("extra_sources.fetch_applyhome", boom), mock.patch("extra_sources.fetch_gh", boom):
             st = {**bot.DEFAULT_STATE, "soco_last_board_id": 6999}
             news, errors, open_now = bot.collect(st, TODAY)
         self.assertEqual(open_now, [])
@@ -141,7 +146,7 @@ class Main(unittest.TestCase):
     def test_urgent_once_per_day(self):                      # 같은 날 두 번째 실행은 마감임박을 다시 보내지 않는다
         import tempfile
         today = dt.datetime.now(bot.KST).date()
-        urgent = [{"board_id": 9, "name": "급한공고", "url": "u", "deadline": "x", "dday": "D-DAY", "urgent": True}]
+        urgent = [{"board_id": 9, "name": "급한공고", "url": "u", "deadline": "x", "dday": "D-TODAY", "urgent": True}]
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             s1 = FakeSlack()
