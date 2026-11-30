@@ -132,7 +132,7 @@ def collect(state: dict, today: dt.date):
             print(f"hold: 신청 시작 — 발송 대상으로 올림: {h.get('title', '')[:40]}")
     state["apply_hold"] = still
     try:
-        fetched = S.fetch_soco(0, max_pages=2)
+        fetched = S.fetch_soco(0, max_pages=3)   # 3쪽(30건): 하루 새 글이 많아도 접수 중 공고가 밀려나 추적에서 빠지지 않게
         if fetched:
             state["_soco_max_seen"] = max(x["board_id"] for x in fetched)
         for n in fetched:
@@ -142,7 +142,8 @@ def collect(state: dict, today: dt.date):
             n["urgent"] = left is not None and 0 <= left <= URGENT_DAYS
             n["is_recruit"] = True
 
-            if left is not None and left >= 0:
+            held_now = hold_on and n.get("apply_start") and _not_started(n["apply_start"], today)
+            if left is not None and left >= 0 and not held_now:   # 신청 시작 전 보류 공고는 시작 뒤에 보낸다(마감임박 카드가 먼저 나가면 보류 지시와 어긋남)
                 open_now.append({
                     "board_id": n.get("board_id"), "name": clean_name(n["title"]),
                     "deadline": n["deadline"], "apply_start": n.get("apply_start", ""), "url": n["url"],
@@ -156,7 +157,7 @@ def collect(state: dict, today: dt.date):
                 # 봇이 하루 걸렀을 때 이미 끝난 공고를 신규로 알리지 않는다
                 print(f"skip(마감됨): {n['title'][:50]} — {n['deadline']}")
                 continue
-            if hold_on and n.get("apply_start") and _not_started(n["apply_start"], today):
+            if held_now:
                 if not any(h.get("board_id") == n["board_id"] for h in state["apply_hold"]):
                     state["apply_hold"].append(n)
                 print(f"hold: 신청 시작({n['apply_start']}) 전 — 시작 후 발송: {n['title'][:40]}")
@@ -298,6 +299,8 @@ def collect(state: dict, today: dt.date):
             if posted is None or posted < cut:
                 continue
             e = _safe_enrich(ely_notice(x))
+            if e and not e.get("deadline"):
+                print(f"elyes: 마감일을 못 읽어 추적 못 함 — {x['title'][:40]}")      # 공고문 OCR·제목 모두 실패(남영 롯데캐슬 유형)
             if e and e.get("deadline") and (e.get("days_left") or 0) >= 0:
                 open_now.append(e)
     except Exception as e:
@@ -308,6 +311,15 @@ def collect(state: dict, today: dt.date):
         try:
             mh = MH.fetch_notices(today)
             board("마이홈", "myhome_seen", [{**x, "mine": S.mine(x["title"])} for x in mh], myhome_notice)
+            # 마이홈도 접수 중인 동안은 마감 추적에 올린다(2026-11-30: 신규 때 한 번만 알리고 마감임박 재알림이 없었음).
+            # 이미 다른 출처로 알린 같은 제목은 그쪽이 맡으므로 뺀다
+            sent_titles = set(state.get("alerted_titles", []))
+            cur = {n.get("board_id") for n in news}
+            for x in mh:
+                nn = myhome_notice(x)
+                if (S.mine(x["title"]) and x.get("deadline") and (x.get("days_left") or 0) >= 0
+                        and nn["board_id"] not in cur and tnorm(x["title"]) not in sent_titles):
+                    open_now.append(nn)
         except Exception as e:
             errors.append(f"마이홈 API 확인 실패: {MH.redact(str(e))[:60]}")
     else:
@@ -590,7 +602,7 @@ def _ely_sched_text(sc: dict) -> str:
     return " · ".join(parts)
 
 
-def elyes_slack_item(n: dict) -> dict:
+def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
     """엘리스 공고 카드. 표: 타입 · 보증금 · 월세 (+ 공고문에 있는 층·향·용도·세대수). 못 읽은 값은 '공고문 확인'."""
     raw = n.get("raw_title") or n.get("name") or ""
     name = re.sub(r"\s*[(（][^)）]*[)）][^\]]*$", "", raw)            # 끝의 '(접수기간: …)' · '(공고일: …)' 떼기
@@ -599,6 +611,8 @@ def elyes_slack_item(n: dict) -> dict:
     urgent = left is not None and 0 <= left <= URGENT_DAYS
     top = (f"⚠️ {dd} · " if urgent and dd else "") + f"{name} · 마감 {n.get('deadline') or '확인 필요'}"
     flags = [] if n.get("deadline") else ["⏰ 마감일 확인 필요"]
+    if n.get("deadline") and deadline_passed(n["deadline"], today or dt.datetime.now(KST).date()):
+        flags.append(f"⌛ 오늘 {n['deadline'].split()[-1]} 마감 시각이 지났을 수 있음 — 신청 가능 여부 확인")
     allr = n.get("ely_rows") or []
     # 전용면적이 적힌 공고(예: 어바니엘 염창)는 다른 출처와 같은 기준으로 MIN_AREA㎡ 미만 타입을 뺀다
     src = [r for r in allr if not r.get("area") or float(r["area"]) >= MIN_AREA]
@@ -653,7 +667,7 @@ def slack_item(n: dict, today: dt.date, fetch_pdf: bool = True) -> dict:
     """공고 1건 → 슬랙 메시지 1개에 들어갈 값. 모르는 값은 지어내지 않고 '확인 실패'·'공고문 확인'.
     전용 MIN_AREA㎡ 미만 타입은 표에서 빼고, 모든 타입이 미만이면 skip=True(보내지 않음)."""
     if n.get("source") == "elyes" and "ely_rows" in n:
-        return elyes_slack_item(n)
+        return elyes_slack_item(n, today)
     title = n.get("title", "")
     name = n.get("name") or clean_name(title) or "공고"
     left = n.get("days_left")
@@ -704,12 +718,17 @@ def slack_item(n: dict, today: dt.date, fetch_pdf: bool = True) -> dict:
         n = {**n, "elig": eligibility_of(n)}
     elig = list(n.get("elig") or [])
     flags = ["📐 면적 확인 필요"] if area_unknown else []
+    if not n.get("deadline") or n["deadline"] == "공고문 확인":
+        flags.insert(0, "⏰ 마감일 확인 필요")
+    elif deadline_passed(n["deadline"], today):
+        flags.insert(0, f"⌛ 오늘 {n['deadline'].split()[-1]} 마감 시각이 지났을 수 있음 — 신청 가능 여부 확인")
     if start and _not_started(start, today):       # 신청 링크가 '신청기간이 아님'으로 뜨는 때를 미리 알린다
         flags.insert(0, f"⏳ 신청 시작 전 — {start}부터 신청 가능")
     if area_unknown and n.get("area_rule"):        # 매입임대처럼 집별 면적이 없고 가구원수별 기준만 있는 공고
         # 표가 이미 기준 행(면적 칸에 '40㎡ 이하' 등)이면 위 줄은 겹치니 붙이지 않는다
         in_rows = kept and all(str(t.get("area", "")).endswith(("이하", "초과", "미만")) for t in kept)
-        flags = [] if in_rows else [f"📐 전용면적 기준: {n['area_rule']}"]
+        keep = [f for f in flags if f.startswith(("⏰", "⌛", "⏳"))]          # 마감·신청 시작 표시는 남긴다
+        flags = keep if in_rows else keep + [f"📐 전용면적 기준: {n['area_rule']}"]
     return {"top": top, "flags": flags,
             "elig": ELIG.line(elig), "elig_items": elig,
             "rows": rows, "caption": f"{name} 임대조건", "note": note, "fallback_text": fallback,
@@ -734,6 +753,29 @@ def gated(n: dict, today: dt.date) -> dict:
     if probs and os.environ.get("DRY_RUN") != "1" and not os.environ.get("TEST_SEND"):
         GATE.record(n, probs, res)
     return card
+
+
+def fallback_card(n: dict) -> dict:
+    """카드 만들기가 예외로 실패했을 때 — 이름·마감·링크만 담은 최소 카드(공고를 놓치지 않기 위함)."""
+    name = n.get("name") or n.get("title") or "공고"
+    top = f"{name} · 마감 {n.get('deadline') or '공고문 확인'}"
+    return {"top": top, "flags": ["⚠ 카드 자동 작성 실패 — 공고문 확인"], "elig": "", "elig_items": [], "rows": None,
+            "caption": f"{name} 임대조건", "note": "", "fallback_text": "임대조건: 공고문 확인",
+            "urgent": bool(n.get("urgent")), "skip": False, "dropped_types": 0,
+            "notice_url": n.get("url") or "https://soco.seoul.go.kr", "apply_url": _apply_url(n) if n.get("source") == "soco" else "",
+            "title": top, "summary": "임대조건: 공고문 확인", "meta": ""}
+
+
+def deadline_passed(deadline: str, today: dt.date) -> bool:
+    """오늘 마감인데 마감 시각('11/30(월) 10:00')이 이미 지났는지. 시각이 없으면 False.
+    정기 실행이 몇 시간씩 늦어 오전 마감 공고가 마감 뒤에 나가는 일이 있어 카드에 알린다."""
+    m = re.search(r"(\d{1,2}):(\d{2})", deadline or "")
+    if not m or S.dday_days(deadline, today) != 0:
+        return False
+    now = dt.datetime.now(KST).replace(tzinfo=None)
+    if now.date() != today:
+        now = dt.datetime.combine(today, dt.time(12, 0))
+    return now.time() > dt.time(int(m.group(1)) % 24, int(m.group(2)))
 
 
 def myhome_queue_item(n: dict, kind: str, today: dt.date) -> dict:
@@ -1065,6 +1107,10 @@ def main() -> int:
 
     # 2-b) 슬랙 — 공고 1건 = 카드 1개. 마감임박을 먼저, 신규는 전부.
     slack_msgs = slack_failed = 0
+    sent_now: list[str] = []                     # 이번 실행에서 슬랙에 실제로 나간 공고 키
+    done_today = set(state.get("sent_keys", {}).get("keys", [])) if state.get("sent_keys", {}).get("date") == str(today) else set()
+    # 같은 날 여러 번 도는 정기 실행(GitHub 예약이 몇 시간씩 밀려 아침 실행을 앞당겨 추가함): 첫 실행 뒤에는 '없음' 줄을 보내지 않는다
+    quiet = QUIET or (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and state.get("checked") == str(today))
     queued: list[dict] = []                      # 맥북으로 넘기는 마이홈 공고
     if slk:
         cards: list[dict] = []
@@ -1073,15 +1119,27 @@ def main() -> int:
 
         order: dict[int, tuple[int, int]] = {}       # 카드 → 마감 정렬 키
 
+        keymap: dict[int, str] = {}
+
         def take(n: dict, kind: str) -> None:
             if MYHOME_ON_MAC and n.get("source") == "myhome":
                 queued.append(myhome_queue_item(n, kind, today))
             else:
-                c = gated(n, today)
+                try:
+                    c = gated(n, today)
+                except Exception as ex:               # 한 건이 터져도 나머지 카드는 보낸다(2026-11-30 점검)
+                    print(f"slack: 카드 만들기 실패 {type(ex).__name__} — {str(n.get('title'))[:30]}")
+                    errors.append(f"카드 만들기 실패({type(ex).__name__}): {str(n.get('name') or n.get('title'))[:20]}")
+                    c = fallback_card(n)
                 order[id(c)] = deadline_key(n, today)
+                keymap[id(c)] = str(n.get("board_id") or n.get("url"))
                 cards.append(c)
-        for r in ([] if QUIET else urgent_open):
+        for r in urgent_open:
             key = str(r.get("board_id") or r.get("url"))
+            if key in done_today:
+                print(f"slack: 오늘 이미 보냄 — 건너뜀 {str(r.get('name'))[:20]}")
+                seen.add(key)
+                continue
             seen.add(key)
             if key in by_key:            # 신규이면서 마감임박이면 신규 쪽 자세한 값(평형·PDF)을 쓴다
                 take({**r, **by_key[key]}, "urgent")
@@ -1089,7 +1147,7 @@ def main() -> int:
                 take(r, "urgent")
         for n in news:
             key = str(n.get("board_id") or n.get("url"))
-            if key in seen:
+            if key in seen or key in done_today:
                 continue
             seen.add(key)
             take(n, "new")
@@ -1120,7 +1178,7 @@ def main() -> int:
             else:
                 header = f"{stamp} {mh_line}"
         footer = f"⚠ 확인 실패 {len(errors)}건: " + ", ".join(e[:40] for e in errors) if errors else ""
-        if QUIET and not cards and not queued:
+        if quiet and not cards and not queued:
             header = footer = ""                   # 추가 실행은 새 공고가 있을 때만 보낸다
             print("slack: 추가 실행 — 새 공고 없음, 보내지 않음")
         if header or footer:                       # 요약 줄은 따로 한 메시지, 공고는 1건 = 메시지 1개
@@ -1131,6 +1189,8 @@ def main() -> int:
         for c in cards:
             if slk.send_notice(c):
                 slack_msgs += 1
+                if id(c) in keymap:
+                    sent_now.append(keymap[id(c)])
                 if isinstance(slk, SL.SlackBot) and c.get("files"):
                     slk.upload_thread(c["files"])         # 봇 토큰 모드: 카드 스레드에 공고문 파일
             else:
@@ -1139,7 +1199,11 @@ def main() -> int:
               f" / 표 형식 {slk.table_mode or '없음'}")
         if slack_failed and not kk:
             # 슬랙이 유일한 채널인데 실패하면 상태를 저장하지 않는다 → 다음 실행에서 다시 보낸다
-            print("⚠ 슬랙 전송 실패 — 상태 저장 없이 종료(다음 실행에서 재발송)")
+            print("⚠ 슬랙 전송 실패 — 공고 상태는 저장하지 않고 종료(다음 실행에서 재발송). 이미 나간 카드는 오늘 중복 발송하지 않도록 기록만 남김")
+            if sent_now and os.environ.get("DRY_RUN") != "1":
+                disk = load_state()
+                disk["sent_keys"] = {"date": str(today), "keys": sorted(done_today | set(sent_now))}
+                save_state(disk)
             return 1
 
     # 3) 상태 저장
@@ -1157,6 +1221,7 @@ def main() -> int:
         state["spacereits"][sl] = v
     state["myhome_queue"] = myhome_queue_merge(state.get("myhome_queue", []), queued, today)
     state["checked"] = str(today)
+    state["sent_keys"] = {"date": str(today), "keys": sorted(done_today | set(sent_now))}
     if os.environ.get("DRY_RUN") == "1":
         print("dry_run: 상태 파일 저장 안 함")
     else:

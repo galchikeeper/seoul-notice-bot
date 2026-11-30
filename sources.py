@@ -192,15 +192,26 @@ def _deadline(raw: str) -> str:
 
 def dday_days(deadline: str, today: dt.date) -> int | None:
     """마감까지 남은 일수. 파싱 못 하면 None."""
+    iso = re.match(r"(\d{4})-(\d{2})-(\d{2})", deadline or "")     # 마이홈 API 는 '2026-12-23' 형식
+    if iso:
+        try:
+            return (dt.date(int(iso[1]), int(iso[2]), int(iso[3])) - today).days
+        except ValueError:
+            return None
     m = re.match(r"(\d{1,2})/(\d{1,2})", deadline or "")
     if not m:
         return None
     mm, dd = int(m.group(1)), int(m.group(2))
-    year = today.year + (1 if mm < today.month - 6 else 0)
     try:
-        d = dt.date(year, mm, dd)
+        d = dt.date(today.year, mm, dd)
     except ValueError:
         return None
+    # 연도 표기가 없으니 오늘에서 가장 가까운 해로 본다(연말·연초를 걸친 접수기간).
+    # 예전 식은 1월에 12/30 마감을 '약 360일 뒤'로 봐 마감된 공고를 계속 접수 중으로 추적했다.
+    if (d - today).days > 183:
+        d = d.replace(year=d.year - 1)
+    elif (d - today).days < -183:
+        d = d.replace(year=d.year + 1)
     return (d - today).days
 
 
