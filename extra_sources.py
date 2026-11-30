@@ -80,18 +80,19 @@ def parse_gh_list(html: str, today: dt.date) -> list[dict]:
     return out
 
 
-def parse_gh_view(html: str) -> dict:
+def parse_gh_view(html: str, title: str = "") -> dict:
     """GH 상세 본문 → 대상 시·군(7곳 중), 접수 시작·마감(26.12.09. 꼴 날짜들 중 '접수기간' 뒤의 것)."""
     soup = BeautifulSoup(html, "html.parser")
     box = soup.select_one(".b-content-box") or soup
     text = re.sub(r"\s+", " ", box.get_text(" "))
     text = re.split(r"이전글\s*:", text)[0]               # 이전글·다음글 제목의 시·군·날짜가 섞이지 않게
-    cities = [c for c in NEAR if c in text]
+    body = re.split(r"관련\s*문의", text)[0]               # 센터 관할 목록([광명, 수원…])에 속지 않게
+    cities = [c for c in NEAR if c in body or c in title]
     ds = []
     i = text.find("접수기간")
     if i < 0:
         i = text.find("신청기간")
-    seg = re.split(r"신청\s*자격|관련\s*문의", text[i:i + 400])[0] if i >= 0 else ""
+    seg = re.split(r"신청\s*자격|관련\s*문의|발표|계약|당첨|제출\s*서류", text[i:i + 400])[0] if i >= 0 else ""
     for m in re.finditer(r"(\d{2})\.\s*(\d{1,2})\.\s*(\d{1,2})", seg):
         try:
             ds.append(dt.date(2000 + int(m[1]), int(m[2]), int(m[3])))
@@ -114,12 +115,19 @@ def fetch_applyhome(today: dt.date) -> list[dict]:
 def fetch_gh(today: dt.date, seen: set[str] | None = None) -> list[dict]:
     """GH 새·최근 글. 상세는 7곳 안인 것만 남기고, 마감이 지난 글은 뺀다. seen 에 있어도 접수 중이면 돌려준다(추적용)."""
     out = []
+    fails = 0
     for g in parse_gh_list(_get(GH_LIST), today):
-        v = parse_gh_view(_get(GH_VIEW.format(no=g["id"])))
+        try:                                            # 글 1건 실패가 GH 전체 실패가 되지 않게
+            v = parse_gh_view(_get(GH_VIEW.format(no=g["id"])), g["title"])
+        except Exception:
+            fails += 1
+            continue
         if not v["cities"]:
             continue
         if v["end"] and dt.date.fromisoformat(v["end"]) < today:
             continue
         out.append({**g, "cities": v["cities"], "begin": v["begin"], "end": v["end"],
                     "url": GH_VIEW.format(no=g["id"])})
+    if fails:
+        print(f"gh: 상세 {fails}건 읽기 실패 — 건너뜀")
     return out

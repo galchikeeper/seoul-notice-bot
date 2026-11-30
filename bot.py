@@ -350,7 +350,8 @@ def collect(state: dict, today: dt.date):
             cur = {n.get("board_id") for n in news}
             for x in rows:                              # 접수 중인 동안은 마감 추적에 올린다(마감 당일 카드)
                 nn = mk(x)
-                if x.get("end") and nn["board_id"] not in cur and (nn.get("days_left") or 0) >= 0:
+                if (x.get("end") and nn["board_id"] not in cur and (nn.get("days_left") or 0) >= 0
+                        and tnorm(x["title"]) not in set(state.get("myhome_alerted", []))):   # 마이홈이 알린 같은 제목은 그쪽이 맡는다
                     open_now.append(nn)
         except Exception as e:
             errors.append(f"{label} 확인 실패: {type(e).__name__}")
@@ -418,7 +419,7 @@ def dedupe(news: list[dict], state: dict) -> list[dict]:
                 print(f"skip(이미 다른 출처로 알림): 마이홈 — {(n.get('raw_title') or n['title'])[:50]}")
                 continue
             mh_sent.append(k)
-        elif n.get("source") in ("sh", "elyes") and k in mh_before:
+        elif n.get("source") in ("sh", "elyes", "applyhome", "gh") and k in mh_before:
             print(f"skip(이미 마이홈으로 알림): {n.get('source')} — {(n.get('raw_title') or n['title'])[:50]}")
             continue
         keep.append(n)

@@ -161,6 +161,7 @@ def _merge_same_title(out: list[dict], log=print) -> list[dict]:
     best: dict[str, dict] = {}
     for x in out:
         k = _title_key(x["title"])
+        k = k + "|" + x.get("insttNm", "") + "|" + x.get("region", "").split(" ")[0] if len(k) >= 10 else k
         if len(k) < 10 or k not in best:
             best[k + ("" if len(k) >= 10 else "|" + x["id"])] = x
             continue
