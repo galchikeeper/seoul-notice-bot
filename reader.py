@@ -482,7 +482,21 @@ def deadline_from_text(text: str) -> str:
             ds = [_date_of(m) for m in YMD.finditer(ln2) if _ok(m)]
             if ds:
                 return _fmt(max(ds))
-    return _deadline_from_columns(lines)
+    d = _deadline_from_rows(lines)
+    return d or _deadline_from_columns(lines)
+
+
+ROW_RANGE = re.compile(r"^\s*(?:신청|청약|서류)\s*접수\b[^~\n]*?(?:20)?(\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?\s*~\s*(?:20)?(\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
+
+
+def _deadline_from_rows(lines: list[str]) -> str:
+    """일정 표의 세로 줄 '신청접수 2026.11.30 ~ 2026.12.07 …'(SH 특화형 매입임대 313943),
+    '서류접수 26.11.30 ~26.12.01 …'(313947, 두 자리 연도): 줄 맨 앞이 접수 단계이고 같은 줄에 'A ~ B' 가 있을 때만 B 를 마감으로 쓴다."""
+    for ln in lines:
+        m = ROW_RANGE.match(ln)
+        if m and 1 <= int(m.group(6)) <= 12 and 1 <= int(m.group(7)) <= 31:
+            return f"{int(m.group(6))}/{int(m.group(7))}" + (f"({m.group(8)})" if m.group(8) else "")
+    return ""
 
 
 def apply_start_from_text(text: str) -> str:
@@ -499,6 +513,10 @@ def apply_start_from_text(text: str) -> str:
                 (y, mo, d), wd = _date_of(m)
                 s = f"{mo}/{d}" + (f"({wd})" if wd else "")
                 return s + (f" {m.group(5)}" if m.group(5) else "")
+    for ln in lines:  # 세로 일정 표 '신청접수 A ~ B'
+        m = ROW_RANGE.match(ln)
+        if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31:
+            return f"{int(m.group(2))}/{int(m.group(3))}" + (f"({m.group(4)})" if m.group(4) else "")
     return ""
 
 
