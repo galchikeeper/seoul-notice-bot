@@ -65,6 +65,8 @@ jobs:
       SLACK_TABLE_COLS: "full"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # 예약이 밀려 겹쳐도 앞 실행이 푸시한 최신 state.json 에서 시작한다
 
       # 슬랙이 유일한 알림 수단이므로 웹훅이 비어 있으면 조용히 넘어가지 않고 여기서 실패로 멈춘다.
       # (실패하면 뒤의 결과 커밋도 돌지 않아 '커밋 = 발송 성공' 구조가 유지된다)
@@ -152,6 +154,15 @@ jobs:
           git add state.json cards/ failures.jsonl || true
           git diff --staged --quiet || git commit -m "공고 확인 $(TZ=Asia/Seoul date +%Y-%m-%d)"
           git push   # 실패를 숨기지 않는다(발송은 됐는데 커밋이 안 올라간 상황을 실패로 드러냄)
+
+      # 슬랙 일부 실패로 봇이 실패 종료하면 위 커밋 단계가 건너뛰어진다 — 이미 나간 카드의 기록(sent_keys)만이라도 올려 재실행 때 중복 발송을 막는다
+      - name: 실패 시 발송 기록 커밋
+        if: failure() && inputs.slack_test != '1' && inputs.dry_run != '1' && inputs.elyes_preview != '1' && inputs.test_send == '' && inputs.site_report != '1'
+        run: |
+          git config user.name  "notice-bot"
+          git config user.email "notice-bot@users.noreply.github.com"
+          git add state.json failures.jsonl || true
+          git diff --staged --quiet || (git commit -m "공고 발송 기록(슬랙 일부 실패) $(TZ=Asia/Seoul date +%Y-%m-%d)" && git push) || true
 
       - name: 오래된 카드 정리 (60일)
         if: inputs.slack_test != '1' && inputs.dry_run != '1' && inputs.elyes_preview != '1' && inputs.test_send == '' && inputs.site_report != '1'

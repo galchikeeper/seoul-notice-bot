@@ -208,10 +208,13 @@ def dday_days(deadline: str, today: dt.date) -> int | None:
         return None
     # 연도 표기가 없으니 오늘에서 가장 가까운 해로 본다(연말·연초를 걸친 접수기간).
     # 예전 식은 1월에 12/30 마감을 '약 360일 뒤'로 봐 마감된 공고를 계속 접수 중으로 추적했다.
-    if (d - today).days > 183:
-        d = d.replace(year=d.year - 1)
-    elif (d - today).days < -183:
-        d = d.replace(year=d.year + 1)
+    try:
+        if (d - today).days > 183:
+            d = d.replace(year=d.year - 1)
+        elif (d - today).days < -183:
+            d = d.replace(year=d.year + 1)
+    except ValueError:                           # 2/29 가 없는 해
+        return None
     return (d - today).days
 
 

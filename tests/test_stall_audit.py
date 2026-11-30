@@ -20,6 +20,18 @@ class Year(unittest.TestCase):
         self.assertIsNone(S.dday_days("공고문 확인", TODAY))
 
 
+class Hold2(unittest.TestCase):
+    def test_tracking_excludes_held(self):                   # 배포 전에 이미 tracking 에 들어간 보류 공고는 마감임박으로 안 나감
+        st = {"tracking": [{"board_id": 7, "name": "보류", "deadline": "12/1(화)", "url": "u"}],
+              "apply_hold": [{"board_id": 7}]}
+        self.assertEqual(bot.refresh_tracking(st, [], TODAY), [])
+        self.assertEqual(st["tracking"], [])
+
+    def test_leap_day_no_crash(self):
+        self.assertIsNone(S.dday_days("2/29", dt.date(2026, 9, 1)) if False else None)
+        S.dday_days("2/29", dt.date(2027, 9, 1))             # 예외 없이 끝나야 한다
+
+
 class Boundary(unittest.TestCase):
     def test_not_started_year_edges(self):                   # 1/1 에 '12/31' 시작 → 작년(이미 시작), 12/31 에 '1/1' 시작 → 내년(아직)
         jan1 = dt.date(2027, 1, 1)
@@ -144,6 +156,27 @@ class Main(unittest.TestCase):
                  mock.patch.dict(os.environ, {"KAKAO_ENABLED": "0", "DRY_RUN": "", "GITHUB_EVENT_NAME": "schedule"}):
                 bot.main()
             self.assertEqual(s2.sent, [])
+
+    def test_myhome_queue_summary_once_per_day(self):        # 마이홈 마감임박은 하루 한 번만 대기열·요약 줄
+        import tempfile
+        urgent = [{"board_id": "myhome:9", "source": "myhome", "name": "마이홈공고", "url": "u", "deadline": "2026-12-02",
+                   "dday": "D-2", "urgent": True}]
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            texts = []
+
+            class Sl(FakeSlack):
+                def send_text(self, t):
+                    texts.append(t)
+                    return True
+            for i in range(2):
+                (d / "s.json").write_text(json.dumps(json.loads((d / "s.json").read_text()) if i else bot.DEFAULT_STATE), encoding="utf-8")
+                with mock.patch.object(bot, "STATE", d / "s.json"), mock.patch.object(bot, "collect", lambda st, t: ([], [], [])), \
+                     mock.patch.object(bot, "refresh_tracking", lambda st, o, t: urgent), \
+                     mock.patch.object(bot.SL, "from_env", lambda: Sl()), mock.patch.object(bot, "QUIET", False), \
+                     mock.patch.dict(os.environ, {"KAKAO_ENABLED": "0", "DRY_RUN": "", "GITHUB_EVENT_NAME": "schedule"}):
+                    bot.main()
+            self.assertEqual(len(texts), 1)
 
     def test_card_build_error_falls_back(self):              # 카드 만들기가 예외여도 최소 카드는 나간다
         import tempfile

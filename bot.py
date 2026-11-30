@@ -405,8 +405,11 @@ def refresh_tracking(state: dict, open_now: list[dict], today: dt.date) -> list[
         key = str(row.get("board_id") or row.get("url"))
         keep[key] = {**keep.get(key, {}), **row}
 
+    held = {str(h.get("board_id")) for h in state.get("apply_hold") or []}   # 신청 시작 전 보류 공고는 시작 뒤에 보낸다
     alive, urgent = [], []
     for row in keep.values():
+        if str(row.get("board_id")) in held:
+            continue
         left = S.dday_days(row.get("deadline", ""), today)
         if left is None or left < 0:
             continue                      # 마감된 건 목록에서 뺀다
@@ -1121,6 +1124,7 @@ def main() -> int:
 
     # 2-b) 슬랙 — 공고 1건 = 카드 1개. 마감임박을 먼저, 신규는 전부.
     slack_msgs = slack_failed = 0
+    queued_keys: list[str] = []                  # 맥북 대기열에 넣은 마이홈 공고 키(저장 성공 때만 '오늘 처리함'으로 기록)
     sent_now: list[str] = []                     # 이번 실행에서 슬랙에 실제로 나간 공고 키
     done_today = set(state.get("sent_keys", {}).get("keys", [])) if state.get("sent_keys", {}).get("date") == str(today) else set()
     # 같은 날 여러 번 도는 정기 실행(GitHub 예약이 몇 시간씩 밀려 아침 실행을 앞당겨 추가함): 첫 실행 뒤에는 '없음' 줄을 보내지 않는다
@@ -1138,6 +1142,7 @@ def main() -> int:
         def take(n: dict, kind: str) -> None:
             if MYHOME_ON_MAC and n.get("source") == "myhome":
                 queued.append(myhome_queue_item(n, kind, today))
+                queued_keys.append(str(n.get("board_id") or n.get("url")))
             else:
                 try:
                     c = gated(n, today)
@@ -1235,7 +1240,7 @@ def main() -> int:
         state["spacereits"][sl] = v
     state["myhome_queue"] = myhome_queue_merge(state.get("myhome_queue", []), queued, today)
     state["checked"] = str(today)
-    state["sent_keys"] = {"date": str(today), "keys": sorted(done_today | set(sent_now))}
+    state["sent_keys"] = {"date": str(today), "keys": sorted(done_today | set(sent_now) | set(queued_keys))}
     if os.environ.get("DRY_RUN") == "1":
         print("dry_run: 상태 파일 저장 안 함")
     else:
