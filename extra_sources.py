@@ -88,6 +88,8 @@ def parse_gh_view(html: str, title: str = "") -> dict:
     text = re.split(r"이전글\s*:", text)[0]               # 이전글·다음글 제목의 시·군·날짜가 섞이지 않게
     body = re.split(r"관련\s*문의", text)[0]               # 센터 관할 목록([광명, 수원…])에 속지 않게
     cities = [c for c in NEAR if c in body or c in title]
+    if not cities:                                      # 본문·제목에 없으면 센터 관할 목록이라도 본다(청년 매입임대처럼 시·군을 관할로만 적는 글)
+        cities = [c for c in NEAR if c in text]
     ds = []
     i = text.find("접수기간")
     if i < 0:
