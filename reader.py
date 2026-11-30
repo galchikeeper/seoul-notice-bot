@@ -204,6 +204,7 @@ def pdf_text(data: bytes, pages: int = 20) -> tuple[str, str]:
         doc = pdfium.PdfDocument(data)
         text = "\n".join(doc[i].get_textpage().get_text_range() for i in range(min(len(doc), pages)))
         how = "PDF 글자(pdfium — pdfplumber 열기 실패)"
+    text = text.replace("\x00", " ")       # 일부 PDF(SH 314150 일정 줄)는 띄어쓰기를 NUL 글자로 내보낸다 → \s 가 안 먹음
     if len(_ns(text)) >= 300:
         return text, how
     # 글자가 거의 없음 = 스캔·그림 PDF → 쪽을 그림으로 바꿔 OCR
@@ -477,13 +478,33 @@ def deadline_from_text(text: str) -> str:
             tilde = [_date_of(m) for m in re.finditer(r"~\s*" + YMD.pattern, ln2) if _ok(m)]
             if tilde:
                 return _fmt(max(tilde))
+            m2 = re.search(r"~\s*(?:20\d{2}\s*[.\-]\s*)?(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?", ln2)
+            if m2 and 1 <= int(m2.group(1)) <= 12 and 1 <= int(m2.group(2)) <= 31:   # 끝 날짜의 연도 생략('… 10:00 ~ 12. 18.(금)')
+                return f"{int(m2.group(1))}/{int(m2.group(2))}" + (f"({m2.group(3)})" if m2.group(3) else "")
             if mixed:
                 continue
             ds = [_date_of(m) for m in YMD.finditer(ln2) if _ok(m)]
             if ds:
                 return _fmt(max(ds))
     d = _deadline_from_rows(lines)
-    return d or _deadline_from_columns(lines)
+    return d or _deadline_from_label_line(lines) or _deadline_from_columns(lines)
+
+
+LABEL_RANGE = re.compile(
+    r"(?:신청|청약)\s*접수\s*[:：]?[^~\n]*?(?:20\d{2}\s*[.\-]\s*)?(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?"
+    r"\s*(?:\d{1,2}:\d{2})?\s*~\s*(?:20\d{2}\s*[.\-]\s*)?(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
+
+
+def _deadline_from_label_line(lines: list[str]) -> str:
+    """'* 인터넷 청약 신청접수: 2026. 12. 14.(월) 10:00 ~ 12. 18.(금) 17:00'(SH 우선공급 314150): 같은 줄에 '신청접수' 와
+    'A ~ B' 가 있고 B 의 연도가 빠져도 B 를 마감으로 쓴다(서류제출·계약·등기 줄은 제외)."""
+    for ln in lines:
+        if re.search(r"서류|계약|등기|발표", ln):
+            continue
+        m = LABEL_RANGE.search(ln)
+        if m and 1 <= int(m.group(4)) <= 12 and 1 <= int(m.group(5)) <= 31:
+            return f"{int(m.group(4))}/{int(m.group(5))}" + (f"({m.group(6)})" if m.group(6) else "")
+    return ""
 
 
 ROW_RANGE = re.compile(r"^\s*(?:신청|청약|서류)\s*접수\b[^~\n]*?(?:20)?(\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?\s*~\s*(?:20)?(\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
@@ -517,10 +538,17 @@ def apply_start_from_text(text: str) -> str:
         m = ROW_RANGE.match(ln)
         if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31:
             return f"{int(m.group(2))}/{int(m.group(3))}" + (f"({m.group(4)})" if m.group(4) else "")
+    for ln in lines:  # '인터넷 청약 신청접수: A 10:00 ~ B'
+        if re.search(r"서류|계약|등기|발표", ln):
+            continue
+        m = LABEL_RANGE.search(ln)
+        if m and 1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31:
+            t = re.search(r"(\d{1,2}:\d{2})\s*~", ln)
+            return f"{int(m.group(1))}/{int(m.group(2))}" + (f"({m.group(3)})" if m.group(3) else "") + (f" {t.group(1)}" if t else "")
     return ""
 
 
-YMD2 = re.compile(r"[‘'’`]\s*(\d{2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
+YMD2 =re.compile(r"[‘'’`]\s*(\d{2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
 STEP = re.compile(r"모집공고|청약접수|신청접수|인터넷청약|청약신청|서류제출|서류접수|자산소명|당첨자발표|계약체결")
 
 
@@ -600,9 +628,38 @@ def rent_rows_from_text(text: str) -> list[dict]:
         label = sup.group(0).replace(" ", "") if sup else label[:16]
         out.append({"kind": "", "label": label, "area": area,
                     "prices": [{"ratio": "-", "deposit": round(dep / 10_000, 2), "rent": round(rent / 10_000, 2)}]})
+    if not out:
+        out = _list_rows(lines)
     if not out and re.search(r"단위\s*[:：]?\s*만\s*원", text or ""):
         out = _man_rows(lines)
     return out if 1 <= len(out) <= 40 else []
+
+
+LIST_ROW = re.compile(r"^\s*\d+\s+(?:\S+\s+)?(\S+구)\s+\d{3,4}\s+.*?\s(\d{2,3}(?:\.\d{1,2})?)\s+\S+\s+(\d{2,3}[A-Z]?)\s+"
+                      r"(?:전체동\s*설치|일부동\s*설치|미설치|설치|없음)\s+(\d{1,3}(?:,\d{3})+)\s+(\d[\d,\s]*)\s*$")
+
+
+def _list_rows(lines: list[str]) -> list[dict]:
+    """SH 주택목록 표('번호 구분 자치구 호 주택명 주소 전용면적 구조 주택형 승강기 임대보증금 월임대료', 314150): 한 줄 = 한 호.
+    PDF 가 월 임대료의 천 단위 앞자리를 띄어 쓴다('1,000,000 3 73,600' = 373,600원) → 숫자 사이 공백을 붙여 읽는다.
+    같은 자치구·주택형·면적·금액은 한 행으로 합친다."""
+    out, seen = [], set()
+    for ln in lines:
+        m = LIST_ROW.match(ln)
+        if not m:
+            continue
+        gu, area, typ, dep, rent = m.groups()
+        dep = int(dep.replace(",", ""))
+        rent = int(re.sub(r"[\s,]", "", rent))
+        if not (100_000 <= dep <= 1_500_000_000 and 10_000 <= rent <= 3_000_000):
+            continue
+        key = (gu, typ, area, dep, rent)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"kind": "", "label": f"{gu} {typ}", "area": area,
+                    "prices": [{"ratio": "-", "deposit": round(dep / 10_000, 2), "rent": round(rent / 10_000, 2)}]})
+    return out
 
 
 def _man_rows(lines: list[str]) -> list[dict]:
