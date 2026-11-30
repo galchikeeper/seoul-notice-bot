@@ -641,6 +641,8 @@ def _not_started(start: str, today: dt.date) -> bool:
     if not m:
         return False
     now = dt.datetime.now(KST).replace(tzinfo=None)
+    if now.date() != today:                        # 시험·재현에서 today 를 바꾼 경우: 그 날 정오 기준(실제 시계에 기대지 않는다)
+        now = dt.datetime.combine(today, dt.time(12, 0))
     d = dt.datetime(today.year, int(m.group(1)), int(m.group(2)), int(m.group(3) or 0), int(m.group(4) or 0))
     if (now - d).days > 180:
         d = d.replace(year=d.year + 1)
