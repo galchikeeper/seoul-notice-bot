@@ -35,6 +35,7 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 CDN = "https://cdn.jsdelivr.net/gh/{repo}@{branch}/cards/{name}"
 
 URGENT_DAYS = int(os.environ.get("URGENT_DAYS", "3"))  # 마감 N일 이내면 마감임박
+ELYES_TRACK_DAYS = int(os.environ.get("ELYES_TRACK_DAYS", "14"))  # 엘리스: 이 기간 안에 올라온 글은 마감 추적
 SPACEREITS_ENABLED = os.environ.get("SPACEREITS_ENABLED", "0") == "1"  # 공간지원리츠는 맥북에서 확인(해외 IP 차단)
 # 마이홈 카드는 여기서 보내지 않고 state['myhome_queue'] 에 넣는다 → 맥북(housing-local/myhome_local.py)이
 # 한국 IP 로 공고 페이지·첨부를 읽어 보낸다(myhome.go.kr 은 GitHub 서버에서 접속이 막힘, 2026-11-24)
@@ -262,12 +263,14 @@ def collect(state: dict, today: dt.date):
         el = S.fetch_elyes(regions)
         if not el:
             raise ValueError("글 목록 0건")
-        board("엘리스", "elyes_seen", el, lambda x: {
-            "board_id": f"elyes:{x['id']}", "source": "elyes", "title": f"롯데 엘리스 — {x['title']}"
-                                        + (" (지역 미확인)" if x["region"] == "미확인" else ""),
-            "name": x["title"][:40], "raw_title": x["title"], "kicker": "롯데 엘리스 모집공고", "addr": "",
-            "deadline": "", "dday": "", "urgent": False, "is_recruit": True, "types": [],
-            "url": x["url"], "site": "", "pdf": None, "images": x.get("images", []), "posted": x.get("date", "")})
+        def ely_notice(x):
+            return {
+                "board_id": f"elyes:{x['id']}", "source": "elyes", "title": f"롯데 엘리스 — {x['title']}"
+                                            + (" (지역 미확인)" if x["region"] == "미확인" else ""),
+                "name": x["title"][:40], "raw_title": x["title"], "kicker": "롯데 엘리스 모집공고", "addr": "",
+                "deadline": "", "dday": "", "urgent": False, "is_recruit": True, "types": [],
+                "url": x["url"], "site": "", "pdf": None, "images": x.get("images", []), "posted": x.get("date", "")}
+        board("엘리스", "elyes_seen", el, ely_notice)
         now = dt.datetime.now(KST).replace(tzinfo=None)
         if now.date() != today:                       # 시험에서 today 를 바꾼 경우
             now = dt.datetime.combine(today, dt.time(12, 0))
@@ -278,6 +281,25 @@ def collect(state: dict, today: dt.date):
                 errors.append(f"엘리스 공고문 읽기 실패({type(ex).__name__}) — 제목 마감만 사용")
                 return elyes_enrich({**n, "images": []}, now)
         news[:] = [e for e in (_safe_enrich(n) if n.get("source") == "elyes" else n for n in news) if e]
+        # 엘리스도 접수가 열려 있는 동안은 마감 추적에 올린다(2026-11-30: 원효루미니·남영 롯데캐슬이 마감 당일에도
+        # 슬랙에 안 나온 건 — 엘리스는 처음 한 번만 보내고 추적 목록에 없었다). 이미 알린 공고는 최근 글만 다시 읽는다.
+        new_ids = {n.get("board_id") for n in news if n.get("source") == "elyes"}
+        open_now.extend(n for n in news if n.get("source") == "elyes" and (n.get("days_left") or 0) >= 0
+                        and n.get("deadline"))
+        cut = today - dt.timedelta(days=ELYES_TRACK_DAYS)
+        for x in el:
+            if not x["mine"] or f"elyes:{x['id']}" in new_ids:
+                continue
+            m = re.match(r"(\d{4})\.(\d{1,2})\.(\d{1,2})", x.get("date") or "")
+            try:
+                posted = dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None
+            except ValueError:
+                posted = None
+            if posted is None or posted < cut:
+                continue
+            e = _safe_enrich(ely_notice(x))
+            if e and e.get("deadline") and (e.get("days_left") or 0) >= 0:
+                open_now.append(e)
     except Exception as e:
         errors.append(f"롯데 엘리스 확인 실패: {type(e).__name__}")
 
@@ -369,10 +391,19 @@ def refresh_tracking(state: dict, open_now: list[dict], today: dt.date) -> list[
         alive.append(row)
         if left <= URGENT_DAYS:
             urgent.append(row)
-    alive.sort(key=lambda r: r["days_left"])
-    urgent.sort(key=lambda r: r["days_left"])
-    state["tracking"] = alive
+    alive.sort(key=lambda r: deadline_key(r, today))
+    urgent.sort(key=lambda r: deadline_key(r, today))
+    # 엘리스 행은 공고문 읽은 값(날짜 객체 등)이 들어 있어 저장하지 않는다 — 매 실행마다 다시 읽어 채운다
+    state["tracking"] = [r for r in alive if r.get("source") != "elyes"]
     return urgent
+
+
+def deadline_key(n: dict, today: dt.date) -> tuple[int, int]:
+    """마감이 빠른 순 정렬 키: (남은 일수, 마감 시각 분). 시각이 없으면 하루의 끝으로 본다."""
+    d = n.get("deadline") or ""
+    left = S.dday_days(d, today)
+    m = re.search(r"(\d{1,2}):(\d{2})", d)
+    return (left if left is not None else 999, int(m[1]) * 60 + int(m[2]) if m else 24 * 60)
 
 
 # ─────────────────────────── 카드 ───────────────────────────
@@ -1038,11 +1069,15 @@ def main() -> int:
         seen: set[str] = set()
         by_key = {str(n.get("board_id") or n.get("url")): n for n in news}
 
+        order: dict[int, tuple[int, int]] = {}       # 카드 → 마감 정렬 키
+
         def take(n: dict, kind: str) -> None:
             if MYHOME_ON_MAC and n.get("source") == "myhome":
                 queued.append(myhome_queue_item(n, kind, today))
             else:
-                cards.append(gated(n, today))
+                c = gated(n, today)
+                order[id(c)] = deadline_key(n, today)
+                cards.append(c)
         for r in ([] if QUIET else urgent_open):
             key = str(r.get("board_id") or r.get("url"))
             seen.add(key)
@@ -1060,6 +1095,8 @@ def main() -> int:
             print(f"slack: 마이홈 {len(queued)}건은 맥북 대기열로 — " + ", ".join(q["n"]["name"][:20] for q in queued))
         small = [c for c in cards if c["skip"]]
         cards = [c for c in cards if not c["skip"]]
+        # 마감임박(마감 빠른 순) → 신규(기존 순서). 정렬은 안정 정렬이라 신규끼리 순서는 그대로
+        cards.sort(key=lambda c: (0, *order.get(id(c), (999, 0))) if c["urgent"] else (1, 0, 0))
         print(f"slack: 전용 {MIN_AREA:g}㎡ 미만으로 제외 {len(small)}건"
               + (" — " + ", ".join(c["top"][:30] for c in small) if small else ""))
         n_urgent = sum(1 for c in cards if c["urgent"])
