@@ -275,21 +275,29 @@ def collect(state: dict, today: dt.date):
         now = dt.datetime.now(KST).replace(tzinfo=None)
         if now.date() != today:                       # 시험에서 today 를 바꾼 경우
             now = dt.datetime.combine(today, dt.time(12, 0))
-        def _safe_enrich(n):                          # OCR 중 예외가 나도 이미지 없이 제목 마감만으로 처리
+        def _safe_enrich(n, report=True):             # OCR 중 예외가 나도 이미지 없이 제목 마감만으로 처리
             try:
                 return elyes_enrich(n, now)
             except Exception as ex:
-                errors.append(f"엘리스 공고문 읽기 실패({type(ex).__name__}) — 제목 마감만 사용")
+                msg = f"엘리스 공고문 읽기 실패({type(ex).__name__}) — 제목 마감만 사용"
+                print(f"elyes: {msg} — {str(n.get('title'))[:30]}")
+                if report and msg not in errors:      # 추적 글마다 쌓여 '확인 일부 실패' 머리글이 매번 붙지 않게 한 번만
+                    errors.append(msg)
                 return elyes_enrich({**n, "images": []}, now)
         news[:] = [e for e in (_safe_enrich(n) if n.get("source") == "elyes" else n for n in news) if e]
         # 엘리스도 접수가 열려 있는 동안은 마감 추적에 올린다(2026-11-30: 원효루미니·남영 롯데캐슬이 마감 당일에도
         # 슬랙에 안 나온 건 — 엘리스는 처음 한 번만 보내고 추적 목록에 없었다). 이미 알린 공고는 최근 글만 다시 읽는다.
         new_ids = {n.get("board_id") for n in news if n.get("source") == "elyes"}
+        # 이미 마이홈으로 알린 같은 제목은 dedupe 가 신규에서 빼므로 추적에서도 뺀다(마감임박 카드로 또 나가지 않게)
+        mh_done = set(state.get("myhome_alerted", []))
+        def _by_myhome(title):
+            k = tnorm(title)
+            return len(k) >= 10 and k in mh_done
         open_now.extend(n for n in news if n.get("source") == "elyes" and (n.get("days_left") or 0) >= 0
-                        and n.get("deadline"))
+                        and n.get("deadline") and not _by_myhome(n.get("raw_title") or n.get("title")))
         cut = today - dt.timedelta(days=ELYES_TRACK_DAYS)
         for x in el:
-            if not x["mine"] or f"elyes:{x['id']}" in new_ids:
+            if not x["mine"] or f"elyes:{x['id']}" in new_ids or _by_myhome(x["title"]):
                 continue
             m = re.match(r"(\d{4})\.(\d{1,2})\.(\d{1,2})", x.get("date") or "")
             try:
@@ -298,7 +306,11 @@ def collect(state: dict, today: dt.date):
                 posted = None
             if posted is None or posted < cut:
                 continue
-            e = _safe_enrich(ely_notice(x))
+            try:                                  # 재확인 중 예외가 신규 처리 결과까지 '확인 실패'로 만들지 않게 글마다 따로
+                e = _safe_enrich(ely_notice(x), report=False)
+            except Exception as ex:
+                print(f"elyes: 재확인 실패 {type(ex).__name__} — {x['title'][:30]}")
+                continue
             if e and not e.get("deadline"):
                 print(f"elyes: 마감일을 못 읽어 추적 못 함 — {x['title'][:40]}")      # 공고문 OCR·제목 모두 실패(남영 롯데캐슬 유형)
             if e and e.get("deadline") and (e.get("days_left") or 0) >= 0:
@@ -660,6 +672,8 @@ def _not_started(start: str, today: dt.date) -> bool:
     d = dt.datetime(today.year, int(m.group(1)), int(m.group(2)), int(m.group(3) or 0), int(m.group(4) or 0))
     if (now - d).days > 180:
         d = d.replace(year=d.year + 1)
+    elif (d - now).days > 180:                     # 1/1 에 '12/31' 시작 → 작년 12/31(이미 시작함)
+        d = d.replace(year=d.year - 1)
     return d > now
 
 

@@ -20,6 +20,17 @@ class Year(unittest.TestCase):
         self.assertIsNone(S.dday_days("공고문 확인", TODAY))
 
 
+class Boundary(unittest.TestCase):
+    def test_not_started_year_edges(self):                   # 1/1 에 '12/31' 시작 → 작년(이미 시작), 12/31 에 '1/1' 시작 → 내년(아직)
+        jan1 = dt.date(2027, 1, 1)
+        self.assertFalse(bot._not_started("12/31(목) 09:00", jan1))
+        self.assertTrue(bot._not_started("1/1(금) 18:00", dt.date(2026, 12, 31)))
+        self.assertFalse(bot._not_started("11/30(월) 00:00", TODAY))
+
+    def test_dday_jan2_dec31(self):
+        self.assertEqual(S.dday_days("12/31(목)", dt.date(2027, 1, 2)), -2)
+
+
 class Myhome(unittest.TestCase):
     def test_iso_deadline(self):
         self.assertEqual(S.dday_days("2026-12-02", TODAY), 2)
