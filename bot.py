@@ -1187,9 +1187,10 @@ def main() -> int:
                 try:
                     c = gated(n, today)
                     if n.get("preview"):               # 신청 시작 전 공고의 예고 카드: 머리에 표시하고 마감임박 정렬에서 뺀다
-                        c["top"] = "⏳ 예고 · " + c["top"]
+                        c["top"] = "⏳ 예고 · " + re.sub(r"^⚠️ D-\d+ · ", "", c["top"])   # 마감임박 머리말과 겹치지 않게
                         c["title"] = c["top"]
                         c["urgent"] = False
+                        c["apply_url"] = ""            # 신청 시작 전이라 '신청하기' 버튼을 달지 않는다(보류 이유와 같음)
                 except Exception as ex:               # 한 건이 터져도 나머지 카드는 보낸다(2026-11-30 점검)
                     print(f"slack: 카드 만들기 실패 {type(ex).__name__} — {str(n.get('title'))[:30]}")
                     errors.append(f"카드 만들기 실패({type(ex).__name__}): {str(n.get('name') or n.get('title'))[:20]}")

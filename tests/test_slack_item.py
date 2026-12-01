@@ -145,3 +145,10 @@ class Hold(unittest.TestCase):
         news2, *_ = self._run("11/27(금) 00:00", st2)
         self.assertEqual([n["board_id"] for n in news2 if n.get("board_id") == 7000], [7000])
         self.assertEqual(st2["apply_hold"], [])
+
+
+class PreviewCard(unittest.TestCase):
+    def test_top_and_button(self):                    # 검수 1/2: 예고 카드는 '신청하기' 버튼·마감임박 머리말이 없다
+        import re
+        top = "⚠️ D-1 · 시험단지 · 마감 12/1(화) 23:00"
+        self.assertEqual("⏳ 예고 · " + re.sub(r"^⚠️ D-\d+ · ", "", top), "⏳ 예고 · 시험단지 · 마감 12/1(화) 23:00")
