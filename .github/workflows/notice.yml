@@ -153,7 +153,8 @@ jobs:
           git config user.email "notice-bot@users.noreply.github.com"
           git add state.json cards/ failures.jsonl || true
           git diff --staged --quiet || git commit -m "공고 확인 $(TZ=Asia/Seoul date +%Y-%m-%d)"
-          git push   # 실패를 숨기지 않는다(발송은 됐는데 커밋이 안 올라간 상황을 실패로 드러냄)
+          # 실행 중 main 에 다른 커밋이 올라가도 rebase 후 재시도(최대 3회). 끝내 실패하면 단계 실패(숨기지 않음)
+          scripts/push_retry.sh
 
       # 슬랙 일부 실패로 봇이 실패 종료하면 위 커밋 단계가 건너뛰어진다 — 이미 나간 카드의 기록(sent_keys)만이라도 올려 재실행 때 중복 발송을 막는다
       - name: 실패 시 발송 기록 커밋
@@ -162,11 +163,13 @@ jobs:
           git config user.name  "notice-bot"
           git config user.email "notice-bot@users.noreply.github.com"
           git add state.json failures.jsonl || true
-          git diff --staged --quiet || (git commit -m "공고 발송 기록(슬랙 일부 실패) $(TZ=Asia/Seoul date +%Y-%m-%d)" && git push) || true
+          git diff --staged --quiet || git commit -m "공고 발송 기록(슬랙 일부 실패) $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          # 앞 '결과 커밋' 의 푸시가 실패해 커밋만 남은 경우도 여기서 다시 올린다(올릴 게 없으면 바로 통과). 끝내 실패하면 단계 실패
+          scripts/push_retry.sh
 
       - name: 오래된 카드 정리 (60일)
         if: inputs.slack_test != '1' && inputs.dry_run != '1' && inputs.elyes_preview != '1' && inputs.test_send == '' && inputs.site_report != '1'
         run: |
           find cards -name '*.png' -mtime +60 -delete || true
           git add cards/ || true
-          git diff --staged --quiet || (git commit -m "오래된 카드 정리" && git push) || true
+          git diff --staged --quiet || { git commit -m "오래된 카드 정리" && scripts/push_retry.sh; }

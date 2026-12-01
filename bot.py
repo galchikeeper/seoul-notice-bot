@@ -345,7 +345,10 @@ def collect(state: dict, today: dt.date):
                                     ("GH", "gh_seen", XS.fetch_gh, "gh")):
         mk = lambda x, src=src: extra_notice(src, x, today)
         try:
-            rows = fetch(today)
+            res = fetch(today)
+            rows, fails = res if isinstance(res, tuple) else (res, [])     # GH 는 (공고, 읽기 실패한 글)
+            if fails:                                                      # 못 읽은 글은 seen 에 안 올라가 다음 실행에서 다시 시도된다
+                errors.append(f"{label} 상세 {len(fails)}건 읽기 실패: " + " / ".join(f["title"][:20] + "…" for f in fails[:3]))
             board(label, key, [{**x, "mine": True} for x in rows], mk)
             cur = {n.get("board_id") for n in news}
             for x in rows:                              # 접수 중인 동안은 마감 추적에 올린다(마감 당일 카드)

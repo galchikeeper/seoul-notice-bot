@@ -114,15 +114,16 @@ def fetch_applyhome(today: dt.date) -> list[dict]:
     return parse_applyhome(_get(AH_URL), today)
 
 
-def fetch_gh(today: dt.date, seen: set[str] | None = None) -> list[dict]:
-    """GH 새·최근 글. 상세는 7곳 안인 것만 남기고, 마감이 지난 글은 뺀다. seen 에 있어도 접수 중이면 돌려준다(추적용)."""
+def fetch_gh(today: dt.date, seen: set[str] | None = None) -> tuple[list[dict], list[dict]]:
+    """GH 새·최근 글 → (공고들, 읽기 실패한 글들[{id,title}]). 상세는 7곳 안인 것만 남기고, 마감이 지난 글은 뺀다.
+    seen 에 있어도 접수 중이면 돌려준다(추적용). 실패한 글은 호출한 쪽이 '확인 실패'로 알리고 seen 에 올리지 않는다(2026-12-01)."""
     out = []
-    fails = 0
+    fails: list[dict] = []
     for g in parse_gh_list(_get(GH_LIST), today):
         try:                                            # 글 1건 실패가 GH 전체 실패가 되지 않게
             v = parse_gh_view(_get(GH_VIEW.format(no=g["id"])), g["title"])
         except Exception:
-            fails += 1
+            fails.append({"id": g["id"], "title": g["title"]})
             continue
         if not v["cities"]:
             continue
@@ -131,5 +132,5 @@ def fetch_gh(today: dt.date, seen: set[str] | None = None) -> list[dict]:
         out.append({**g, "cities": v["cities"], "begin": v["begin"], "end": v["end"],
                     "url": GH_VIEW.format(no=g["id"])})
     if fails:
-        print(f"gh: 상세 {fails}건 읽기 실패 — 건너뜀")
-    return out
+        print(f"gh: 상세 {len(fails)}건 읽기 실패 — {', '.join(f['id'] for f in fails)}")
+    return out, fails

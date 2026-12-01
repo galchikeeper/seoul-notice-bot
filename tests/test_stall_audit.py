@@ -54,7 +54,7 @@ class Myhome(unittest.TestCase):
         with mock.patch.object(S, "fetch_soco", return_value=[]), mock.patch.object(S, "fetch_hillstate", boom), \
              mock.patch.object(S, "fetch_sh", boom), mock.patch.object(S, "elyes_regions", boom), \
              mock.patch.object(bot.MH, "fetch_notices", return_value=[x]), \
-             mock.patch("extra_sources.fetch_applyhome", return_value=[]), mock.patch("extra_sources.fetch_gh", return_value=[]), \
+             mock.patch("extra_sources.fetch_applyhome", return_value=[]), mock.patch("extra_sources.fetch_gh", return_value=([], [])), \
              mock.patch.dict(os.environ, {"MYHOME_API_KEY": "k"}):
             st = {**bot.DEFAULT_STATE, "myhome_seen": ["9"]}
             news, errors, open_now = bot.collect(st, TODAY)

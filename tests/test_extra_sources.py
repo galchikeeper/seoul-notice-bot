@@ -35,6 +35,37 @@ class GhTest(unittest.TestCase):
         self.assertEqual((v["cities"], v["end"]), (["안양"], ""))             # 접수 날짜 없음 → 공고문 확인
 
 
+class GhFailTest(unittest.TestCase):
+    """상세 글 읽기 실패는 조용히 넘기지 않고 '확인 실패'로 알리고, seen 에 올리지 않는다(2026-12-01)."""
+    def _pages(self):
+        lst = (FX / "gh_list_261130.html").read_text(encoding="utf-8")
+        ok = (FX / "gh_view_65397.html").read_text(encoding="utf-8")
+        def fake_get(url):
+            if "articleNo=65394" in url:
+                raise ConnectionError("boom")
+            return ok if "articleNo=" in url else lst
+        return fake_get
+
+    def test_fetch_returns_failures(self):
+        from unittest import mock
+        with mock.patch.object(X, "_get", self._pages()):
+            rows, fails = X.fetch_gh(T)
+        self.assertEqual([f["id"] for f in fails], ["65394"])
+        self.assertIn("65397", [r["id"] for r in rows])
+        self.assertNotIn("65394", [r["id"] for r in rows])
+
+    def test_collect_reports_and_keeps_unseen(self):
+        from unittest import mock
+        import bot, sources as S
+        st = {**bot.DEFAULT_STATE, "soco_last_board_id": 1, "hillstate_seen": [], "gh_seen": [], "applyhome_seen": []}
+        fails = [{"id": "65394", "title": "26년 안양냉천 경기행복주택 입주자 모집 공고문입니다"}]
+        with mock.patch.object(S, "fetch_soco", return_value=[]), mock.patch.object(S, "fetch_hillstate", side_effect=Exception("x")), \
+             mock.patch("extra_sources.fetch_applyhome", return_value=[]), mock.patch("extra_sources.fetch_gh", return_value=([], fails)):
+            _, errors, _ = bot.collect(st, T)
+        self.assertTrue([e for e in errors if e.startswith("GH 상세 1건 읽기 실패")], errors)
+        self.assertNotIn("65394", st.get("_new_gh_seen", []))
+
+
 class MergeTest(unittest.TestCase):
     def test_same_title_merged(self):
         mk = lambda i, nm: {"pblancId": i, "pblancNm": nm, "brtcNm": "서울특별시", "signguNm": "송파구", "suplyInsttNm": "LH",
