@@ -163,6 +163,9 @@ def collect(state: dict, today: dt.date):
             if held_now:
                 if not any(h.get("board_id") == n["board_id"] for h in state["apply_hold"]):
                     state["apply_hold"].append(n)
+                    # 게시를 처음 본 실행에서 '예고' 카드 1장(2026-12-01 사용자 선택). 본 카드는 신청 시작 뒤 지금처럼 한 번 더 나간다.
+                    # 키를 '<번호>:preview' 로 따로 둬 sent_keys 로 같은 날 중복을 막고, 본 카드(<번호>)와 섞이지 않게 한다.
+                    news.append({**n, "board_id": f"{n['board_id']}:preview", "preview": True, "urgent": False})
                 print(f"hold: 신청 시작({n['apply_start']}) 전 — 시작 후 발송: {n['title'][:40]}")
                 continue
             news.append(n)
@@ -1183,6 +1186,10 @@ def main() -> int:
             else:
                 try:
                     c = gated(n, today)
+                    if n.get("preview"):               # 신청 시작 전 공고의 예고 카드: 머리에 표시하고 마감임박 정렬에서 뺀다
+                        c["top"] = "⏳ 예고 · " + c["top"]
+                        c["title"] = c["top"]
+                        c["urgent"] = False
                 except Exception as ex:               # 한 건이 터져도 나머지 카드는 보낸다(2026-11-30 점검)
                     print(f"slack: 카드 만들기 실패 {type(ex).__name__} — {str(n.get('title'))[:30]}")
                     errors.append(f"카드 만들기 실패({type(ex).__name__}): {str(n.get('name') or n.get('title'))[:20]}")

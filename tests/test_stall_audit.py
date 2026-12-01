@@ -85,7 +85,7 @@ class Passed(unittest.TestCase):
 
 class Hold(unittest.TestCase):
     def test_held_not_tracked_before_start(self):            # 신청 시작 전 보류 공고가 마감임박 카드로 먼저 나가면 안 됨
-        item = {"board_id": 7000, "title": "[민간임대] 가나 최초모집공고", "deadline": "12/1(화) 23:00",
+        item = {"board_id": 7000, "source": "soco", "title": "[민간임대] 가나 최초모집공고", "deadline": "12/1(화) 23:00",
                 "apply_start": "12/1(화) 00:00", "url": "u", "addr": "", "pdf": None}
         boom = mock.Mock(side_effect=RuntimeError("x"))
         with mock.patch.object(S, "fetch_soco", return_value=[dict(item)]), \

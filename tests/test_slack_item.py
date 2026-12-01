@@ -134,6 +134,11 @@ class Hold(unittest.TestCase):
         news, *_ = self._run("12/30(수) 00:00", st)
         self.assertFalse([n for n in news if n.get("board_id") == 7000])
         self.assertEqual([h["board_id"] for h in st["apply_hold"]], [7000])
+        prev = [n for n in news if n.get("preview")]                    # 첫 실행: 예고 카드 1장(키 '<번호>:preview')
+        self.assertEqual([n["board_id"] for n in prev], ["7000:preview"])
+        st_b = {**bot.DEFAULT_STATE, "soco_last_board_id": 7000, "hillstate_seen": [], "apply_hold": list(st["apply_hold"])}
+        news_b, *_ = self._run("12/30(수) 00:00", st_b)                  # 같은 공고를 다시 보는 실행: 예고 없음
+        self.assertFalse([n for n in news_b if n.get("preview")])
         held = st["apply_hold"][0]
         held["apply_start"] = "11/27(금) 00:00"                  # 시작 시각이 지난 뒤 실행
         st2 = {**bot.DEFAULT_STATE, "soco_last_board_id": 7000, "hillstate_seen": [], "apply_hold": [held]}
