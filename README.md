@@ -43,6 +43,7 @@ myhome.go.kr robots.txt 가 공고문 내려받기(`/hws/com/fms/cvplFileDownloa
 - **보내기 전 관문**(`gate.py`): 카드마다 링크·조건·공고문 파일 점검. 실패면 간격 두고 3회 → 다른 방법 → 그래도 안 되면 카드에 `⚠️ 자동 점검 실패 — 무엇 — 왜`를 달고 보냄. 실패는 `failures.jsonl` 에 쌓임.
 - **공고문 사본**(`archive.py`): 릴리스 `notice-files` 에 올리고 카드에 `📎 공고문 사본` 버튼. 비밀값 `SLACK_BOT_TOKEN`·`SLACK_CHANNEL_ID` 를 넣으면 카드 스레드에 파일도 올림(미검증).
 - **배포는 `./deploy.sh` 로만**: `fix/` 가지 → Actions `시험 묶음`(tests 전체 + `tests/regress/cases.json` + 실제 사이트 접속) 전부 통과일 때만 main 반영, 실패면 슬랙 #알림 🔴.
+- **결과 커밋 푸시는 재시도한다(2026-12-01)**: 실행 중 main 에 다른 커밋이 올라가 push 가 거부되면 `scripts/push_retry.sh` 가 `pull --rebase` 후 최대 3회 다시 올린다(`state.json` 충돌은 봇 쪽, `failures.jsonl` 은 `.gitattributes` 의 union 으로 양쪽 줄 유지). 끝내 실패하면 단계를 실패로 끝내고 "⚠ 발송 기록 저장 실패 — 다음 실행에서 중복 발송 가능" 을 남긴다.
 - 수동 실행: `test_send=sh:313647`(1건 시험 발송), `site_report=1`(사이트 전체 점검표).
 - 해결 에이전트: 맥 데스크톱 앱 예약 작업 `housing-fix-agent`(매일 15:10) — 지시문 galchi-automations/tasks/housing-fix-agent.md
 
