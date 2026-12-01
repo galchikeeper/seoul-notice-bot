@@ -27,7 +27,7 @@ for i in $(seq 1 "$TRIES"); do
       bad=0
       for f in $(git diff --name-only --diff-filter=U); do
         if [ "$f" = "state.json" ]; then
-          git checkout --theirs -- state.json && git add state.json || bad=1
+          echo "state.json 충돌 — 이번 실행(봇) 쪽 내용을 씀"; git checkout --theirs -- state.json && git add state.json || bad=1
         else
           echo "자동으로 풀 수 없는 충돌: $f"; bad=1
         fi

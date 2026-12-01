@@ -341,7 +341,11 @@ def read(n: dict, max_files: int = 4, tries: int = 1) -> dict:
         res["files"].append(f)
         if t and not re.search(r"별지|서식|양식|동의서", a["name"]):
             texts.append(t)
-    if n.get("source") == "gh" and not res["files"] and "apply.gh.or.kr" in html:
+    gh_apply = ""
+    if n.get("source") == "gh" and not res["files"] and html:
+        import extra_sources as XS
+        gh_apply = XS.parse_gh_view(html, n.get("raw_title") or n.get("title", ""))["apply_url"]   # 본문(.b-content-box)에 청약센터 안내가 있을 때만(메뉴·푸터 링크는 모든 글에 있음)
+    if gh_apply:
         res["site_only"] = True                      # 공고문이 GH주택청약센터에만 있고 이 글에는 첨부가 없음(65394) — 카드에 '공고문 확인' + 신청 링크
         res["no_files_reason"] = "공고문은 GH주택청약센터(apply.gh.or.kr)에만 있음"
     if not texts and html:                           # 첨부에서 못 읽으면 다른 방법: 페이지 본문 글자

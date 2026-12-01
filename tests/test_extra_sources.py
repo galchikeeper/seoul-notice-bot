@@ -59,6 +59,17 @@ class GhSiteOnlyTest(unittest.TestCase):
         self.assertEqual(gate.check(card, {"page_problem": "", "files": [], "site_only": True, "no_files_reason": "x"}, []), [])
         self.assertTrue(gate.check(card, {"page_problem": "", "files": []}, []))       # 그 밖의 파일 없음은 그대로 실패
 
+    def test_site_only_only_when_body_mentions_center(self):      # 메뉴·푸터의 apply.gh.or.kr 링크로는 켜지지 않는다(검수 1/2)
+        import reader
+        from unittest import mock
+        def run(fx):
+            html = (FX / fx).read_text(encoding="utf-8")
+            resp = mock.Mock(text=html, headers={"content-type": "text/html"}, content=b"")
+            with mock.patch.object(reader, "get", return_value=resp), mock.patch.object(reader, "attachments", return_value=[]):
+                return reader.read({"source": "gh", "title": "t", "url": "https://www.gh.or.kr/x"})
+        self.assertTrue(run("gh_view_65394.html").get("site_only"))
+        self.assertFalse(run("gh_view_65397.html").get("site_only"))
+
     def test_card_uses_apply_link(self):
         import bot
         n = bot.extra_notice("gh", {"id": "65394", "title": "안양냉천 경기행복주택 모집", "cities": ["안양"], "end": "",
