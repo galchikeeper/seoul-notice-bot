@@ -518,6 +518,51 @@
       "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19832",
       "site": "",
       "pdf": null
+    },
+    {
+      "board_id": "myhome:21629",
+      "source": "myhome",
+      "title": "마이홈 — 안양시 청년임대주택(행복주택) 예비입주자(우선공급) 모집공고(삼신6차,비산초교)",
+      "name": "안양시 청년임대주택(행복주택) 예비입주자(우선공급) 모집공고(삼신6차,비",
+      "raw_title": "안양시 청년임대주택(행복주택) 예비입주자(우선공급) 모집공고(삼신6차,비산초교)",
+      "kicker": "안양도시공사 행복주택",
+      "addr": "경기도 안양시 동안구",
+      "deadline": "2027-03-31",
+      "days_left": 120,
+      "dday": "D-120",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "행복주택",
+          "label": "평촌두산위브더프라임아파트",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 13560.0,
+              "rent": 55.37
+            }
+          ]
+        },
+        {
+          "kind": "행복주택",
+          "label": "평촌엘프라우드 아파트",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 18018.0,
+              "rent": 72.07
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21629&houseSn=1",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21629&houseSn=1",
+      "site": "",
+      "pdf": null
     }
   ],
   "checked": "2026-12-01",
