@@ -16,6 +16,18 @@ class ApplyhomeTest(unittest.TestCase):
         self.assertFalse([n for n in names if "더샵 퍼스트월드" in n])        # 서울 오피스텔 분양은 제외
         self.assertFalse([n for n in names if "부경경마" in n])               # 부산 제외
 
+    def test_detail_url_opens_same_notice(self):      # 2026-12-01: 목록 행 값(data-pbno·hmno·hsecd)으로 만든 상세 주소(GET)
+        rows = X.parse_applyhome((FX / "applyhome_list_261130.html").read_text(encoding="utf-8"), T)
+        r = next(r for r in rows if r["title"].startswith("의왕"))
+        self.assertEqual(r["url"], "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do"
+                                   "?houseManageNo=2026850057&pblancNo=2026850057&houseSecd=03")
+
+    def test_view_table(self):
+        t = X.parse_applyhome_view((FX / "applyhome_view_2026850057.html").read_text(encoding="utf-8"))
+        self.assertEqual([(x["label"], x["area"], x["prices"][0]["deposit"]) for x in t][:3],
+                         [("59A", "59.98", 51000), ("59AT", "59.98", 37000), ("59B", "59.96", 51000)])
+        self.assertEqual(len(t), 7)
+
     def test_closed_dropped(self):
         rows = X.parse_applyhome((FX / "applyhome_list_261130.html").read_text(encoding="utf-8"), dt.date(2026, 12, 2))
         self.assertFalse([r for r in rows if r["title"].startswith("의왕")])
@@ -33,6 +45,25 @@ class GhTest(unittest.TestCase):
         self.assertEqual((v["begin"], v["end"], v["cities"]), ("2026-12-09", "2026-12-11", ["광명"]))
         v = X.parse_gh_view((FX / "gh_view_65394.html").read_text(encoding="utf-8"))
         self.assertEqual((v["cities"], v["end"]), (["안양"], ""))             # 접수 날짜 없음 → 공고문 확인
+
+
+class GhSiteOnlyTest(unittest.TestCase):
+    """공고문 첨부가 없고 GH주택청약센터에만 있는 글(65394) — 카드는 '공고문 확인' + 신청 링크, 관문은 실패로 세지 않는다(2026-12-01)."""
+    def test_apply_link(self):
+        v = X.parse_gh_view((FX / "gh_view_65394.html").read_text(encoding="utf-8"))
+        self.assertEqual(v["apply_url"], "https://apply.gh.or.kr/")
+
+    def test_gate_does_not_flag_site_only(self):
+        import gate
+        card = {"top": "안양냉천 · 마감 공고문 확인", "rows": None, "elig_items": [], "notice_url": "", "flags": []}
+        self.assertEqual(gate.check(card, {"page_problem": "", "files": [], "site_only": True, "no_files_reason": "x"}, []), [])
+        self.assertTrue(gate.check(card, {"page_problem": "", "files": []}, []))       # 그 밖의 파일 없음은 그대로 실패
+
+    def test_card_uses_apply_link(self):
+        import bot
+        n = bot.extra_notice("gh", {"id": "65394", "title": "안양냉천 경기행복주택 모집", "cities": ["안양"], "end": "",
+                                    "url": "https://www.gh.or.kr/x", "apply_url": "https://apply.gh.or.kr/"}, T)
+        self.assertEqual((n["url"], n["apply_url"]), ("https://www.gh.or.kr/x", "https://apply.gh.or.kr/"))
 
 
 class GhFailTest(unittest.TestCase):

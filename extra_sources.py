@@ -16,6 +16,10 @@ from bs4 import BeautifulSoup
 NEAR = ("과천", "안양", "성남", "광명", "의왕", "군포", "하남")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; seoul-notice-bot)"}
 AH_URL = "https://www.applyhome.co.kr/ai/aia/selectOtherLttotPblancListView.do"
+# 목록 행을 누르면 열리는 상세(입주자모집공고 정보) — 같은 값을 GET 으로 줘도 같은 공고가 열리는 것을 2026-12-01 에 직접 확인했다.
+# 이 화면에 공급금액·일정과 공고문 PDF 링크(getAtchmnfl.do)가 있다.
+AH_VIEW = ("https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do"
+           "?houseManageNo={hm}&pblancNo={pb}&houseSecd={sc}")
 GH_LIST = "https://www.gh.or.kr/gh/announcement-of-salerental001.do"
 GH_VIEW = GH_LIST + "?mode=view&articleNo={no}"
 GH_DAYS = 14          # 이 기간 안에 올라온 글만 본다
@@ -48,10 +52,32 @@ def parse_applyhome(html: str, today: dt.date) -> list[dict]:
         begin, end = (_d(m[0]), _d(m[-1])) if m else (None, None)
         if end is None or end < today:
             continue
+        hm, sc = tr.get("data-hmno") or tr["data-pbno"], tr.get("data-hsecd") or ""
+        url = AH_VIEW.format(hm=hm, pb=tr["data-pbno"], sc=sc) if sc else AH_URL     # 상세 값이 없으면 목록 주소
         out.append({"id": tr["data-pbno"], "title": name, "kind": kind, "region": region, "company": td[3],
                     "posted": td[5], "begin": begin.isoformat() if begin else "", "end": end.isoformat(),
-                    "url": AH_URL})
+                    "url": url})
     return out
+
+
+def parse_applyhome_view(html: str) -> list[dict]:
+    """청약홈 상세 화면 → 타입별 [{label, area, prices:[{deposit(만원), rent}]}]. '공급대상'(타입·전용면적)과 '공급금액'(만원, 타입별 최고금액) 표를 잇는다.
+    공공지원민간임대는 임대보증금만 있고 월 임대료 표가 없어 월세 칸은 '-' 로 둔다(공고문에 월세가 적혀 있는지는 읽지 않음)."""
+    soup = BeautifulSoup(html or "", "html.parser")
+    areas, prices, kinds = {}, {}, {}
+    for tb in soup.select("table"):
+        cap = (tb.find("caption").get_text(strip=True) if tb.find("caption") else "")
+        for tr in tb.select("tr"):
+            c = [x.get_text(" ", strip=True) for x in tr.find_all(["th", "td"])]
+            if "공급대상" in cap:                         # 첫 행만 '주택구분' 칸이 있고 나머지는 rowspan 으로 빠져 칸 위치가 달라진다
+                k = next((j for j, x in enumerate(c[:3]) if re.fullmatch(r"\d{2,3}[A-Z]{0,3}", x or "")), -1)
+                if k >= 0 and k + 1 < len(c) and re.fullmatch(r"[\d.]+", c[k + 1] or ""):
+                    areas[c[k]] = f"{float(c[k + 1]):.2f}".rstrip("0").rstrip(".")
+                    kinds[c[k]] = c[0] if k == 2 else ""
+            elif "공급금액" in cap and len(c) >= 3 and re.fullmatch(r"\d{2,3}[A-Z]{0,3}", c[1] or "") and re.fullmatch(r"[\d,]+", c[2] or ""):
+                prices[c[1]] = int(c[2].replace(",", ""))
+    return [{"kind": kinds.get(k, ""), "label": k, "area": areas.get(k, ""),
+             "prices": [{"ratio": "-", "deposit": v, "rent": "-"}]} for k, v in prices.items() if k in areas]
 
 
 def _yy(s: str) -> dt.date | None:
@@ -100,7 +126,8 @@ def parse_gh_view(html: str, title: str = "") -> dict:
             ds.append(dt.date(2000 + int(m[1]), int(m[2]), int(m[3])))
         except ValueError:
             pass
-    return {"cities": cities, "begin": min(ds).isoformat() if ds else "", "end": max(ds).isoformat() if ds else "",
+    apply_url = "https://apply.gh.or.kr/" if "apply.gh.or.kr" in text else ""     # 신청은 GH주택청약센터에서만(2026-12-01 확인: 65394·65397)
+    return {"cities": cities, "apply_url": apply_url, "begin": min(ds).isoformat() if ds else "", "end": max(ds).isoformat() if ds else "",
             "text": text[:300]}
 
 
@@ -130,7 +157,7 @@ def fetch_gh(today: dt.date, seen: set[str] | None = None) -> tuple[list[dict], 
         if v["end"] and dt.date.fromisoformat(v["end"]) < today:
             continue
         out.append({**g, "cities": v["cities"], "begin": v["begin"], "end": v["end"],
-                    "url": GH_VIEW.format(no=g["id"])})
+                    "url": GH_VIEW.format(no=g["id"]), "apply_url": v["apply_url"]})
     if fails:
         print(f"gh: 상세 {len(fails)}건 읽기 실패 — {', '.join(f['id'] for f in fails)}")
     return out, fails

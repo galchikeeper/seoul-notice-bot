@@ -129,7 +129,7 @@ def attachments(n: dict, html: str, page_url: str) -> list[dict]:
                 if href.startswith(("#", "javascript")):
                     continue
                 if re.search(r"\.(" + "|".join(EXTS) + r")(\?|$|\s)", low) or re.search(
-                        r"filedown|download|atchfile|fileDown", href, re.I):
+                        r"filedown|download|atchfile|fileDown|getAtchmnfl", href, re.I):
                     out.append({"name": label[:80] or href.rsplit("/", 1)[-1][:60], "url": urljoin(page_url, href)})
     seen, uniq = set(), []
     for x in out:
@@ -299,6 +299,12 @@ def read(n: dict, max_files: int = 4, tries: int = 1) -> dict:
             where = "봇 실행 서버(GitHub·해외)" if os.environ.get("GITHUB_ACTIONS") else "봇 실행 컴퓨터"
             res["page_problem"] = (f"{where}에서 접속 안 됨({type(e).__name__}) — 휴대폰에서는 열릴 수 있음"
                                    if blocked else f"열리지 않음({type(e).__name__})")
+    if n.get("source") == "applyhome" and html:      # 청약홈 상세 화면의 공급대상·공급금액 표(깨끗한 HTML) — PDF 표보다 먼저 쓴다
+        try:
+            import extra_sources as XS
+            res["site_types"] = XS.parse_applyhome_view(html)
+        except Exception as e:
+            res["problems"].append(f"청약홈 공급금액 표 읽기 실패({type(e).__name__})")
     texts = []
     if aside:
         if url not in _ASIDE_DONE:                 # 관문 재시도에서도 다시 받지 않는다(공고 1건에 Aside 1회, 검수 1/2)
@@ -335,6 +341,9 @@ def read(n: dict, max_files: int = 4, tries: int = 1) -> dict:
         res["files"].append(f)
         if t and not re.search(r"별지|서식|양식|동의서", a["name"]):
             texts.append(t)
+    if n.get("source") == "gh" and not res["files"] and "apply.gh.or.kr" in html:
+        res["site_only"] = True                      # 공고문이 GH주택청약센터에만 있고 이 글에는 첨부가 없음(65394) — 카드에 '공고문 확인' + 신청 링크
+        res["no_files_reason"] = "공고문은 GH주택청약센터(apply.gh.or.kr)에만 있음"
     if not texts and html:                           # 첨부에서 못 읽으면 다른 방법: 페이지 본문 글자
         from bs4 import BeautifulSoup
         soup = BeautifulSoup(html, "html.parser")
@@ -466,6 +475,9 @@ def deadline_from_text(text: str) -> str:
     그 줄에 '~ 날짜'가 있으면 그 날짜(기간의 끝), 없으면 그 줄의 가장 늦은 날짜.
     머리 줄에 발표·추첨 열이 같이 있으면(표가 섞임) '~ 날짜'만 인정. 못 찾으면 ''(관문이 '마감' 실패로 표시)."""
     lines = (text or "").split("\n")
+    d = _deadline_from_block(lines)                 # '▣ 접수일정' 블록이 있으면 그 안의 가장 늦은 날(방문·인터넷 접수가 섞인 표)
+    if d:
+        return d
     for i, ln in enumerate(lines):
         if not re.search(r"(접수|신청)(기간|일정|일시|기한|마감)|신청서접수|청약(기간|일정)", _sp(ln)):
             continue
@@ -488,6 +500,22 @@ def deadline_from_text(text: str) -> str:
                 return _fmt(max(ds))
     d = _deadline_from_rows(lines)
     return d or _deadline_from_label_line(lines) or _deadline_from_columns(lines)
+
+
+def _deadline_from_block(lines: list[str]) -> str:
+    """'▣ 접수일정' 블록(SH 신내의료안심주택 314144): 방문 청약(12/15~12/16)과 인터넷 청약(~12/17 17:00)이 한 표에 섞여 있어
+    블록 안(다음 '▣' 머리 전까지)의 연도 있는 날짜 중 가장 늦은 날을 마감으로 쓴다. 블록이 없으면 ''."""
+    for i, ln in enumerate(lines):
+        if not re.match(r"\s*▣\s*접수\s*일정", ln):
+            continue
+        ds = []
+        for ln2 in lines[i + 1:i + 25]:
+            if re.match(r"\s*▣", ln2):
+                break
+            ds += [_date_of(m) for m in YMD.finditer(ln2) if _ok(m)]
+        if ds:
+            return _fmt(max(ds))
+    return ""
 
 
 LABEL_RANGE = re.compile(
@@ -630,6 +658,8 @@ def rent_rows_from_text(text: str) -> list[dict]:
                     "prices": [{"ratio": "-", "deposit": round(dep / 10_000, 2), "rent": round(rent / 10_000, 2)}]})
     if not out:
         out = _list_rows(lines)
+    if not out:
+        out = _supply_rows(lines)
     if not out and re.search(r"단위\s*[:：]?\s*만\s*원", text or ""):
         out = _man_rows(lines)
     return out if 1 <= len(out) <= 40 else []
@@ -660,6 +690,42 @@ def _list_rows(lines: list[str]) -> list[dict]:
         out.append({"kind": "", "label": f"{gu} {typ}", "area": area,
                     "prices": [{"ratio": "-", "deposit": round(dep / 10_000, 2), "rent": round(rent / 10_000, 2)}]})
     return out
+
+
+SUPPLY_ROW = re.compile(r"(\d{2,3}\.\d{1,2})\s+\d+\.\d+\s+\d+\.\d+\s+\d+\.\d+\s+\d+\.\d+\s+"
+                        r"(\d{1,3}(?:,\d{3})+)\s+(\d{1,3}(?:,\d{3})+)\s+(\d{1,3}(?:,\d{3})+)\s+(\d{1,3}(?:,\d{3})+)\s*$")
+
+
+def _supply_rows(lines: list[str]) -> list[dict]:
+    """SH 공급대상 표(신내의료안심주택 314144): 한 줄에 '전용 주거공용 기타공용 지하 합계 | 임대보증금(천원) 계·계약금·잔금 | 월임대료(원)'.
+    보증금 계 = 계약금 + 잔금 일 때만 한 행으로 본다(다른 표 줄을 잘못 읽지 않게). 타입 이름은 위 3줄 안의 '18㎡' 줄."""
+    out = []
+    for i, ln in enumerate(lines):
+        m = SUPPLY_ROW.search(ln)
+        if not m:
+            continue
+        area, dep, down, rest, rent = m.groups()
+        d, a, b, w = (int(x.replace(",", "")) for x in (dep, down, rest, rent))
+        if d != a + b or not (10_000 <= w <= 3_000_000):
+            continue
+        near = [x.strip() for x in lines[max(0, i - 3):i]]
+        label = next((f"{mm.group(1)}㎡" for x in reversed(near) if (mm := re.fullmatch(r"(\d{2,3})\s*㎡", x))), "")
+        out.append({"kind": "", "label": label, "area": area,
+                    "prices": [{"ratio": "-", "deposit": round(d / 10, 2), "rent": round(w / 10_000, 2)}]})   # 천원→만원, 원→만원
+    return out
+
+
+RULE = re.compile(r"시중\s*전세\s*가격?\s*의\s*(\d{1,2})\s*%\s*\(\s*(\d)\s*순위\s*(\d{1,2})\s*%\s*\)\s*내에서")
+
+
+def rent_rule_rows_from_text(text: str) -> list[dict]:
+    """집마다 금액이 달라 표가 없는 매입임대(GH 청년 매입임대 65397): '시중전세가격의 30%(3순위 50%) 내에서 임대보증금과 월 임대료로 나누어 책정'
+    → 기준 한 행(금액은 '주택별 상이'). 이 문장이 없으면 [] — 금액을 지어내지 않는다."""
+    m = RULE.search(re.sub(r"[ \t]+", " ", text or ""))
+    if not m:
+        return []
+    return [{"kind": "", "label": "매입임대", "area": "주택별 상이",
+             "prices": [{"ratio": f"시세 {m.group(1)}%({m.group(2)}순위 {m.group(3)}%) 이내", "deposit": "주택별 상이", "rent": "주택별 상이"}]}]
 
 
 def _man_rows(lines: list[str]) -> list[dict]:
@@ -742,6 +808,9 @@ def fill(n: dict, res: dict) -> dict:
     if res.get("myhome_types"):                     # 마이홈: API(단지별, 면적 없음)보다 페이지 공급 목록(타입별 면적)이 자세함
         m["types"], m["types_complete"] = res["myhome_types"], True
         how.append("임대조건: 마이홈 페이지 공급 목록")
+    if res.get("site_types") and not m.get("types"):
+        m["types"], m["types_complete"] = res["site_types"], True
+        how.append("임대조건: 청약홈 상세 화면 공급금액 표")
     if not m.get("types"):
         for f in res["files"]:
             if f["kind"] == "pdf" and f["data"]:
@@ -758,6 +827,11 @@ def fill(n: dict, res: dict) -> dict:
             if rows:
                 m["types"], m["types_complete"] = rows, True
                 how.append("임대조건: 공고문 글자 줄")
+        if not m.get("types"):
+            rows = rent_rule_rows_from_text(res["text"])
+            if rows:
+                m["types"], m["types_complete"] = rows, True
+                how.append("임대조건: 시세 비율 기준(집마다 금액이 달라 표 없음)")
         if not m.get("types"):
             rows, rule, whole = support_rows_from_text(res["text"])
             if rows:

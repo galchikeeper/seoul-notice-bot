@@ -376,7 +376,7 @@ def extra_notice(src: str, x: dict, today: dt.date) -> dict:
             "deadline": end or "공고문 확인", "days_left": left,
             "dday": ("D-DAY" if left == 0 else f"D-{left}") if left is not None else "",
             "urgent": left is not None and 0 <= left <= URGENT_DAYS,
-            "is_recruit": True, "types": [], "url": x["url"], "apply_url": x["url"], "site": "", "pdf": None}
+            "is_recruit": True, "types": [], "url": x["url"], "apply_url": x.get("apply_url") or x["url"], "site": "", "pdf": None}
 
 
 def myhome_notice(x: dict) -> dict:

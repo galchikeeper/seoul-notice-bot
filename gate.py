@@ -44,6 +44,8 @@ def check(card: dict, res: dict, archived: list[dict], source: str = "") -> list
         out.append("파일 — " + "; ".join(f"{f['name'][:20]}: {f['how']}" for f in files[:2]))
     elif not archived:
         out.append("파일 — 받았지만 사본 보관(업로드) 실패")
+    if res.get("site_only") and not files:
+        return out                             # 공고문이 사이트 밖(GH주택청약센터)에만 있는 글 — 조건·자격·마감은 원래 못 읽는다(카드에 '공고문 확인' + 신청 링크)
     if card.get("skip"):
         pass                                   # 전용 30㎡ 미만 타입만 있는 공고 — 원래 보내지 않는 카드(임대조건은 읽었음)
     elif not card.get("rows"):

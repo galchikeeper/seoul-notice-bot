@@ -27,7 +27,11 @@ def _res(case):
         files.append({"name": nm, "url": "", "kind": kind, "size": len(data), "how": how,
                       "chars": len(R._ns(text)), "data": data})
         texts.append(text)
-    return {"page_url": case.get("url", ""), "page_problem": "", "files": files, "text": "\n".join(texts), "problems": []}
+    res = {"page_url": case.get("url", ""), "page_problem": "", "files": files, "text": "\n".join(texts), "problems": []}
+    if case.get("page_html"):                      # 청약홈: 상세 화면 표(저장한 HTML)
+        import extra_sources as XS
+        res["site_types"] = XS.parse_applyhome_view((ROOT / "tests" / "fixtures" / case["page_html"]).read_text(encoding="utf-8"))
+    return res
 
 
 @pytest.mark.parametrize("case", [c for c in SPEC["cases"] if c["source"] != "elyes"], ids=lambda c: c["id"])
@@ -37,7 +41,7 @@ def test_file_case(case):
     if "text_method" in exp:
         assert exp["text_method"] in res["files"][0]["how"]
     n = {"source": case["source"], "title": case.get("title", case["id"]), "raw_title": case.get("title", ""),
-         "url": case.get("url", "https://example.invalid"), "pdf": None, "types": [], "deadline": ""}
+         "url": case.get("url", "https://example.invalid"), "pdf": None, "types": [], "deadline": "", **case.get("n_extra", {})}
     m = R.fill(n, res)
     got = [[t["label"], t["area"], p["deposit"], p["rent"]] for t in m["types"] for p in t["prices"]]
     num = lambda v: v if isinstance(v, str) else float(v)          # '주택별 상이' 같은 설명 글자는 그대로 비교
