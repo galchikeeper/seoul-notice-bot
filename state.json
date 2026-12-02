@@ -53,8 +53,8 @@
       "kicker": "LH 영구임대",
       "addr": "서울특별시 중랑구",
       "deadline": "2026-12-04",
-      "days_left": 2,
-      "dday": "D-2",
+      "days_left": 1,
+      "dday": "D-1",
       "urgent": true,
       "is_recruit": true,
       "types": [
@@ -110,8 +110,8 @@
       "title": "[민간임대] 돌곶이역 화랑어반트리움 최초모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c1e41602dab348e099cb6261cb0b2841&fileSn=1",
       "apply_url": "https://naver.me/Fka1YiuR",
-      "days_left": 5,
-      "dday": "D-5",
+      "days_left": 4,
+      "dday": "D-4",
       "apply_start": "12/5(토) 00:00"
     },
     {
@@ -123,8 +123,8 @@
       "title": "[민간임대] 서울역 어반허브 서울스테이션 추가모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ee00c1d4e5d4640ae7af99888fec4b9&fileSn=1",
       "apply_url": "https://www.urbanhub25.com",
-      "days_left": 8,
-      "dday": "D-8",
+      "days_left": 7,
+      "dday": "D-7",
       "apply_start": "12/8(화) 09:00"
     },
     {
@@ -136,8 +136,8 @@
       "kicker": "LH 행복주택",
       "addr": "경기도 의왕시",
       "deadline": "2026-12-10",
-      "days_left": 8,
-      "dday": "D-8",
+      "days_left": 7,
+      "dday": "D-7",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -181,8 +181,8 @@
       "kicker": "GH 모집공고",
       "addr": "광명",
       "deadline": "2026-12-11",
-      "days_left": 9,
-      "dday": "D-9",
+      "days_left": 8,
+      "dday": "D-8",
       "urgent": false,
       "is_recruit": true,
       "types": [],
@@ -200,8 +200,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 마포구",
       "deadline": "2026-12-15",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -245,8 +245,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 서대문구",
       "deadline": "2026-12-23",
-      "days_left": 21,
-      "dday": "D-21",
+      "days_left": 20,
+      "dday": "D-20",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -278,8 +278,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 29,
-      "dday": "D-29",
+      "days_left": 28,
+      "dday": "D-28",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -311,8 +311,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 29,
-      "dday": "D-29",
+      "days_left": 28,
+      "dday": "D-28",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -344,8 +344,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 29,
-      "dday": "D-29",
+      "days_left": 28,
+      "dday": "D-28",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -377,8 +377,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 119,
-      "dday": "D-119",
+      "days_left": 118,
+      "dday": "D-118",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -414,7 +414,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -448,7 +448,6 @@
     "313947",
     "313943",
     "314158",
-    "314152",
     "313894",
     "314111",
     "314039",
@@ -459,6 +458,7 @@
     "314114",
     "314147",
     "314141",
+    "314152",
     "313986",
     "314121",
     "314037",
@@ -702,6 +702,68 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21586|urgent|2026-12-03",
+      "kind": "urgent",
+      "queued": "2026-12-03",
+      "n": {
+        "board_id": "myhome:21586",
+        "source": "myhome",
+        "title": "마이홈 — 2026년 서울특별시 영구임대주택 예비입주자 모집",
+        "name": "2026년 서울특별시 영구임대주택 예비입주자 모집",
+        "raw_title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
+        "kicker": "LH 영구임대",
+        "addr": "서울특별시 중랑구",
+        "deadline": "2026-12-04",
+        "days_left": 1,
+        "dday": "D-1",
+        "urgent": true,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "영구임대",
+            "label": "양원S1",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 304.4,
+                "rent": 6.07
+              }
+            ]
+          },
+          {
+            "kind": "영구임대",
+            "label": "대방",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 289.7,
+                "rent": 5.76
+              }
+            ]
+          },
+          {
+            "kind": "영구임대",
+            "label": "금천독산13",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 280.1,
+                "rent": 5.49
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21586&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21586&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:21586|urgent|2026-12-02",
       "kind": "urgent",
@@ -1274,7 +1336,7 @@
     }
   ],
   "sent_keys": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "keys": [
       "myhome:21586"
     ]
