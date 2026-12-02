@@ -45,157 +45,6 @@
   ],
   "tracking": [
     {
-      "board_id": 6887,
-      "name": "청량리역 퀸즈W",
-      "deadline": "12/1(화) 23:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6887&menuNo=400008",
-      "addr": "서울특별시 동대문구 전농동 127-359",
-      "title": "[민간임대] 청량리역 퀸즈W 청량리역 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c981971f5a9e4a75a674558cb8796349&fileSn=1",
-      "apply_url": "https://naver.me/5zUK5ugK",
-      "days_left": 0,
-      "dday": "D-DAY",
-      "apply_start": "11/30(월) 00:00"
-    },
-    {
-      "board_id": "myhome:21598",
-      "source": "myhome",
-      "title": "마이홈 — 서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-      "name": "서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-      "raw_title": "서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-      "kicker": "LH 행복주택",
-      "addr": "서울특별시 송파구",
-      "deadline": "2026-12-01",
-      "days_left": 0,
-      "dday": "D-DAY",
-      "urgent": true,
-      "is_recruit": true,
-      "types": [
-        {
-          "kind": "행복주택",
-          "label": "서울삼전",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 8440.0,
-              "rent": 35.17
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "강동천호",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 10234.0,
-              "rent": 38.38
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "LH수서1",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 4930.0,
-              "rent": 17.25
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "LH수서2",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 4930.0,
-              "rent": 17.25
-            }
-          ]
-        }
-      ],
-      "types_complete": true,
-      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21598&houseSn=4",
-      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21598&houseSn=4",
-      "site": "",
-      "pdf": null
-    },
-    {
-      "board_id": "myhome:21591",
-      "source": "myhome",
-      "title": "마이홈 — 서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-      "name": "서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-      "raw_title": "서울삼전,강동천호,LH수서1,LH수서2 행복주택 예비입주자 모집공고",
-      "kicker": "LH 행복주택",
-      "addr": "서울특별시 송파구",
-      "deadline": "2026-12-01",
-      "days_left": 0,
-      "dday": "D-DAY",
-      "urgent": true,
-      "is_recruit": true,
-      "types": [
-        {
-          "kind": "행복주택",
-          "label": "서울삼전",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 8440.0,
-              "rent": 35.17
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "강동천호",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 10234.0,
-              "rent": 38.38
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "LH수서1",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 4930.0,
-              "rent": 17.25
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "LH수서2",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 4930.0,
-              "rent": 17.25
-            }
-          ]
-        }
-      ],
-      "types_complete": true,
-      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21591&houseSn=4",
-      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21591&houseSn=4",
-      "site": "",
-      "pdf": null
-    },
-    {
       "board_id": "myhome:21586",
       "source": "myhome",
       "title": "마이홈 — 2026년 서울특별시 영구임대주택 예비입주자 모집",
@@ -204,8 +53,8 @@
       "kicker": "LH 영구임대",
       "addr": "서울특별시 중랑구",
       "deadline": "2026-12-04",
-      "days_left": 3,
-      "dday": "D-3",
+      "days_left": 2,
+      "dday": "D-2",
       "urgent": true,
       "is_recruit": true,
       "types": [
@@ -261,8 +110,8 @@
       "title": "[민간임대] 돌곶이역 화랑어반트리움 최초모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c1e41602dab348e099cb6261cb0b2841&fileSn=1",
       "apply_url": "https://naver.me/Fka1YiuR",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "apply_start": "12/5(토) 00:00"
     },
     {
@@ -274,8 +123,8 @@
       "title": "[민간임대] 서울역 어반허브 서울스테이션 추가모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ee00c1d4e5d4640ae7af99888fec4b9&fileSn=1",
       "apply_url": "https://www.urbanhub25.com",
-      "days_left": 9,
-      "dday": "D-9",
+      "days_left": 8,
+      "dday": "D-8",
       "apply_start": "12/8(화) 09:00"
     },
     {
@@ -287,8 +136,8 @@
       "kicker": "LH 행복주택",
       "addr": "경기도 의왕시",
       "deadline": "2026-12-10",
-      "days_left": 9,
-      "dday": "D-9",
+      "days_left": 8,
+      "dday": "D-8",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -332,8 +181,8 @@
       "kicker": "GH 모집공고",
       "addr": "광명",
       "deadline": "2026-12-11",
-      "days_left": 10,
-      "dday": "D-10",
+      "days_left": 9,
+      "dday": "D-9",
       "urgent": false,
       "is_recruit": true,
       "types": [],
@@ -351,8 +200,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 마포구",
       "deadline": "2026-12-15",
-      "days_left": 14,
-      "dday": "D-14",
+      "days_left": 13,
+      "dday": "D-13",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -394,10 +243,10 @@
       "name": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
       "raw_title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
       "kicker": "LH 매입임대",
-      "addr": "서울특별시 동대문구",
+      "addr": "서울특별시 서대문구",
       "deadline": "2026-12-23",
-      "days_left": 22,
-      "dday": "D-22",
+      "days_left": 21,
+      "dday": "D-21",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -429,8 +278,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 30,
-      "dday": "D-30",
+      "days_left": 29,
+      "dday": "D-29",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -462,8 +311,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 30,
-      "dday": "D-30",
+      "days_left": 29,
+      "dday": "D-29",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -495,8 +344,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 30,
-      "dday": "D-30",
+      "days_left": 29,
+      "dday": "D-29",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -528,8 +377,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 120,
-      "dday": "D-120",
+      "days_left": 119,
+      "dday": "D-119",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -565,7 +414,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -579,6 +428,7 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "314219",
     "314250",
     "314213",
     "314244",
@@ -785,7 +635,6 @@
     "21628",
     "21605",
     "21604",
-    "21598",
     "21586",
     "19834",
     "19833",
@@ -793,6 +642,7 @@
     "19631",
     "21629",
     "21614",
+    "21598",
     "21591"
   ],
   "alerted_titles": [
@@ -852,6 +702,68 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21586|urgent|2026-12-02",
+      "kind": "urgent",
+      "queued": "2026-12-02",
+      "n": {
+        "board_id": "myhome:21586",
+        "source": "myhome",
+        "title": "마이홈 — 2026년 서울특별시 영구임대주택 예비입주자 모집",
+        "name": "2026년 서울특별시 영구임대주택 예비입주자 모집",
+        "raw_title": "2026년 서울특별시 영구임대주택 예비입주자 모집",
+        "kicker": "LH 영구임대",
+        "addr": "서울특별시 중랑구",
+        "deadline": "2026-12-04",
+        "days_left": 2,
+        "dday": "D-2",
+        "urgent": true,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "영구임대",
+            "label": "양원S1",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 304.4,
+                "rent": 6.07
+              }
+            ]
+          },
+          {
+            "kind": "영구임대",
+            "label": "대방",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 289.7,
+                "rent": 5.76
+              }
+            ]
+          },
+          {
+            "kind": "영구임대",
+            "label": "금천독산13",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 280.1,
+                "rent": 5.49
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21586&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21586&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:21598|urgent|2026-12-01",
       "kind": "urgent",
@@ -1362,15 +1274,9 @@
     }
   ],
   "sent_keys": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "keys": [
-      "6887",
-      "6917:preview",
-      "myhome:21586",
-      "myhome:21591",
-      "myhome:21598",
-      "myhome:21629",
-      "sh:314244"
+      "myhome:21586"
     ]
   }
 }
