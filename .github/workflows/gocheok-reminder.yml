@@ -7,6 +7,15 @@ name: 고척 아이파크 추가모집 리마인더
 # 이 워크플로는 맥이 꺼져 있을 때 손으로 돌리는 예비용(수동 실행)으로만 남긴다.
 on:
   workflow_dispatch:
+    inputs:
+      kind:
+        description: "day = 오늘 접수(목 아침) · eve = 내일 접수(수 저녁)"
+        required: true
+        default: "day"
+      test:
+        description: "1이면 🧪 시험 표시"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -19,19 +28,21 @@ jobs:
       - name: 슬랙으로 리마인더 1건 보내기
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          TEST_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          TEST_RUN: ${{ inputs.test }}
+          KIND: ${{ inputs.kind }}
         run: |
           python3 - <<'PY'
           import json, os, sys, urllib.request
           url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
           if not url:
               print("::error::SLACK_WEBHOOK_URL 이 비어 있습니다"); sys.exit(1)
-          text = ("<!channel> 🏠 고척 아이파크 추가모집 — 오늘 10:00~10:30 네이버폼 접수.\n"
+          when = "내일" if os.environ.get("KIND") == "eve" else "오늘"
+          text = (f"<!channel> 🏠 {when} 고척 아이파크 추가모집 — 10:00~10:30 네이버폼 접수.\n"
                   "폼 링크는 당일 카페 '추가모집공고 및 신청' 게시판에 올라옴.\n"
                   "당첨 시 17:00까지 임대사업센터(02-2060-2205) 연락 필수.\n"
                   "<https://cafe.naver.com/test2205|카페 바로가기> https://cafe.naver.com/test2205")
           if os.environ.get("TEST_RUN") == "1":
-              text += "\n🧪 수동 시험 발송"
+              text += "\n🧪 시험 발송"
           body = json.dumps({"text": text, "unfurl_links": False}).encode()
           try:
               req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
