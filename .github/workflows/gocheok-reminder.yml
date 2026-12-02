@@ -1,10 +1,11 @@
 name: 고척 아이파크 추가모집 리마인더
 
 # 카페는 읽지 않는다. 시간 알림만 보낸다.
-# 매주 목요일 09:30 KST = 목요일 00:30 UTC. GitHub 예약 실행이 10~30분 늦을 수 있어 접수(10:00)보다 30분 일찍 잡는다.
+# 2026-12-02: 예약 실행을 끔. GitHub 예약이 7~8시간 늦게 와서(11/19 16:41, 11/26 17:40 KST 도착)
+# 접수(목 10:00~10:30)가 끝난 뒤에 알림이 갔다. 지금은 맥 launchd(com.galchi.gocheok,
+# galchi-automations/housing-local/gocheok_reminder.py)가 수 20:00 전날 예고·목 09:00 당일 알림을 보낸다.
+# 이 워크플로는 맥이 꺼져 있을 때 손으로 돌리는 예비용(수동 실행)으로만 남긴다.
 on:
-  schedule:
-    - cron: "30 0 * * 4"
   workflow_dispatch:
 
 permissions:
