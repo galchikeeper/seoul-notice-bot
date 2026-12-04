@@ -70,32 +70,6 @@
     },
     {
       "source": "soco",
-      "board_no": 580,
-      "board_id": 6928,
-      "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
-      "posted": "2026-12-03",
-      "apply_from": "2026-12-04",
-      "operator": "인트러스제1호전문투자형사모부동산투자(유)",
-      "file_id": "afc0bb01425f42d593ed184be4454e30",
-      "body": "왕십리역 라봄성동 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 라봄성동\n■주택위치 : 서울특별시 성동구 마장동 836일원 (2호선 왕십리역 6번 출구, 마장역 4번 출구)\n■공급호수 : 총 346세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■협약서 사업자명 : 인트러스제1호전문투자형사모부동산투자(유)\n■시공사 : 우암건설\n[공급일정]\n■모집공고 : ‘26. 12. 03. (목)\n■청약신청 : ‘26. 12. 04.(금) 10:00 ~ 12. 07. (월) 10:00\n■서류심사 대상자 발표 :\n‘26. 12. 09. (수) 13:00\n■서류사본제출(이메일) : 개별 안내\n■계약체결 및 원본서류제출 : 개별 안내\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/IFEx4dc7\n■ 문의전화 : 02-6459-9200\n■ 운영시간 : 월~금 10:00~16:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6928&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=afc0bb01425f42d593ed184be4454e30&fileSn=1",
-      "addr": "서울특별시 성동구 마장동 836일원",
-      "station": "2호선 왕십리역 6번 출구, 마장역 4번 출구",
-      "supply": "총 346세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
-      "apply_raw": "‘26. 12. 04.(금) 10:00 ~ 12. 07. (월) 10:00",
-      "deadline": "12/7(월) 10:00",
-      "apply_start": "12/4(금) 10:00",
-      "site": "https://naver.me/IFEx4dc7",
-      "apply_url": "https://naver.me/IFEx4dc7",
-      "tel": "02-6459-9200",
-      "days_left": 3,
-      "dday": "D-3",
-      "urgent": true,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
       "board_no": 579,
       "board_id": 6927,
       "title": "[민간임대] 공덕역 e·seo(이서) 추가모집공고",
@@ -362,6 +336,19 @@
       "pdf": null
     },
     {
+      "board_id": 6928,
+      "name": "왕십리역 라봄성동",
+      "deadline": "12/7(월) 10:00",
+      "apply_start": "12/4(금) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6928&menuNo=400008",
+      "addr": "서울특별시 성동구 마장동 836일원",
+      "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=afc0bb01425f42d593ed184be4454e30&fileSn=1",
+      "apply_url": "https://naver.me/IFEx4dc7",
+      "days_left": 3,
+      "dday": "D-3"
+    },
+    {
       "board_id": 6833,
       "name": "돌곶이역 화랑어반트리움",
       "deadline": "12/7(월) 23:00",
@@ -503,7 +490,7 @@
       "name": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
       "raw_title": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
       "kicker": "LH 매입임대",
-      "addr": "서울특별시 서대문구",
+      "addr": "서울특별시 노원구",
       "deadline": "2026-12-23",
       "days_left": 19,
       "dday": "D-19",
@@ -688,6 +675,9 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "314420",
+    "314406",
+    "314336",
     "314317",
     "314281",
     "314367",
@@ -821,14 +811,17 @@
     "용산 원효 루미니(청년안심주택)": "서울"
   },
   "elyes_seen": [
+    "nTBE63aTqmV0E0vC/wTgKw==",
+    "9dE19Z6VlXY/9opsZAzSiw==",
+    "bdHwWsB2fYCYGlaV+SPSsg==",
+    "FclwNcEwTApzr0K1IKhdDQ==",
+    "nc9yKGTHTbXq2oTaI/z/lw==",
+    "yhsbsVXPTaffOeAaMlLK1w==",
     "rtTDV1wsFNP0Rp1LEb1mLg==",
     "fVFsBl5gc21dkElp/vRVVw==",
     "Ecp0i4mSTB/sR7G0HiOUbg==",
     "cWEA7z4n6Xg/BtuIydePbg==",
     "TvIrkTqC5BufN4Rkjm9Iig==",
-    "Dae9Qq2R1a/AVP3CD5vXww==",
-    "KCo5buiL6zzK07KP4y4KAg==",
-    "vgtkoNoQyWxd7AZAxJnCTg==",
     "LL0GAZ/7zu49+Kdhk7WQEg==",
     "bmHQzCe77e/i35O4zimIow==",
     "2cnG5zGoH7OyWqtiEX8VWQ==",
@@ -878,6 +871,9 @@
     "+nG+t7e1hNBkHVi4bIJ7JQ==",
     "OfpiEm7LylKjg+t8oMFZzw==",
     "YNeAQVCYvzzyOT7uzYw0lw==",
+    "Dae9Qq2R1a/AVP3CD5vXww==",
+    "KCo5buiL6zzK07KP4y4KAg==",
+    "vgtkoNoQyWxd7AZAxJnCTg==",
     "h/2m6jb0lZSmJ/pZNxVYUg==",
     "Ck7Ny09xK7LTWjHxSORBbQ==",
     "Iq7697X9lXoFrzYLuaeXuA==",
@@ -902,6 +898,10 @@
     "CITGjX+rFSbSmjmx8GBuwA=="
   ],
   "myhome_seen": [
+    "21637",
+    "21636",
+    "21635",
+    "21634",
     "21628",
     "21605",
     "21604",
@@ -910,14 +910,22 @@
     "19833",
     "19832",
     "19631",
+    "21641",
     "21629",
     "21614",
     "21598",
     "21591"
   ],
   "alerted_titles": [
-    "민간임대미아사거리역미아헤리츠타워추가모집공고",
     "민간임대왕십리역라봄성동추가모집공고",
+    "청년형특화형매입임대주택금천구입주자모집공고운영기관사단법인가치있는누림",
+    "어바니엘천호공실세대모집공고접수기간124126",
+    "문래롯데캐슬재임대모집공고공고일261204",
+    "남영역롯데캐슬공실세대모집공고공고일261204",
+    "어바니엘충정로공실세대모집공고공고일261204",
+    "어바니엘가산공실세대모집공고접수기간124126",
+    "어바니엘한강공실세대모집공고접수기간124126",
+    "민간임대미아사거리역미아헤리츠타워추가모집공고",
     "민간임대공덕역eseo이서추가모집공고",
     "민간임대종암경찰서역예정라온프라이빗종암추가모집공고",
     "민간임대양재역도곡더써밋타워추가모집공고",
@@ -973,6 +981,11 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "서울지역본부26년4차청년매입임대주택예비입주자모집공고",
+    "서울지역본부26년4차기숙사형청년주택예비입주자모집공고",
+    "서울지역본부26년4차신혼신생아매입임대예비입주자모집공고",
+    "서울지역본부26년4차신혼신생아매입임대주택전세형예비입주자모집공고",
+    "하남풍산3단지국민임대예비입주자모집",
     "안양시청년임대주택행복주택예비입주자우선공급모집공고삼신6차비산초교",
     "서울가좌휘경행복주택예비입주자모집공고20261130",
     "의왕월암A1A3블록신혼희망타운행복주택입주자모집공고",
@@ -981,6 +994,196 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21637|new|2026-12-04",
+      "kind": "new",
+      "queued": "2026-12-04",
+      "n": {
+        "board_id": "myhome:21637",
+        "source": "myhome",
+        "title": "마이홈 — [서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+        "name": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+        "raw_title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+        "kicker": "LH 매입임대",
+        "addr": "서울특별시 송파구",
+        "deadline": "2026-12-16",
+        "days_left": 12,
+        "dday": "D-12",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21637",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21637",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21636|new|2026-12-04",
+      "kind": "new",
+      "queued": "2026-12-04",
+      "n": {
+        "board_id": "myhome:21636",
+        "source": "myhome",
+        "title": "마이홈 — [서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+        "name": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+        "raw_title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+        "kicker": "LH 매입임대",
+        "addr": "서울특별시 서대문구",
+        "deadline": "2026-12-16",
+        "days_left": 12,
+        "dday": "D-12",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21636",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21636",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21635|new|2026-12-04",
+      "kind": "new",
+      "queued": "2026-12-04",
+      "n": {
+        "board_id": "myhome:21635",
+        "source": "myhome",
+        "title": "마이홈 — [서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+        "name": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+        "raw_title": "[서울지역본부] 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+        "kicker": "LH 매입임대",
+        "addr": "서울특별시 강북구",
+        "deadline": "2026-12-16",
+        "days_left": 12,
+        "dday": "D-12",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21635",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21635",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21634|new|2026-12-04",
+      "kind": "new",
+      "queued": "2026-12-04",
+      "n": {
+        "board_id": "myhome:21634",
+        "source": "myhome",
+        "title": "마이홈 — [서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+        "name": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자",
+        "raw_title": "[서울지역본부] 26년 4차 신혼·신생아매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+        "kicker": "LH 매입임대",
+        "addr": "서울특별시 강동구",
+        "deadline": "2026-12-16",
+        "days_left": 12,
+        "dday": "D-12",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21634",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21634",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21641|new|2026-12-04",
+      "kind": "new",
+      "queued": "2026-12-04",
+      "n": {
+        "board_id": "myhome:21641",
+        "source": "myhome",
+        "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
+        "name": "하남풍산3단지 국민임대 예비입주자 모집",
+        "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
+        "kicker": "LH 국민임대",
+        "addr": "경기도 하남시",
+        "deadline": "2026-12-16",
+        "days_left": 12,
+        "dday": "D-12",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "국민임대",
+            "label": "하남풍산3",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 2568.8,
+                "rent": 21.98
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21641&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21641&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:21586|urgent|2026-12-04",
       "kind": "urgent",
@@ -1687,8 +1890,19 @@
       "6926:preview",
       "6927:preview",
       "6929:preview",
+      "elyes:9dE19Z6VlXY/9opsZAzSiw==",
+      "elyes:FclwNcEwTApzr0K1IKhdDQ==",
+      "elyes:bdHwWsB2fYCYGlaV+SPSsg==",
       "elyes:fVFsBl5gc21dkElp/vRVVw==",
-      "myhome:21586"
+      "elyes:nTBE63aTqmV0E0vC/wTgKw==",
+      "elyes:nc9yKGTHTbXq2oTaI/z/lw==",
+      "elyes:yhsbsVXPTaffOeAaMlLK1w==",
+      "myhome:21586",
+      "myhome:21634",
+      "myhome:21635",
+      "myhome:21636",
+      "myhome:21637",
+      "myhome:21641"
     ]
   }
 }
