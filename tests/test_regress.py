@@ -68,6 +68,11 @@ def test_elyes_case(case):
     exp = case["expect"]
     r = OCR.read_images([(FIX / nm).read_bytes() for nm in case["files"]])
     assert [[x["type"], x["deposit"], x["rent"]] for x in r["rows"]] == exp["ely_rows"], r
+    if "ely_rent_max" in exp:                                  # 세대별 월세 변동폭(범위 끝)
+        assert [x.get("rent_max") for x in r["rows"]] == exp["ely_rent_max"], r
+    if "ely_kind" in exp:                                      # 세로로 합쳐진 '구분' 칸
+        assert [x.get("kind") for x in r["rows"]] == exp["ely_kind"], r
+    assert all(OCR.plausible(x) for x in r["rows"]), r
     assert r["apply"][1] == dt.datetime.fromisoformat(exp["apply_end"])
 
 

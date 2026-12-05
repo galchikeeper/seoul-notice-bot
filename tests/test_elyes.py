@@ -162,6 +162,18 @@ class EligBox(unittest.TestCase):
         n2 = {**n, "ely_rows": [{**rows[0], "note": "청년일반공급"}], "elig": [("공급", "일반")]}
         self.assertNotIn("비고", bot.slack_item(n2, dt.date(2026, 11, 21))["note"])
 
+    def test_rent_range_and_kind(self):             # 문래 롯데캐슬 2026-12-04: 월세 변동폭 · 보증금 고정형/선택형 구분
+        rows = [{"type": "24A", "deposit": 15_000_000, "rent": 560_000, "rent_max": 571_000, "kind": "보증금선택형"},
+                {"type": "24A", "deposit": 50_000_000, "rent": 470_000, "kind": "보증금고정형"}]
+        self.assertTrue(all(OCR.plausible(r) for r in rows))
+        self.assertFalse(OCR.plausible({**rows[0], "rent_max": 550_000}))      # 범위 끝이 시작보다 작으면 잘못 읽은 값
+        n = {**notice("[문래 롯데캐슬] 재임대 모집공고(공고일 26.12.04)"), "ely_rows": rows, "deadline": "12/7(월) 12:00"}
+        c = bot.slack_item(n, dt.date(2026, 12, 5))
+        self.assertEqual(c["head"][:4], ["구분", "타입", "보증금(만원)", "월세(만원)"])
+        self.assertEqual(c["rows"][0][:4], ["보증금선택형", "24A", "1,500", "56~57.1"])
+        self.assertEqual(c["rows"][1][3], "47")
+        self.assertEqual(c["money_cols"], [2, 3])
+
 
 @unittest.skipUnless(OCR.available(), "tesseract 없음")
 class ReadImage(unittest.TestCase):

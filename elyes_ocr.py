@@ -69,14 +69,54 @@ def find_tables(g) -> list[list[list[tuple[int, int, int, int]]]]:
             continue
         cells = [(a + 2, ya1 + 2, b - 1, yb0 - 1) for a, b in zip(vx, vx[1:]) if b - a > 12]
         if len(cells) >= 2:
-            bands.append(((ya0, ya1), (yb0, yb1), cells))
+            bands.append(((ya0, ya1), (yb0, yb1), cells, xa0))
     tables: list[list] = []
-    for top, bot, cells in bands:
-        if tables and tables[-1][-1][1] == top and len(tables[-1][-1][2]) == len(cells):
-            tables[-1].append((top, bot, cells))
+    for top, bot, cells, lx0 in bands:
+        prev = tables[-1] if tables else None
+        if prev and prev[-1][1] == top and len(prev[0][2]) == len(cells):
+            prev.append((top, bot, cells, lx0))
+        elif prev and prev[-1][1] == top and (idx := _align(cells, prev[0][2])):
+            # 세로로 합쳐진 칸(예: 문래 롯데캐슬 '구분 — 보증금 고정형/선택형')이 있는 행: 그 열만 빠진 채 잡힌다
+            # → 머리줄 열에 맞춰 None 을 채워 같은 표로 잇는다(2026-12-04 이 칸 때문에 머리줄과 본문이 갈라져 표를 못 읽음)
+            row: list = [None] * len(prev[0][2])
+            for c, j in zip(cells, idx):
+                row[j] = c
+            prev.append((top, bot, row, lx0))
         else:
-            tables.append([(top, bot, cells)])
-    return [[cells for _, _, cells in t] for t in tables]
+            tables.append([(top, bot, cells, lx0)])
+    return [_fill_merged(t) for t in tables]
+
+
+def _align(cells, head) -> list[int] | None:
+    """행의 칸들이 머리줄의 어느 열인지(가로 위치가 ±6px 안에서 맞을 때만). 하나라도 안 맞으면 None."""
+    out, j = [], 0
+    for x0, _, x1, _ in cells:
+        while j < len(head) and not (abs(head[j][0] - x0) <= 6 and abs(head[j][2] - x1) <= 6):
+            j += 1
+        if j == len(head):
+            return None
+        out.append(j)
+        j += 1
+    return out
+
+
+def _fill_merged(t) -> list[list[tuple[int, int, int, int]]]:
+    """빠진 칸(None)을 세로로 합쳐진 칸의 상자로 채운다. 위 가로선이 그 열을 가로지르면 새 합친 칸이 시작된다."""
+    rows = [list(cells) for _, _, cells, _ in t]
+    for j, (hx0, _, hx1, _) in enumerate(rows[0]):
+        i = 1
+        while i < len(rows):
+            if rows[i][j] is not None:
+                i += 1
+                continue
+            k = i + 1
+            while k < len(rows) and rows[k][j] is None and t[k][3] > hx0 + 3:      # 위 가로선이 이 열에 안 닿음 = 같은 칸
+                k += 1
+            box = (hx0, min(c[1] for c in rows[i] if c), hx1, max(c[3] for c in rows[k - 1] if c))
+            for r in range(i, k):
+                rows[r][j] = box
+            i = k
+    return rows
 
 
 # ─────────────────────────── 칸 읽기 ───────────────────────────
@@ -121,13 +161,14 @@ def _nospace(s: str) -> str:
 RENT_FIELDS = [            # (필드, 머리 칸 글자 패턴) — 공고마다 열 순서가 달라 머리 글자로 찾는다
     ("area", r"전용|면적"),
     ("type", r"타입|^타|입$"),
-    ("deposit", r"보[증중정]금|증금"),
+    ("deposit", r"보[증중정][금급]|증[금급]"),         # 굵은 머리 글자 '금'이 '급'으로 읽히곤 한다(문래 롯데캐슬)
     ("rent", r"임[대데]료|월임|월세"),
     ("floor", r"^[층충]|[층충]수|[층충]$"),          # '층' 한 글자는 '충'으로 읽히곤 한다
     ("dir", r"방향|향$"),
     ("use", r"용도"),
     ("units", r"세대수"),
     ("note", r"비고"),
+    ("kind", r"^구분$"),
 ]
 SCHED_FIELDS = [("apply", r"신청기간|신청"), ("winner", r"당첨"), ("contract", r"계약체결|체결")]
 
@@ -152,6 +193,61 @@ def money(s: str) -> int | None:
         return int(m.group(1) or 0) * 100_000_000 + int((m.group(2) or "0").replace(",", "")) * 10_000
     v = re.sub(r"[^\d]", "", t)
     return int(v) if v and re.fullmatch(r"[\d,]+원?", t) else None
+
+
+def cell_lines(g, box) -> list[tuple[int, int, int, int]]:
+    """칸 안의 글자 줄들(위→아래). 한 칸에 금액이 여러 줄 적힌 공고(문래 롯데캐슬 보증금 선택형)를 줄별로 읽으려고 쓴다.
+    줄이 하나면 칸 상자 그대로."""
+    x0, y0, x1, y1 = box
+    sub = g[y0 + 2:y1 - 2, x0 + 2:x1 - 2] < DARK
+    ys = [r for r in _cluster(list(np.where(sub.any(axis=1))[0]), gap=2) if len(r) >= 5]
+    if len(ys) < 2:
+        return [box]
+    return [(x0, y0 + r[0], x1, min(y1, y0 + r[-1] + 5)) for r in ys]
+
+
+RANGE_RE = re.compile(r"([\d,]{5,})~([\d,]{5,})")
+
+
+def read_amount(im, box) -> tuple[int | None, int | None]:
+    """금액 한 줄 → (값, 범위 끝). '560,000 ~ 571,000'(세대별 임대료 변동폭)은 (560000, 571000), 보통 칸은 (값, None)."""
+    m = RANGE_RE.fullmatch(_nospace(_ocr(_cell_img(im, box), "eng", 7, "0123456789,~")))
+    if m:
+        lo, hi = money(m.group(1)), money(m.group(2))
+        if lo and hi and lo < hi:
+            RAW.append(m.group())
+            return lo, hi
+    return read_money(im, box), None
+
+
+def _read_rent_row(im, g, row, rc) -> list[list]:
+    """표 한 행 → 본문 행(들). 보증금·월세 칸에 줄이 여러 개면 줄끼리 짝지어 행을 나눈다(보증금 선택형 3가지 등).
+    줄 수가 안 맞으면 나누지 않고 칸 전체를 한 값으로 읽는다(값 검증에서 걸러짐)."""
+    di, ri = rc["deposit"], rc["rent"]
+    if di >= len(row) or ri >= len(row):
+        return []
+    dl, rl = cell_lines(g, row[di]), cell_lines(g, row[ri])
+    if len(dl) != len(rl) and 1 not in (len(dl), len(rl)):
+        dl, rl = [row[di]], [row[ri]]
+    n = max(len(dl), len(rl))
+    deps = [read_amount(im, b)[0] for b in dl]
+    rents = [read_amount(im, b) for b in rl]
+    base = []
+    for i, c in enumerate(row):
+        if i in (di, ri) or i not in rc.values():
+            base.append("")
+        elif i == rc.get("type"):
+            ls = cell_lines(g, c)                        # '23B / 청년' 처럼 두 줄이면 둘째 줄은 한글로 읽는다
+            base.append(" ".join([read_cell(im, ls[0], "code")] + [read_cell(im, b) for b in ls[1:]]))
+        else:
+            base.append(read_cell(im, c, "area" if i == rc.get("area") else "text"))
+    out = []
+    for k in range(n):
+        r = list(base) if k == 0 else [v if i in (rc.get("type"), rc.get("kind")) else "" for i, v in enumerate(base)]
+        r[di] = deps[k if len(deps) > 1 else 0]
+        r[ri], r_max = rents[k if len(rents) > 1 else 0]
+        out.append(r + [r_max])
+    return out
 
 
 RAW: list[str] = []          # 검증 실패 때 로그로 남길 금액 칸 원문(공개 공고문 숫자뿐)
@@ -200,7 +296,10 @@ def parse_rent_rows(rows: list[list[str]], col: dict[str, int]) -> list[dict]:
         rent = rent if isinstance(rent, int) or rent is None else money(rent)
         if dep is None and rent is None:
             continue
-        typ = re.sub(r"[^0-9A-Z\-]", "", get("type").upper())
+        tt = (get("type") or "").split()
+        typ = re.sub(r"[^0-9A-Z\-]", "", (tt[0] if tt else "").upper())
+        sub = [w for w in tt[1:] if re.fullmatch(r"[가-힣]{2,4}", w)]          # '23B 청년' — 둘째 줄 한글
+        typ = " ".join([typ] + sub) if typ and sub else typ
         fl = re.search(r"\d{1,2}", get("floor"))
         ar = re.fullmatch(r"\d{1,3}\.\d{1,2}", _nospace(get("area")))
         out.append({
@@ -211,6 +310,8 @@ def parse_rent_rows(rows: list[list[str]], col: dict[str, int]) -> list[dict]:
             "use": _pick(get("use"), USES),
             "units": (re.search(r"\d{1,3}", get("units")) or [""])[0] if "units" in col else "",
             "note": _note(get("note")),
+            "kind": (re.sub(r"[^가-힣]", "", get("kind")) or "")[:8] if "kind" in col else "",
+            "rent_max": r[col["rent_max"]] if "rent_max" in col and col["rent_max"] < len(r) else None,
         })
     return out
 
@@ -218,8 +319,10 @@ def parse_rent_rows(rows: list[list[str]], col: dict[str, int]) -> list[dict]:
 def plausible(row: dict) -> bool:
     """원 단위 보증금·월세가 말이 되는지. (OCR 이 자릿수를 빠뜨리면 여기서 걸러진다)"""
     d, r = row.get("deposit"), row.get("rent")
+    mx = row.get("rent_max")
     return (d is not None and 1_000_000 <= d <= 2_000_000_000 and d % 10_000 == 0
-            and r is not None and 50_000 <= r <= 5_000_000 and r % 100 == 0)
+            and r is not None and 50_000 <= r <= 5_000_000 and r % 100 == 0
+            and (mx is None or (r < mx <= 5_000_000 and mx % 100 == 0)))
 
 
 DT_RE = re.compile(r"(20\d{2}|\d{2})[.\-](\d{1,2})[.\-](\d{1,2})")    # 2026.11.20 · 26.11.20
@@ -281,12 +384,10 @@ def read_images(images: list[bytes]) -> dict:
             head = [read_cell(im, c) for c in t[0]]
             rc = _map_head(head, RENT_FIELDS)
             if not out["rows"] and "deposit" in rc and "rent" in rc:
-                money_cols = {rc["deposit"], rc["rent"]}
-                body = [[read_money(im, c) if i in money_cols else
-                         read_cell(im, c, "code" if i == rc.get("type") else "area" if i == rc.get("area") else "text")
-                         if i in rc.values() else ""
-                         for i, c in enumerate(row)] for row in t[1:]]
-                out["rows"] = parse_rent_rows(body, rc)
+                body = []
+                for row in t[1:]:
+                    body += _read_rent_row(im, g, row, rc)
+                out["rows"] = parse_rent_rows(body, dict(rc, rent_max=len(t[0])))
                 continue
             sc = _map_head(head, SCHED_FIELDS)
             if out["apply"] == (None, None) and "apply" in sc and len(t) >= 2:

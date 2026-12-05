@@ -643,6 +643,11 @@ def _man(won: int) -> str:
     return f"{won / 10000:,.1f}".rstrip("0").rstrip(".")
 
 
+def _ely_rent(r: dict) -> str:
+    """월세(만원). 세대별 변동폭이 있으면 '56~57.1'."""
+    return _man(r["rent"]) + (f"~{_man(r['rent_max'])}" if r.get("rent_max") else "")
+
+
 def _ely_sched_text(sc: dict) -> str:
     a0, a1 = sc.get("apply") or (None, None)
     c0, c1 = sc.get("contract") or (None, None)
@@ -679,11 +684,12 @@ def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
     if src:
         opt = [(k, h) for k, h in (("area", "전용㎡"), ("floor", "층"), ("dir", "향"), ("use", "용도"), ("units", "세대수"))
                if any(r.get(k) for r in src)]
-        head = ["타입", "보증금(만원)", "월세(만원)"] + [h for _, h in opt]
-        rows = [[r["type"] or "확인 실패", _man(r["deposit"]), _man(r["rent"])] + [r.get(k) or "-" for k, _ in opt]
-                for r in src]
+        pre = [("kind", "구분")] if any(r.get("kind") for r in src) else []      # 보증금 고정형/선택형(문래 롯데캐슬)
+        head = [h for _, h in pre] + ["타입", "보증금(만원)", "월세(만원)"] + [h for _, h in opt]
+        rows = [[r.get(k) or "-" for k, _ in pre] + [r["type"] or "확인 실패", _man(r["deposit"]), _ely_rent(r)]
+                + [r.get(k) or "-" for k, _ in opt] for r in src]
         fallback = "\n".join(" · ".join(x for x in [
-            r["type"] or "타입 확인 실패", f"보증금 {_man(r['deposit'])}만", f"월 {_man(r['rent'])}만",
+            r.get("kind", ""), r["type"] or "타입 확인 실패", f"보증금 {_man(r['deposit'])}만", f"월 {_ely_rent(r)}만",
             " ".join(x for x in (r.get("floor"), r.get("dir"), r.get("use")) if x)] if x) for r in src)
     else:
         head, rows, fallback = None, None, "임대조건: 공고문 확인"
@@ -696,7 +702,7 @@ def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
         ("비고 " + ", ".join(notes)) if notes else "",
         f"전용 {MIN_AREA:g}㎡ 미만 {dropped}개 타입 제외" if dropped and not skip else "",
         ] if x)
-    return {"top": top, "flags": flags, "rows": rows, "head": head, "money_cols": [1, 2],
+    return {"top": top, "flags": flags, "rows": rows, "head": head, "money_cols": [len(pre) + 1, len(pre) + 2] if src else [1, 2],
             "elig": ELIG.line(n.get("elig") or []), "elig_items": list(n.get("elig") or []),
             "caption": f"{name} 임대조건", "note": note, "fallback_text": fallback,
             "urgent": urgent, "skip": skip, "dropped_types": dropped,
