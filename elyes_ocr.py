@@ -297,8 +297,8 @@ def parse_rent_rows(rows: list[list[str]], col: dict[str, int]) -> list[dict]:
         if dep is None and rent is None:
             continue
         tt = (get("type") or "").split()
-        typ = re.sub(r"[^0-9A-Z\-]", "", (tt[0] if tt else "").upper())
-        sub = [w for w in tt[1:] if re.fullmatch(r"[가-힣]{2,4}", w)]          # '23B 청년' — 둘째 줄 한글
+        sub = [w for w in tt if re.fullmatch(r"[가-힣]{2,4}", w)]              # '23B 청년' — 둘째 줄 한글
+        typ = re.sub(r"[^0-9A-Z\-]", "", "".join(w for w in tt if w not in sub).upper())   # '23 B' 도 '23B'
         typ = " ".join([typ] + sub) if typ and sub else typ
         fl = re.search(r"\d{1,2}", get("floor"))
         ar = re.fullmatch(r"\d{1,3}\.\d{1,2}", _nospace(get("area")))
