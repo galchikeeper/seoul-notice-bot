@@ -664,6 +664,8 @@ def rent_rows_from_text(text: str) -> list[dict]:
         out = _list_rows(lines)
     if not out:
         out = _supply_rows(lines)
+    if not out and re.search(r"\(\s*천\s*원\s*\)", text or ""):
+        out = _kchun_rows(lines)
     if not out and re.search(r"단위\s*[:：]?\s*만\s*원", text or ""):
         out = _man_rows(lines)
     return out if 1 <= len(out) <= 40 else []
@@ -715,6 +717,32 @@ def _supply_rows(lines: list[str]) -> list[dict]:
         near = [x.strip() for x in lines[max(0, i - 3):i]]
         label = next((f"{mm.group(1)}㎡" for x in reversed(near) if (mm := re.fullmatch(r"(\d{2,3})\s*㎡", x))), "")
         out.append({"kind": "", "label": label, "area": area,
+                    "prices": [{"ratio": "-", "deposit": round(d / 10, 2), "rent": round(w / 10_000, 2)}]})   # 천원→만원, 원→만원
+    return out
+
+
+KCHUN_ROW = re.compile(r"(?:^|\s)(\d{1,3})\s+(\d{1,3},\d{3})\s+(\d{1,3},\d{3})\s+"
+                       r"(\d{2,3}\.\d{2})\s+(\d{1,3}\.\d{2})\s+(\d{1,3}\.\d{2})\s+(\d{2,3}\.\d{2})\s*$")
+
+
+def _kchun_rows(lines: list[str]) -> list[dict]:
+    """SH·자치구 공급현황 표(마곡 이음스테이 도전숙 314237): 한 줄에 '공급유형 주택유형 공급호수 | 보증금(천원) 월 임대료(원) |
+    전용 공용 기타공용 합계'. 금액이 면적보다 앞이고 천원 단위라 다른 읽기 방식에 안 걸린다.
+    전용+공용+기타공용 = 합계(±0.02) 일 때만 한 행으로 본다(다른 표 줄을 잘못 읽지 않게). 타입 이름은 그 줄(또는 위 2줄)의 '21㎡형'."""
+    out = []
+    for i, ln in enumerate(lines):
+        m = KCHUN_ROW.search(ln)
+        if not m:
+            continue
+        _, dep, rent, a, b, c, tot = m.groups()
+        d, w = int(dep.replace(",", "")), int(rent.replace(",", ""))
+        if abs(float(a) + float(b) + float(c) - float(tot)) > 0.02:
+            continue
+        if not (1_000 <= d <= 1_500_000 and 10_000 <= w <= 3_000_000):      # 보증금 100만~15억(천원), 월세 1만~300만(원)
+            continue
+        label = next((mm.group(0).replace(" ", "") for x in [ln] + lines[max(0, i - 2):i][::-1]
+                      if (mm := re.search(r"\d{2,3}\s*㎡\s*형", x))), "")
+        out.append({"kind": "", "label": label, "area": a,
                     "prices": [{"ratio": "-", "deposit": round(d / 10, 2), "rent": round(w / 10_000, 2)}]})   # 천원→만원, 원→만원
     return out
 
