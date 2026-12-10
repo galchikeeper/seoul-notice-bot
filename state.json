@@ -567,6 +567,51 @@
       "pdf": null
     },
     {
+      "board_id": "myhome:21662",
+      "source": "myhome",
+      "title": "마이홈 — 2026 하남시 장기전세 예비입주자 모집공고",
+      "name": "2026 하남시 장기전세 예비입주자 모집공고",
+      "raw_title": "2026 하남시 장기전세 예비입주자 모집공고",
+      "kicker": "LH 장기전세",
+      "addr": "경기도 하남시",
+      "deadline": "2026-12-23",
+      "days_left": 13,
+      "dday": "D-13",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "장기전세",
+          "label": "하남감일 2단지",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 32877.6,
+              "rent": null
+            }
+          ]
+        },
+        {
+          "kind": "장기전세",
+          "label": "하남미사 26단지",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 20143.0,
+              "rent": null
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21662&houseSn=1",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21662&houseSn=1",
+      "site": "",
+      "pdf": null
+    },
+    {
       "board_id": "myhome:19834",
       "source": "myhome",
       "title": "마이홈 — 2026 다자녀 전세임대 입주자 수시모집 공고",
