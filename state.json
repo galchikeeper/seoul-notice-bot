@@ -534,6 +534,39 @@
       "pdf": null
     },
     {
+      "board_id": "myhome:21658",
+      "source": "myhome",
+      "title": "마이홈 — [경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+      "name": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+      "raw_title": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+      "kicker": "LH 매입임대",
+      "addr": "경기도 하남시",
+      "deadline": "2026-12-23",
+      "days_left": 13,
+      "dday": "D-13",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "매입임대",
+          "label": "다가구주택",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": null,
+              "rent": null
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21658",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21658",
+      "site": "",
+      "pdf": null
+    },
+    {
       "board_id": "myhome:19834",
       "source": "myhome",
       "title": "마이홈 — 2026 다자녀 전세임대 입주자 수시모집 공고",
@@ -702,7 +735,6 @@
     "314590",
     "314549",
     "314511",
-    "314519",
     "314443",
     "314237",
     "314553",
@@ -723,6 +755,7 @@
     "314244",
     "314205",
     "314203",
+    "314519",
     "314201",
     "314197",
     "314144",
@@ -843,6 +876,7 @@
     "용산 원효 루미니(청년안심주택)": "서울"
   },
   "elyes_seen": [
+    "Uz0OVNftpzcyCz/mgKQqmg==",
     "YsfZy9Do8biFc4sSsSBqTA==",
     "5FfJiqVeVB9XHRdSgtZL7Q==",
     "qwSbGBxxOaHoJEQzQoisiw==",
@@ -851,7 +885,6 @@
     "bdHwWsB2fYCYGlaV+SPSsg==",
     "FclwNcEwTApzr0K1IKhdDQ==",
     "nc9yKGTHTbXq2oTaI/z/lw==",
-    "yhsbsVXPTaffOeAaMlLK1w==",
     "rtTDV1wsFNP0Rp1LEb1mLg==",
     "fVFsBl5gc21dkElp/vRVVw==",
     "Ecp0i4mSTB/sR7G0HiOUbg==",
@@ -903,6 +936,7 @@
     "+nG+t7e1hNBkHVi4bIJ7JQ==",
     "OfpiEm7LylKjg+t8oMFZzw==",
     "YNeAQVCYvzzyOT7uzYw0lw==",
+    "yhsbsVXPTaffOeAaMlLK1w==",
     "cWEA7z4n6Xg/BtuIydePbg==",
     "bmHQzCe77e/i35O4zimIow==",
     "LL0GAZ/7zu49+Kdhk7WQEg==",
@@ -944,6 +978,7 @@
     "19833",
     "19832",
     "19631",
+    "21662",
     "21658",
     "21641",
     "21629",
@@ -953,6 +988,7 @@
     "21591"
   ],
   "alerted_titles": [
+    "어바니엘한강공실세대모집공고접수기간12111213",
     "민간임대태릉입구역와이엔타워추가모집공고",
     "민간임대청량리역퀸즈W청량리역추가모집공고",
     "민간임대홍대입구역맹그로브창천추가모집공고",
@@ -1025,6 +1061,7 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "2026하남시장기전세예비입주자모집공고",
     "경기북부2026년3차청년매입임대주택예비입주자모집공고",
     "서울지역본부26년4차청년매입임대주택예비입주자모집공고",
     "서울지역본부26년4차기숙사형청년주택예비입주자모집공고",
@@ -1039,6 +1076,56 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21662|new|2026-12-10",
+      "kind": "new",
+      "queued": "2026-12-10",
+      "n": {
+        "board_id": "myhome:21662",
+        "source": "myhome",
+        "title": "마이홈 — 2026 하남시 장기전세 예비입주자 모집공고",
+        "name": "2026 하남시 장기전세 예비입주자 모집공고",
+        "raw_title": "2026 하남시 장기전세 예비입주자 모집공고",
+        "kicker": "LH 장기전세",
+        "addr": "경기도 하남시",
+        "deadline": "2026-12-23",
+        "days_left": 13,
+        "dday": "D-13",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "장기전세",
+            "label": "하남감일 2단지",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 32877.6,
+                "rent": null
+              }
+            ]
+          },
+          {
+            "kind": "장기전세",
+            "label": "하남미사 26단지",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 20143.0,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21662&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21662&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:21614|urgent|2026-12-10",
       "kind": "urgent",
@@ -2168,10 +2255,12 @@
       "6923",
       "6932:preview",
       "6934:preview",
+      "elyes:Uz0OVNftpzcyCz/mgKQqmg==",
       "elyes:YsfZy9Do8biFc4sSsSBqTA==",
       "gh:65397",
       "myhome:21614",
-      "myhome:21658"
+      "myhome:21658",
+      "myhome:21662"
     ]
   }
 }
