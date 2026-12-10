@@ -1,5 +1,5 @@
 {
-  "soco_last_board_id": 6930,
+  "soco_last_board_id": 6935,
   "hillstate_count": 28,
   "spacereits": {
     "seongdong": "26.10.12|성동스페이스 7차 예비자 추첨 결과",
@@ -67,48 +67,139 @@
       "dday": "D-12",
       "urgent": false,
       "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 587,
+      "board_id": 6935,
+      "title": "[민간임대] 태릉입구역 와이엔타워 추가모집공고",
+      "posted": "2026-12-10",
+      "apply_from": "2026-12-14",
+      "operator": "태운산업개발(주)",
+      "file_id": "f36ecda22f9e48b8a40ec2f9cea96a16",
+      "body": "태릉입구역 와이엔타워 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 와이엔타워\n■주택위치 : 서울특별시 노원구 동일로 1000 (6, 7호선 태릉입구역 4번 출구)\n■공급호수 : 총 195세대 중 금회 추가모집 공공지원민간임대 2세대 (일반공급 2세대)\n■사업주체 : 태운산업개발㈜\n■시공사 : 한양산업개발㈜\n[공급일정]\n■모집공고 : ‘26. 12. 10. (목)\n■청약신청 : ‘26. 12. 14. (월) ~ 12. 15. (화) 09:00 ~ 23:00\n■서류심사 대상자 발표 :\n‘26. 12. 16. (수) 17:00\n■서류사본제출(이메일) :\n‘26. 12. 21. (월) ~ 12. 22. (화)\n■계약체결 및 원본서류제출 :\n‘26. 12. 23. (수) 10:00 ~\n11:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/xnON4RTK\n■ 문의전화 : 02-449-7425\n■ 운영시간 : 09:00~18:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6935&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=f36ecda22f9e48b8a40ec2f9cea96a16&fileSn=1",
+      "addr": "서울특별시 노원구 동일로 1000",
+      "station": "6, 7호선 태릉입구역 4번 출구",
+      "supply": "총 195세대 중 금회 추가모집 공공지원민간임대 2세대 (일반공급 2세대)",
+      "apply_raw": "‘26. 12. 14. (월) ~ 12. 15. (화) 09:00 ~ 23:00",
+      "deadline": "12/15(화) 23:00",
+      "apply_start": "12/14(월)",
+      "site": "https://naver.me/xnON4RTK",
+      "apply_url": "https://naver.me/xnON4RTK",
+      "tel": "02-449-7425",
+      "days_left": 5,
+      "dday": "D-5",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 586,
+      "board_id": 6934,
+      "title": "[민간임대] 청량리역 퀸즈W 청량리역 추가모집공고",
+      "posted": "2026-12-10",
+      "apply_from": "2026-12-14",
+      "operator": "(주)우리대성문위탁관리부동산투자회사",
+      "file_id": "392b8dc490884804bd129887451c9029",
+      "body": "청량리역 퀸즈W 청량리역 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 퀸즈W 청량리역\n■주택위치 : 서울특별시 동대문구 전농동 127-359 (1호선, 경의중앙선 청량리역 3번 출구)\n■공급호수 : 총 206세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■사업주체 : (주)우리대성문위탁관리부동산투자회사\n■시공사 : (주)대성문\n[공급일정]\n■모집공고 : ‘26. 12. 10. (목)\n■청약신청 : ‘26. 12. 14. (월) 00:00 ~ 12. 15. (화) 23:00\n■서류심사 대상자 발표 :\n‘26. 12. 16. (수) 17:00\n■당첨자 서류 사본 제출 (이메일) : 추후 개별 연락\n■계약체결 및 원본서류제출 :\n추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/GDQSNv23\n■ 문의전화 : 02-6213-5150\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6934&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=392b8dc490884804bd129887451c9029&fileSn=1",
+      "addr": "서울특별시 동대문구 전농동 127-359",
+      "station": "1호선, 경의중앙선 청량리역 3번 출구",
+      "supply": "총 206세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "apply_raw": "‘26. 12. 14. (월) 00:00 ~ 12. 15. (화) 23:00",
+      "deadline": "12/15(화) 23:00",
+      "apply_start": "12/14(월) 00:00",
+      "site": "https://naver.me/GDQSNv23",
+      "apply_url": "https://naver.me/GDQSNv23",
+      "tel": "02-6213-5150",
+      "days_left": 5,
+      "dday": "D-5",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 585,
+      "board_id": 6933,
+      "title": "[민간임대] 홍대입구역 맹그로브창천 추가모집공고",
+      "posted": "2026-12-10",
+      "apply_from": "2026-12-14",
+      "operator": "(주)맹그로브제1호위탁관리부동산투자회사",
+      "file_id": "72800aa5689e47ecb5602c5c1e63d8cb",
+      "body": "홍대입구역 맹그로브창천 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 맹그로브창천\n■주택위치 :\n서울특별시 서대문구 신촌로 35 (2호선, 경의중앙선, 공항철도 홍대입구역 6번 출구)\n■공급호수 : 총 288세대 중 금회 추가모집 공공지원민간임대 93세대 (특별공급 5세대, 일반공급 88세대)\n■사업주체 : (주)맹그로브제1호위탁관리부동산투자회사\n■시공사 : (주)대성문\n[공급일정]\n■모집공고 : ‘26. 12. 10. (목)\n■청약신청 : ‘26. 12. 14. (월) 00:00 ~ 12. 16. (수) 23:00\n■서류심사 대상자 발표 :\n‘26. 12. 18. (금) 17:00\n■서류사본제출(이메일) :\n‘26. 12. 21. (월) ~ 12. 23. (수) 23:00\n■계약체결 및 원본서류제출 :\n‘27. 1. 14. (목) ~ 1. 17. (일)\n[청약신청]\n■ 청약신청 페이지 :\nhttps://changcheon.mangrove.city\n■ 문의전화 : 02-2289-6348\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6933&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=72800aa5689e47ecb5602c5c1e63d8cb&fileSn=1",
+      "addr": "서울특별시 서대문구 신촌로 35",
+      "station": "2호선, 경의중앙선, 공항철도 홍대입구역 6번 출구",
+      "supply": "총 288세대 중 금회 추가모집 공공지원민간임대 93세대 (특별공급 5세대, 일반공급 88세대)",
+      "apply_raw": "‘26. 12. 14. (월) 00:00 ~ 12. 16. (수) 23:00",
+      "deadline": "12/16(수) 23:00",
+      "apply_start": "12/14(월) 00:00",
+      "site": "https://changcheon.mangrove.city",
+      "apply_url": "https://changcheon.mangrove.city",
+      "tel": "02-2289-6348",
+      "days_left": 6,
+      "dday": "D-6",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 584,
+      "board_id": 6932,
+      "title": "[민간임대] 대흥역 리마크빌 마포 추가모집공고",
+      "posted": "2026-12-10",
+      "apply_from": "2026-12-14",
+      "operator": "(주)마스턴제146호위탁관리부동산투자회사",
+      "file_id": "f463607a176e46109076b90307f58ed9",
+      "body": "대흥역 리마크빌 마포 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 리마크빌 마포\n■주택위치 : 서울특별시 마포구 염리동 534 (6호선 대흥역 2번 출구)\n■공급호수 : 총 499세대 중 금회 추가모집 공공지원민간임대 99세대 (일반공급 99세대)\n■사업주체 : (주)마스턴제146호위탁관리부동산투자회사\n■시공사 : 요진건설산업\n[공급일정]\n■모집공고 : ‘26. 12. 10. (목)\n■청약신청 : ‘26. 12. 14. (월) 10:00 ~ 12. 16. (수) 18:00\n■서류심사 대상자 발표 :\n‘26. 12. 18. (금) 10:00\n■서류사본제출(이메일) : 추후 개별 연락\n■계약체결 및 원본서류제출 : 추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://\nremarkvillmapo.com/\n■ 문의전화 : 02-3272-6008\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6932&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=f463607a176e46109076b90307f58ed9&fileSn=1",
+      "addr": "서울특별시 마포구 염리동 534",
+      "station": "6호선 대흥역 2번 출구",
+      "supply": "총 499세대 중 금회 추가모집 공공지원민간임대 99세대 (일반공급 99세대)",
+      "apply_raw": "‘26. 12. 14. (월) 10:00 ~ 12. 16. (수) 18:00",
+      "deadline": "12/16(수) 18:00",
+      "apply_start": "12/14(월) 10:00",
+      "site": "",
+      "apply_url": "",
+      "tel": "02-3272-6008",
+      "days_left": 6,
+      "dday": "D-6",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 583,
+      "board_id": 6931,
+      "title": "[민간임대] 마장역 한영스테이 추가모집공고",
+      "posted": "2026-12-10",
+      "apply_from": "2026-12-16",
+      "operator": "한상(한석일 외 3명)",
+      "file_id": "51667401b40d4908a4c29e6d0739c36f",
+      "body": "마장역 한영스테이 청년안심주택 공공지원민간임대 입주자 추가모집공고를 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 한영스테이\n■주택위치 : 서울특별시 성동구 마장동 783-5 외 2필지 (5호선 마장역 3번 출구)\n■공급호수 : 총 130세대 중 금회 추가공급 공공지원민간임대 8세대(특별공급 3세대, 일반공급 5세대)\n■사업주체 : 한상(한석일 외 3명)\n■시공사 : 씨앤씨종합건설(주)\n[공급일정]\n■모집공고 : ‘26. 12. 10. (목)\n■청약신청 : ‘26. 12. 16. (수) 00:00 ~ 12. 17. (목) 23:00\n■서류심사 대상자 발표 : ‘26. 12. 18. (금) 17:00\n■당첨자 서류 제출(이메일) : ‘26. 12. 19. (토) ~ 12. 21.(월)\n■계약체결 및 원본서류제출 : ‘26. 12. 27. (일) ~ 12\n. 28. (월)\n10:00 ~ 18:00\n[청약신청]\n■ 청약신청 페이지\n:\nhttps://hy-stay.com\n■ 문의전화 : 02-2293-8222\n■ 운영시간 : 10:00~17:00 (점심시간 : 12:30~14:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6931&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=51667401b40d4908a4c29e6d0739c36f&fileSn=1",
+      "addr": "서울특별시 성동구 마장동 783-5 외 2필지",
+      "station": "5호선 마장역 3번 출구",
+      "supply": "총 130세대 중 금회 추가공급 공공지원민간임대 8세대(특별공급 3세대, 일반공급 5세대)",
+      "apply_raw": "‘26. 12. 16. (수) 00:00 ~ 12. 17. (목) 23:00",
+      "deadline": "12/17(목) 23:00",
+      "apply_start": "12/16(수) 00:00",
+      "site": "https://hy-stay.com",
+      "apply_url": "https://hy-stay.com",
+      "tel": "02-2293-8222",
+      "days_left": 7,
+      "dday": "D-7",
+      "urgent": false,
+      "is_recruit": true
     }
   ],
   "tracking": [
-    {
-      "board_id": 6929,
-      "name": "미아사거리역 미아 헤리츠타워",
-      "deadline": "12/9(수) 17:00",
-      "apply_start": "12/7(월) 09:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6929&menuNo=400008",
-      "addr": "서울특별시 성북구 월계로 38",
-      "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=82d306bf6dc44c5dbc3582c64b28370c&fileSn=1",
-      "apply_url": "https://naver.me/FWTZtUJF",
-      "days_left": 0,
-      "dday": "D-DAY"
-    },
-    {
-      "board_id": 6927,
-      "name": "공덕역 e·seo(이서)",
-      "deadline": "12/9(수) 23:00",
-      "apply_start": "12/7(월) 00:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6927&menuNo=400008",
-      "addr": "서울특별시 마포구 염리동 172-10번지",
-      "title": "[민간임대] 공덕역 e·seo(이서) 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=6f0972c16d054632957fbde4d5b3d7b4&fileSn=1",
-      "apply_url": "https://naver.me/xF4dALkS",
-      "days_left": 0,
-      "dday": "D-DAY"
-    },
-    {
-      "board_id": 6921,
-      "name": "고려대역 리스트안암",
-      "deadline": "12/9(수) 23:00",
-      "apply_start": "12/7(월) 09:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6921&menuNo=400008",
-      "addr": "서울특별시 동대문구 고산자로 568",
-      "title": "[민간임대] 고려대역 리스트안암 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=d19bd4adb8cf440080197abe9c311749&fileSn=1",
-      "apply_url": "https://naver.me/GtYK1AOl",
-      "days_left": 0,
-      "dday": "D-DAY"
-    },
     {
       "board_id": 6886,
       "name": "서울역 어반허브 서울스테이션",
@@ -118,8 +209,8 @@
       "title": "[민간임대] 서울역 어반허브 서울스테이션 추가모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ee00c1d4e5d4640ae7af99888fec4b9&fileSn=1",
       "apply_url": "https://www.urbanhub25.com",
-      "days_left": 1,
-      "dday": "D-1",
+      "days_left": 0,
+      "dday": "D-DAY",
       "apply_start": "12/8(화) 09:00"
     },
     {
@@ -132,8 +223,8 @@
       "title": "[민간임대] 신독산역 센트레빌 웨스트온 추가모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=7a255bc9807b46cc89c957bdd0a161b4&fileSn=1",
       "apply_url": "https://www.cvweston.com",
-      "days_left": 1,
-      "dday": "D-1"
+      "days_left": 0,
+      "dday": "D-DAY"
     },
     {
       "board_id": "myhome:21614",
@@ -144,8 +235,8 @@
       "kicker": "LH 행복주택",
       "addr": "경기도 의왕시",
       "deadline": "2026-12-10",
-      "days_left": 1,
-      "dday": "D-1",
+      "days_left": 0,
+      "dday": "D-DAY",
       "urgent": true,
       "is_recruit": true,
       "types": [
@@ -189,8 +280,8 @@
       "kicker": "GH 모집공고",
       "addr": "광명",
       "deadline": "2026-12-11",
-      "days_left": 2,
-      "dday": "D-2",
+      "days_left": 1,
+      "dday": "D-1",
       "urgent": true,
       "is_recruit": true,
       "types": [],
@@ -208,8 +299,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 마포구",
       "deadline": "2026-12-15",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -253,8 +344,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 송파구",
       "deadline": "2026-12-16",
-      "days_left": 7,
-      "dday": "D-7",
+      "days_left": 6,
+      "dday": "D-6",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -286,8 +377,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 서대문구",
       "deadline": "2026-12-16",
-      "days_left": 7,
-      "dday": "D-7",
+      "days_left": 6,
+      "dday": "D-6",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -319,8 +410,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 강북구",
       "deadline": "2026-12-16",
-      "days_left": 7,
-      "dday": "D-7",
+      "days_left": 6,
+      "dday": "D-6",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -352,8 +443,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 광진구",
       "deadline": "2026-12-16",
-      "days_left": 7,
-      "dday": "D-7",
+      "days_left": 6,
+      "dday": "D-6",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -385,8 +476,8 @@
       "kicker": "LH 국민임대",
       "addr": "경기도 하남시",
       "deadline": "2026-12-16",
-      "days_left": 7,
-      "dday": "D-7",
+      "days_left": 6,
+      "dday": "D-6",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -418,8 +509,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 동대문구",
       "deadline": "2026-12-23",
-      "days_left": 14,
-      "dday": "D-14",
+      "days_left": 13,
+      "dday": "D-13",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -451,8 +542,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 22,
-      "dday": "D-22",
+      "days_left": 21,
+      "dday": "D-21",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -484,8 +575,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 22,
-      "dday": "D-22",
+      "days_left": 21,
+      "dday": "D-21",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -517,8 +608,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 22,
-      "dday": "D-22",
+      "days_left": 21,
+      "dday": "D-21",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -550,8 +641,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 112,
-      "dday": "D-112",
+      "days_left": 111,
+      "dday": "D-111",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -587,7 +678,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -601,6 +692,9 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "314752",
+    "314746",
+    "314598",
     "314619",
     "314431",
     "314596",
@@ -749,6 +843,7 @@
     "용산 원효 루미니(청년안심주택)": "서울"
   },
   "elyes_seen": [
+    "YsfZy9Do8biFc4sSsSBqTA==",
     "5FfJiqVeVB9XHRdSgtZL7Q==",
     "qwSbGBxxOaHoJEQzQoisiw==",
     "nTBE63aTqmV0E0vC/wTgKw==",
@@ -760,9 +855,7 @@
     "rtTDV1wsFNP0Rp1LEb1mLg==",
     "fVFsBl5gc21dkElp/vRVVw==",
     "Ecp0i4mSTB/sR7G0HiOUbg==",
-    "cWEA7z4n6Xg/BtuIydePbg==",
     "TvIrkTqC5BufN4Rkjm9Iig==",
-    "bmHQzCe77e/i35O4zimIow==",
     "2cnG5zGoH7OyWqtiEX8VWQ==",
     "U/apRuBYIx2idgz5WK+VoA==",
     "O9qzXNbgzY+lAFpitar6fA==",
@@ -810,6 +903,8 @@
     "+nG+t7e1hNBkHVi4bIJ7JQ==",
     "OfpiEm7LylKjg+t8oMFZzw==",
     "YNeAQVCYvzzyOT7uzYw0lw==",
+    "cWEA7z4n6Xg/BtuIydePbg==",
+    "bmHQzCe77e/i35O4zimIow==",
     "LL0GAZ/7zu49+Kdhk7WQEg==",
     "Dae9Qq2R1a/AVP3CD5vXww==",
     "KCo5buiL6zzK07KP4y4KAg==",
@@ -849,6 +944,7 @@
     "19833",
     "19832",
     "19631",
+    "21658",
     "21641",
     "21629",
     "21614",
@@ -857,6 +953,13 @@
     "21591"
   ],
   "alerted_titles": [
+    "민간임대태릉입구역와이엔타워추가모집공고",
+    "민간임대청량리역퀸즈W청량리역추가모집공고",
+    "민간임대홍대입구역맹그로브창천추가모집공고",
+    "민간임대대흥역리마크빌마포추가모집공고",
+    "민간임대마장역한영스테이추가모집공고",
+    "유니버설하우징협동조합토지임대부사회주택유니버설하우징협동조합화곡입주자모집공고",
+    "용산원효루미니추가모집공고접수일261215",
     "토지임대부사회주택옥류서원입주자모집공고",
     "민간임대교대역도무스서초최초모집공고",
     "민간임대종암경찰서역예정라온프라이빗종암추가모집공고",
@@ -893,7 +996,6 @@
     "어바니엘천호공실세대모집공고접수기간11271129",
     "남영역롯데캐슬공실세대모집공고공고일261127",
     "민간임대회기역하트리움추가모집공고",
-    "민간임대청량리역퀸즈W청량리역추가모집공고",
     "민간임대서울역어반허브서울스테이션추가모집공고",
     "민간임대서울대벤처타운역센터스퀘어서울대점추가모집공고",
     "민간임대연신내역루미노816추가모집공고",
@@ -923,6 +1025,7 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "경기북부2026년3차청년매입임대주택예비입주자모집공고",
     "서울지역본부26년4차청년매입임대주택예비입주자모집공고",
     "서울지역본부26년4차기숙사형청년주택예비입주자모집공고",
     "서울지역본부26년4차신혼신생아매입임대예비입주자모집공고",
@@ -936,6 +1039,94 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21614|urgent|2026-12-10",
+      "kind": "urgent",
+      "queued": "2026-12-10",
+      "n": {
+        "board_id": "myhome:21614",
+        "source": "myhome",
+        "title": "마이홈 — 의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
+        "name": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
+        "raw_title": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
+        "kicker": "LH 행복주택",
+        "addr": "경기도 의왕시",
+        "deadline": "2026-12-10",
+        "days_left": 0,
+        "dday": "D-DAY",
+        "urgent": true,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "행복주택",
+            "label": "의왕월암 A-1블록",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 13000.0,
+                "rent": 56.23
+              }
+            ]
+          },
+          {
+            "kind": "행복주택",
+            "label": "의왕월암 A-3블록",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 13160.0,
+                "rent": 56.92
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21614&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21614&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21658|new|2026-12-10",
+      "kind": "new",
+      "queued": "2026-12-10",
+      "n": {
+        "board_id": "myhome:21658",
+        "source": "myhome",
+        "title": "마이홈 — [경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+        "name": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+        "raw_title": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고",
+        "kicker": "LH 매입임대",
+        "addr": "경기도 하남시",
+        "deadline": "2026-12-23",
+        "days_left": 13,
+        "dday": "D-13",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21658",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21658",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:21614|urgent|2026-12-09",
       "kind": "urgent",
@@ -1972,15 +2163,15 @@
     }
   ],
   "sent_keys": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "keys": [
-      "6921",
       "6923",
-      "6927",
-      "6929",
+      "6932:preview",
+      "6934:preview",
+      "elyes:YsfZy9Do8biFc4sSsSBqTA==",
       "gh:65397",
       "myhome:21614",
-      "sh:314619"
+      "myhome:21658"
     ]
   }
 }
