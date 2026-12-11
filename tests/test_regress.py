@@ -70,6 +70,8 @@ def test_elyes_case(case):
     assert [[x["type"], x["deposit"], x["rent"]] for x in r["rows"]] == exp["ely_rows"], r
     if "ely_rent_max" in exp:                                  # 세대별 월세 변동폭(범위 끝)
         assert [x.get("rent_max") for x in r["rows"]] == exp["ely_rent_max"], r
+    if "ely_deposit_max" in exp:                               # 보증금 범위 끝('1,000만 ~ 1,500만')
+        assert [x.get("deposit_max") for x in r["rows"]] == exp["ely_deposit_max"], r
     if "ely_kind" in exp:                                      # 세로로 합쳐진 '구분' 칸
         assert [x.get("kind") for x in r["rows"]] == exp["ely_kind"], r
     assert all(OCR.plausible(x) for x in r["rows"]), r

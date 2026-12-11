@@ -210,13 +210,24 @@ RANGE_RE = re.compile(r"([\d,]{5,})~([\d,]{5,})")
 
 
 def read_amount(im, box) -> tuple[int | None, int | None]:
-    """금액 한 줄 → (값, 범위 끝). '560,000 ~ 571,000'(세대별 임대료 변동폭)은 (560000, 571000), 보통 칸은 (값, None)."""
-    m = RANGE_RE.fullmatch(_nospace(_ocr(_cell_img(im, box), "eng", 7, "0123456789,~")))
+    """금액 한 줄 → (값, 범위 끝). '560,000 ~ 571,000'(세대별 임대료 변동폭)은 (560000, 571000), 보통 칸은 (값, None).
+    '1,000만 ~ 1,500만'(어바니엘 한강 2026-12-10 보증금 범위)처럼 한글 단위가 붙은 범위는 숫자 전용 읽기에서
+    '만'이 숫자로 읽혀('1,0008~1,5008') 100원 단위가 안 맞는다 → 한글 포함으로 다시 읽어 '~' 양쪽을 따로 해석한다."""
+    raw = _nospace(_ocr(_cell_img(im, box), "eng", 7, "0123456789,~"))
+    m = RANGE_RE.fullmatch(raw)
     if m:
         lo, hi = money(m.group(1)), money(m.group(2))
-        if lo and hi and lo < hi:
+        if lo and hi and lo < hi and lo % 100 == 0 and hi % 100 == 0:
             RAW.append(m.group())
             return lo, hi
+    if "~" in raw:
+        t = _nospace(read_cell(im, box, "text"))
+        parts = t.split("~")
+        if len(parts) == 2:
+            lo, hi = money(parts[0]), money(parts[1])
+            if lo and hi and lo < hi:
+                RAW.append(t)
+                return lo, hi
     return read_money(im, box), None
 
 
@@ -230,7 +241,7 @@ def _read_rent_row(im, g, row, rc) -> list[list]:
     if len(dl) != len(rl) and 1 not in (len(dl), len(rl)):
         dl, rl = [row[di]], [row[ri]]
     n = max(len(dl), len(rl))
-    deps = [read_amount(im, b)[0] for b in dl]
+    deps = [read_amount(im, b) for b in dl]
     rents = [read_amount(im, b) for b in rl]
     base = []
     for i, c in enumerate(row):
@@ -238,15 +249,18 @@ def _read_rent_row(im, g, row, rc) -> list[list]:
             base.append("")
         elif i == rc.get("type"):
             ls = cell_lines(g, c)                        # '23B / 청년' 처럼 두 줄이면 둘째 줄은 한글로 읽는다
-            base.append(" ".join([read_cell(im, ls[0], "code")] + [read_cell(im, b) for b in ls[1:]]))
+            code = read_cell(im, ls[0], "code")
+            if not re.search(r"[0-9A-Z]", code):         # 'B' 한 글자는 한 줄 읽기(psm 7)에서 빠지곤 한다 → 한 낱말로 다시
+                code = _ocr(_cell_img(im, ls[0]), "eng", 8, "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-")
+            base.append(" ".join([code] + [read_cell(im, b) for b in ls[1:]]))
         else:
             base.append(read_cell(im, c, "area" if i == rc.get("area") else "text"))
     out = []
     for k in range(n):
         r = list(base) if k == 0 else [v if i in (rc.get("type"), rc.get("kind")) else "" for i, v in enumerate(base)]
-        r[di] = deps[k if len(deps) > 1 else 0]
+        r[di], d_max = deps[k if len(deps) > 1 else 0]
         r[ri], r_max = rents[k if len(rents) > 1 else 0]
-        out.append(r + [r_max])
+        out.append(r + [r_max, d_max])
     return out
 
 
@@ -312,6 +326,7 @@ def parse_rent_rows(rows: list[list[str]], col: dict[str, int]) -> list[dict]:
             "note": _note(get("note")),
             "kind": (re.sub(r"[^가-힣]", "", get("kind")) or "")[:8] if "kind" in col else "",
             "rent_max": r[col["rent_max"]] if "rent_max" in col and col["rent_max"] < len(r) else None,
+            "deposit_max": r[col["deposit_max"]] if "deposit_max" in col and col["deposit_max"] < len(r) else None,
         })
     return out
 
@@ -319,10 +334,11 @@ def parse_rent_rows(rows: list[list[str]], col: dict[str, int]) -> list[dict]:
 def plausible(row: dict) -> bool:
     """원 단위 보증금·월세가 말이 되는지. (OCR 이 자릿수를 빠뜨리면 여기서 걸러진다)"""
     d, r = row.get("deposit"), row.get("rent")
-    mx = row.get("rent_max")
+    mx, dmx = row.get("rent_max"), row.get("deposit_max")
     return (d is not None and 1_000_000 <= d <= 2_000_000_000 and d % 10_000 == 0
             and r is not None and 50_000 <= r <= 5_000_000 and r % 100 == 0
-            and (mx is None or (r < mx <= 5_000_000 and mx % 100 == 0)))
+            and (mx is None or (r < mx <= 5_000_000 and mx % 100 == 0))
+            and (dmx is None or (d < dmx <= 2_000_000_000 and dmx % 10_000 == 0)))
 
 
 DT_RE = re.compile(r"(20\d{2}|\d{2})[.\-](\d{1,2})[.\-](\d{1,2})")    # 2026.11.20 · 26.11.20
@@ -387,7 +403,7 @@ def read_images(images: list[bytes]) -> dict:
                 body = []
                 for row in t[1:]:
                     body += _read_rent_row(im, g, row, rc)
-                out["rows"] = parse_rent_rows(body, dict(rc, rent_max=len(t[0])))
+                out["rows"] = parse_rent_rows(body, dict(rc, rent_max=len(t[0]), deposit_max=len(t[0]) + 1))
                 continue
             sc = _map_head(head, SCHED_FIELDS)
             if out["apply"] == (None, None) and "apply" in sc and len(t) >= 2:

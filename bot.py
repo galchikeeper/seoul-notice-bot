@@ -648,6 +648,11 @@ def _ely_rent(r: dict) -> str:
     return _man(r["rent"]) + (f"~{_man(r['rent_max'])}" if r.get("rent_max") else "")
 
 
+def _ely_dep(r: dict) -> str:
+    """보증금(만원). 공고문이 범위로 적었으면 그대로 '1,000~1,500'(어바니엘 한강 2026-12-10, 사용자 결정 2026-12-11)."""
+    return _man(r["deposit"]) + (f"~{_man(r['deposit_max'])}" if r.get("deposit_max") else "")
+
+
 def _ely_sched_text(sc: dict) -> str:
     a0, a1 = sc.get("apply") or (None, None)
     c0, c1 = sc.get("contract") or (None, None)
@@ -686,10 +691,10 @@ def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
                if any(r.get(k) for r in src)]
         pre = [("kind", "구분")] if any(r.get("kind") for r in src) else []      # 보증금 고정형/선택형(문래 롯데캐슬)
         head = [h for _, h in pre] + ["타입", "보증금(만원)", "월세(만원)"] + [h for _, h in opt]
-        rows = [[r.get(k) or "-" for k, _ in pre] + [r["type"] or "확인 실패", _man(r["deposit"]), _ely_rent(r)]
+        rows = [[r.get(k) or "-" for k, _ in pre] + [r["type"] or "확인 실패", _ely_dep(r), _ely_rent(r)]
                 + [r.get(k) or "-" for k, _ in opt] for r in src]
         fallback = "\n".join(" · ".join(x for x in [
-            r.get("kind", ""), r["type"] or "타입 확인 실패", f"보증금 {_man(r['deposit'])}만", f"월 {_ely_rent(r)}만",
+            r.get("kind", ""), r["type"] or "타입 확인 실패", f"보증금 {_ely_dep(r)}만", f"월 {_ely_rent(r)}만",
             " ".join(x for x in (r.get("floor"), r.get("dir"), r.get("use")) if x)] if x) for r in src)
     else:
         head, rows, fallback = None, None, "임대조건: 공고문 확인"
