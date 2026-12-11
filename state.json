@@ -18,32 +18,6 @@
   "apply_hold": [
     {
       "source": "soco",
-      "board_no": 571,
-      "board_id": 6917,
-      "title": "[민간임대] 총신대입구(이수)역 브릭스 방배 최초모집공고",
-      "posted": "2026-12-01",
-      "apply_from": "2026-12-11",
-      "operator": "(주)인팩디레지던스방배",
-      "file_id": "305329a786d5454cbacd2f4266b54c3a",
-      "body": "총신대입구(이수)역 브릭스 방배 청년안심주택 입주자 최초모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 브릭스 방배\n■주택위치 : 서울특별시 서초구 방배동 1955번지 (4호선, 7호선 총신대입구(이수)역 1번 출구)\n■공급호수 : 총 144세대 중 공공지원민간임대 79세대 (특별공급 24세대, 일반공급 55세대)\n■사업주체 : (주)인팩디레지던스방배\n■시공사 : 삼정건설산업(주)\n[공급일정]\n■모집공고 : ‘26. 12. 01. (화)\n■청약신청 : ‘26. 12. 11. (금) 00:00 ~ 12. 14. (월) 23:00\n■서류심사 대상자 발표 :\n‘26. 12. 16. (수) 16:00\n■당첨자 서류 제출(이메일) :\n‘26. 12. 17. (목)\n~ 12. 22. (화)\n■당첨자 세대 확인:\n계약체결일(계약서 작성) 전 필수\n■계약체결:\n‘26. 12. 26. (토) 10:00 ~ 12. 30. (수) 17:00\n■입주지정기간(예정) :\n‘27. 01. 23. (토) 09:00 ~ 27. 03. 08. (월) 18:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://bangbae1955.co.kr\n■ 문의전화 :\n070-4218-8600\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6917&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=305329a786d5454cbacd2f4266b54c3a&fileSn=1",
-      "addr": "서울특별시 서초구 방배동 1955번지",
-      "station": "4호선, 7호선 총신대입구(이수",
-      "supply": "총 144세대 중 공공지원민간임대 79세대 (특별공급 24세대, 일반공급 55세대)",
-      "apply_raw": "‘26. 12. 11. (금) 00:00 ~ 12. 14. (월) 23:00",
-      "deadline": "12/14(월) 23:00",
-      "apply_start": "12/11(금) 00:00",
-      "site": "https://bangbae1955.co.kr",
-      "apply_url": "https://bangbae1955.co.kr",
-      "tel": "070-4218-8600",
-      "days_left": 13,
-      "dday": "D-13",
-      "urgent": false,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
       "board_no": 582,
       "board_id": 6930,
       "title": "[민간임대] 교대역 도무스서초 최초모집공고",
@@ -201,77 +175,6 @@
   ],
   "tracking": [
     {
-      "board_id": 6886,
-      "name": "서울역 어반허브 서울스테이션",
-      "deadline": "12/10(목) 17:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6886&menuNo=400008",
-      "addr": "서울특별시 용산구 서계동 100-1번지",
-      "title": "[민간임대] 서울역 어반허브 서울스테이션 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ee00c1d4e5d4640ae7af99888fec4b9&fileSn=1",
-      "apply_url": "https://www.urbanhub25.com",
-      "days_left": 0,
-      "dday": "D-DAY",
-      "apply_start": "12/8(화) 09:00"
-    },
-    {
-      "board_id": 6923,
-      "name": "신독산역 센트레빌 웨스트온",
-      "deadline": "12/10(목) 23:00",
-      "apply_start": "12/5(토) 09:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6923&menuNo=400008",
-      "addr": "서울특별시 금천구 시흥대로 377",
-      "title": "[민간임대] 신독산역 센트레빌 웨스트온 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=7a255bc9807b46cc89c957bdd0a161b4&fileSn=1",
-      "apply_url": "https://www.cvweston.com",
-      "days_left": 0,
-      "dday": "D-DAY"
-    },
-    {
-      "board_id": "myhome:21614",
-      "source": "myhome",
-      "title": "마이홈 — 의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-      "name": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-      "raw_title": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-      "kicker": "LH 행복주택",
-      "addr": "경기도 의왕시",
-      "deadline": "2026-12-10",
-      "days_left": 0,
-      "dday": "D-DAY",
-      "urgent": true,
-      "is_recruit": true,
-      "types": [
-        {
-          "kind": "행복주택",
-          "label": "의왕월암 A-1블록",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 13000.0,
-              "rent": 56.23
-            }
-          ]
-        },
-        {
-          "kind": "행복주택",
-          "label": "의왕월암 A-3블록",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": 13160.0,
-              "rent": 56.92
-            }
-          ]
-        }
-      ],
-      "types_complete": true,
-      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21614&houseSn=1",
-      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21614&houseSn=1",
-      "site": "",
-      "pdf": null
-    },
-    {
       "board_id": "gh:65397",
       "source": "gh",
       "title": "GH — 26년 2차 청년 매입임대주택 예비 입주자 모집공고",
@@ -280,8 +183,8 @@
       "kicker": "GH 모집공고",
       "addr": "광명",
       "deadline": "2026-12-11",
-      "days_left": 1,
-      "dday": "D-1",
+      "days_left": 0,
+      "dday": "D-DAY",
       "urgent": true,
       "is_recruit": true,
       "types": [],
@@ -289,6 +192,19 @@
       "apply_url": "https://www.gh.or.kr/gh/announcement-of-salerental001.do?mode=view&articleNo=65397",
       "site": "",
       "pdf": null
+    },
+    {
+      "board_id": 6917,
+      "name": "총신대입구(이수)역 브릭스 방배",
+      "deadline": "12/14(월) 23:00",
+      "apply_start": "12/11(금) 00:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6917&menuNo=400008",
+      "addr": "서울특별시 서초구 방배동 1955번지",
+      "title": "[민간임대] 총신대입구(이수)역 브릭스 방배 최초모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=305329a786d5454cbacd2f4266b54c3a&fileSn=1",
+      "apply_url": "https://bangbae1955.co.kr",
+      "days_left": 3,
+      "dday": "D-3"
     },
     {
       "board_id": "myhome:21628",
@@ -299,8 +215,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 마포구",
       "deadline": "2026-12-15",
-      "days_left": 5,
-      "dday": "D-5",
+      "days_left": 4,
+      "dday": "D-4",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -344,8 +260,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 송파구",
       "deadline": "2026-12-16",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -377,8 +293,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 서대문구",
       "deadline": "2026-12-16",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -410,8 +326,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 강북구",
       "deadline": "2026-12-16",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -443,8 +359,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 광진구",
       "deadline": "2026-12-16",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -476,8 +392,8 @@
       "kicker": "LH 국민임대",
       "addr": "경기도 하남시",
       "deadline": "2026-12-16",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -501,6 +417,39 @@
       "pdf": null
     },
     {
+      "board_id": "myhome:21665",
+      "source": "myhome",
+      "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
+      "name": "하남풍산3단지 국민임대 예비입주자 모집",
+      "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
+      "kicker": "LH 국민임대",
+      "addr": "경기도 하남시",
+      "deadline": "2026-12-16",
+      "days_left": 5,
+      "dday": "D-5",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "국민임대",
+          "label": "하남풍산3",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 2568.8,
+              "rent": 21.98
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
+      "site": "",
+      "pdf": null
+    },
+    {
       "board_id": "myhome:21604",
       "source": "myhome",
       "title": "마이홈 — [서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
@@ -509,8 +458,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 동대문구",
       "deadline": "2026-12-23",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -542,8 +491,8 @@
       "kicker": "LH 매입임대",
       "addr": "경기도 하남시",
       "deadline": "2026-12-23",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -575,8 +524,8 @@
       "kicker": "LH 장기전세",
       "addr": "경기도 하남시",
       "deadline": "2026-12-23",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -620,8 +569,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 21,
-      "dday": "D-21",
+      "days_left": 20,
+      "dday": "D-20",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -653,8 +602,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 21,
-      "dday": "D-21",
+      "days_left": 20,
+      "dday": "D-20",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -686,8 +635,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 21,
-      "dday": "D-21",
+      "days_left": 20,
+      "dday": "D-20",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -719,8 +668,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 111,
-      "dday": "D-111",
+      "days_left": 110,
+      "dday": "D-110",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -756,7 +705,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -770,6 +719,22 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "314833",
+    "314832",
+    "314828",
+    "314817",
+    "314815",
+    "314808",
+    "314806",
+    "314799",
+    "314789",
+    "314779",
+    "314773",
+    "314685",
+    "314670",
+    "314829",
+    "314827",
+    "314774",
     "314752",
     "314746",
     "314598",
@@ -921,43 +886,33 @@
     "용산 원효 루미니(청년안심주택)": "서울"
   },
   "elyes_seen": [
+    "OK9S36Mftv9Oq78rHIFpTw==",
+    "Gan2zQ1aaWovSJGrgEQ0iQ==",
+    "fnJ+ytrUTlMKGdSaFrZWrw==",
+    "LxKaVSlLU4vQHpMRWrwD+A==",
+    "mmMV/Pdw+BE2tMGrgzrQuw==",
     "Uz0OVNftpzcyCz/mgKQqmg==",
     "YsfZy9Do8biFc4sSsSBqTA==",
     "5FfJiqVeVB9XHRdSgtZL7Q==",
     "qwSbGBxxOaHoJEQzQoisiw==",
-    "nTBE63aTqmV0E0vC/wTgKw==",
     "9dE19Z6VlXY/9opsZAzSiw==",
-    "bdHwWsB2fYCYGlaV+SPSsg==",
     "FclwNcEwTApzr0K1IKhdDQ==",
-    "nc9yKGTHTbXq2oTaI/z/lw==",
-    "rtTDV1wsFNP0Rp1LEb1mLg==",
     "fVFsBl5gc21dkElp/vRVVw==",
     "Ecp0i4mSTB/sR7G0HiOUbg==",
-    "TvIrkTqC5BufN4Rkjm9Iig==",
     "2cnG5zGoH7OyWqtiEX8VWQ==",
-    "U/apRuBYIx2idgz5WK+VoA==",
-    "O9qzXNbgzY+lAFpitar6fA==",
     "PtgWhFWCqQ2UfTkOT74wow==",
     "eZ8Sw2+8JUlAsFKvXtJc6A==",
-    "b6veplAKxphpm2ZEH1Wmdw==",
     "Fr9WNE+FKsjn3mK6Xdoyqw==",
-    "TRF9nZ2Sl4xbunL58N8A7g==",
     "G8YhbL3slYg+IDFs/A//rA==",
-    "/sh1K4UfAo2S9rSP1AiVTg==",
-    "ZRQqYIezpoegIOefDerbnA==",
     "INH0Aif+BiL38ImgFvJiwA==",
-    "W+BEFcY7mOGtwhIkAGoa7g==",
     "sptqZYY/EiDxPePSUVj5kw==",
     "dFaxK4PdLBf+PvNJHlTsuQ==",
-    "sgkpE0K/aOKQcVuXHhNQ0w==",
     "TozaHK30G3GSIXykMy2XLA==",
     "dZ4hxk5yELRpkVv3HvsWNQ==",
     "iV/yg6Spcr7kri/LfTFLsg==",
-    "umbiGNseN9NPBbdV+qd8Zw==",
     "oCYk22FNwxTDhqRdjJYDYw==",
     "CiVrtmOj4dhtdds1GT6Rlw==",
     "44IXXfTtRvZkbivZ5PM9uw==",
-    "pqtpufZ2PWleZ3LPv+Rx6Q==",
     "/yduUDFziHIquMbI0wIaYA==",
     "yxcnB06NUODO6r2CYbswWA==",
     "WiKXeoYwAYW1PMYHbAi05g==",
@@ -981,6 +936,31 @@
     "+nG+t7e1hNBkHVi4bIJ7JQ==",
     "OfpiEm7LylKjg+t8oMFZzw==",
     "YNeAQVCYvzzyOT7uzYw0lw==",
+    "h/2m6jb0lZSmJ/pZNxVYUg==",
+    "Ck7Ny09xK7LTWjHxSORBbQ==",
+    "Iq7697X9lXoFrzYLuaeXuA==",
+    "kBXjmQPGxfvCZCqquI5/pQ==",
+    "F8l3MComuuSVSGnKnsByqg==",
+    "UI11brHZ4FVFDWD0LTecmw==",
+    "Pk2M97kvRO0KnsLBifkjDA==",
+    "v4bzwhizv+lS4r1bav9xPw==",
+    "Qz0WrxO4SvJRy9I0L5g2cQ==",
+    "m/iyf9s1mCCBHlqY40ARCA==",
+    "nTBE63aTqmV0E0vC/wTgKw==",
+    "bdHwWsB2fYCYGlaV+SPSsg==",
+    "nc9yKGTHTbXq2oTaI/z/lw==",
+    "rtTDV1wsFNP0Rp1LEb1mLg==",
+    "TvIrkTqC5BufN4Rkjm9Iig==",
+    "U/apRuBYIx2idgz5WK+VoA==",
+    "O9qzXNbgzY+lAFpitar6fA==",
+    "b6veplAKxphpm2ZEH1Wmdw==",
+    "TRF9nZ2Sl4xbunL58N8A7g==",
+    "/sh1K4UfAo2S9rSP1AiVTg==",
+    "ZRQqYIezpoegIOefDerbnA==",
+    "W+BEFcY7mOGtwhIkAGoa7g==",
+    "sgkpE0K/aOKQcVuXHhNQ0w==",
+    "umbiGNseN9NPBbdV+qd8Zw==",
+    "pqtpufZ2PWleZ3LPv+Rx6Q==",
     "yhsbsVXPTaffOeAaMlLK1w==",
     "cWEA7z4n6Xg/BtuIydePbg==",
     "bmHQzCe77e/i35O4zimIow==",
@@ -988,18 +968,10 @@
     "Dae9Qq2R1a/AVP3CD5vXww==",
     "KCo5buiL6zzK07KP4y4KAg==",
     "vgtkoNoQyWxd7AZAxJnCTg==",
-    "h/2m6jb0lZSmJ/pZNxVYUg==",
-    "Ck7Ny09xK7LTWjHxSORBbQ==",
-    "Iq7697X9lXoFrzYLuaeXuA==",
-    "kBXjmQPGxfvCZCqquI5/pQ==",
-    "F8l3MComuuSVSGnKnsByqg==",
-    "UI11brHZ4FVFDWD0LTecmw==",
     "w1q4D0kfbXEqCIV7OVfRGQ==",
     "J/ewjncH3OguPpR+9KveyA==",
     "JZGTkpzO9PqGg09FZnmFQg==",
     "eCp34RPA9NVKYhe5gS2xjA==",
-    "Pk2M97kvRO0KnsLBifkjDA==",
-    "v4bzwhizv+lS4r1bav9xPw==",
     "HQfLV8PkT+P2xsk3cruf0w==",
     "YEbfJqs0OHANwcNKkALdmA==",
     "sixoPca9dntPF+X+J8r2Rg==",
@@ -1023,16 +995,23 @@
     "19833",
     "19832",
     "19631",
+    "21665",
     "21662",
     "21658",
-    "21641",
     "21629",
+    "21641",
     "21614",
     "21586",
     "21598",
     "21591"
   ],
   "alerted_titles": [
+    "민간임대총신대입구이수역브릭스방배최초모집공고",
+    "어바니엘염창공실세대모집공고접수기간12111213",
+    "어바니엘천호공실세대모집공고접수기간12111213",
+    "남영역롯데캐슬공실세대모집공고공고일261211",
+    "어바니엘충정로공실세대모집공고공고일261211",
+    "독산역롯데캐슬59타입재임대모집공고접수일시261218금10시15시",
     "어바니엘한강공실세대모집공고접수기간12111213",
     "민간임대태릉입구역와이엔타워추가모집공고",
     "민간임대청량리역퀸즈W청량리역추가모집공고",
@@ -1063,7 +1042,6 @@
     "어바니엘한강공실세대모집공고접수기간124126",
     "어바니엘염창공실세대모집공고접수기간124126",
     "용산원효루미니추가모집공고접수일261208",
-    "민간임대총신대입구이수역브릭스방배최초모집공고",
     "20262차신내의료안심주택잔여세대입주자모집공고261130",
     "의왕백운밸리리젠시빌란트",
     "26년2차청년매입임대주택예비입주자모집공고",
@@ -1106,13 +1084,13 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "하남풍산3단지국민임대예비입주자모집",
     "2026하남시장기전세예비입주자모집공고",
     "경기북부2026년3차청년매입임대주택예비입주자모집공고",
     "서울지역본부26년4차청년매입임대주택예비입주자모집공고",
     "서울지역본부26년4차기숙사형청년주택예비입주자모집공고",
     "서울지역본부26년4차신혼신생아매입임대예비입주자모집공고",
     "서울지역본부26년4차신혼신생아매입임대주택전세형예비입주자모집공고",
-    "하남풍산3단지국민임대예비입주자모집",
     "안양시청년임대주택행복주택예비입주자우선공급모집공고삼신6차비산초교",
     "서울가좌휘경행복주택예비입주자모집공고20261130",
     "의왕월암A1A3블록신혼희망타운행복주택입주자모집공고",
@@ -1121,6 +1099,44 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21665|new|2026-12-11",
+      "kind": "new",
+      "queued": "2026-12-11",
+      "n": {
+        "board_id": "myhome:21665",
+        "source": "myhome",
+        "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
+        "name": "하남풍산3단지 국민임대 예비입주자 모집",
+        "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
+        "kicker": "LH 국민임대",
+        "addr": "경기도 하남시",
+        "deadline": "2026-12-16",
+        "days_left": 5,
+        "dday": "D-5",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "국민임대",
+            "label": "하남풍산3",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 2568.8,
+                "rent": 21.98
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:21662|new|2026-12-10",
       "kind": "new",
@@ -2242,70 +2258,19 @@
         "site": "",
         "pdf": null
       }
-    },
-    {
-      "key": "myhome:21614|new|2026-11-26",
-      "kind": "new",
-      "queued": "2026-11-26",
-      "n": {
-        "board_id": "myhome:21614",
-        "source": "myhome",
-        "title": "마이홈 — 의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-        "name": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-        "raw_title": "의왕월암 A-1, A-3블록 신혼희망타운 행복주택 입주자 모집공고",
-        "kicker": "LH 행복주택",
-        "addr": "경기도 의왕시",
-        "deadline": "2026-12-10",
-        "days_left": 14,
-        "dday": "D-14",
-        "urgent": false,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "행복주택",
-            "label": "의왕월암 A-1블록",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 13000.0,
-                "rent": 56.23
-              }
-            ]
-          },
-          {
-            "kind": "행복주택",
-            "label": "의왕월암 A-3블록",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 13160.0,
-                "rent": 56.92
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21614&houseSn=1",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21614&houseSn=1",
-        "site": "",
-        "pdf": null
-      }
     }
   ],
   "sent_keys": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "keys": [
-      "6923",
-      "6932:preview",
-      "6934:preview",
+      "6917",
+      "elyes:Gan2zQ1aaWovSJGrgEQ0iQ==",
+      "elyes:LxKaVSlLU4vQHpMRWrwD+A==",
       "elyes:Uz0OVNftpzcyCz/mgKQqmg==",
-      "elyes:YsfZy9Do8biFc4sSsSBqTA==",
+      "elyes:fnJ+ytrUTlMKGdSaFrZWrw==",
+      "elyes:mmMV/Pdw+BE2tMGrgzrQuw==",
       "gh:65397",
-      "myhome:21614",
-      "myhome:21658",
-      "myhome:21662"
+      "myhome:21665"
     ]
   }
 }
