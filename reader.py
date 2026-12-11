@@ -614,6 +614,38 @@ def _deadline_from_columns(lines: list[str]) -> str:
     return ""
 
 
+CELL_HEAD = re.compile(r"^(?:입주|청약|인터넷)?(?:신청|접수|청약)(?:서)?(?:접수)?(?:기간|일정|일시)$")
+CELL_DATE = re.compile(r"[‘'’`]?\s*(?:20)?(\d{2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
+
+
+def deadline_from_pdf_tables(data: bytes, pages: int = 20) -> str:
+    """일정 표의 칸이 세로로 쪼개져 글자 줄로는 안 읽히는 공고(SH 사회주택 화곡 314746: '입주신청기간' 칸 아래
+    '26.12.14.(월) / ~ / 26.12.21.(월)' 이 세 줄로 나뉘고 옆 칸 글자와 섞임): PDF 표에서 칸 전체가 접수·신청 기간
+    머리인 칸(표의 첫 칸일 때만)을 찾아 바로 아래 칸의 '~' 뒤 날짜(연도 있는 것만)를 마감으로 쓴다. 못 찾으면 ''."""
+    from pdfparse import open_pdf
+    try:
+        with open_pdf(data) as pdf:
+            for page in pdf.pages[:pages]:
+                if not re.search(r"(신청|접수|청약)(서)?(접수)?(기간|일정|일시)", _sp(page.extract_text() or "")):
+                    continue                        # 그런 머리 글자가 없는 쪽은 표를 읽지 않는다(큰 PDF 는 표 읽기가 느림)
+                for t in page.extract_tables():
+                    for i, row in enumerate(t[:-1]):
+                        for k, c in enumerate(row):
+                            # 첫 칸이 머리인 '절차 흐름' 표만 — '구분 | 신청기간' 처럼 공급 유형별 행이 있는 표(힐스테이트 32)는
+                            # 행마다 기간이 다를 수 있어 고르지 않는다(관문이 '마감' 실패로 표시)
+                            if k != 0 or not CELL_HEAD.match(_sp(c or "")):
+                                continue
+                            below = t[i + 1][k] or ""
+                            if "~" not in below:
+                                continue
+                            m = CELL_DATE.search(below.split("~", 1)[1])
+                            if m and _ok(m):
+                                return _fmt(((2000 + int(m.group(1)), int(m.group(2)), int(m.group(3))), m.group(4) or ""))
+    except Exception:
+        return ""
+    return ""
+
+
 def _ok(m) -> bool:
     return 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31
 
@@ -891,6 +923,12 @@ def fill(n: dict, res: dict) -> dict:
             m["elig"] = []
     if not m.get("deadline") or m.get("deadline") == "공고문 확인":
         d = deadline_from_text(res["text"])
+        if not d:                                   # 글자 줄로 못 고르면 PDF 표의 '신청기간' 칸(세로로 쪼개진 일정 표)
+            for f in res["files"]:
+                if f.get("kind") == "pdf" and f.get("data"):
+                    d = deadline_from_pdf_tables(f["data"])
+                    if d:
+                        break
         if d:
             m["deadline"] = d
             how.append("마감: 공고문 일정")
