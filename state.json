@@ -417,6 +417,39 @@
       "pdf": null
     },
     {
+      "board_id": "myhome:21665",
+      "source": "myhome",
+      "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
+      "name": "하남풍산3단지 국민임대 예비입주자 모집",
+      "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
+      "kicker": "LH 국민임대",
+      "addr": "경기도 하남시",
+      "deadline": "2026-12-16",
+      "days_left": 5,
+      "dday": "D-5",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "국민임대",
+          "label": "하남풍산3",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 2568.8,
+              "rent": 21.98
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
+      "site": "",
+      "pdf": null
+    },
+    {
       "board_id": "myhome:21604",
       "source": "myhome",
       "title": "마이홈 — [서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
@@ -687,6 +720,8 @@
   ],
   "sh_seen": [
     "314833",
+    "314832",
+    "314828",
     "314817",
     "314815",
     "314808",
