@@ -379,19 +379,32 @@ def fetch_spacereits(slug: str) -> dict:
 
 SH_LIST = "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/list.do"
 SH_VIEW = "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq={seq}"
-# 조건(만 39세 이하·신혼·무주택, 주거용)에 안 맞는 글
+# 조건(청년 만 39세 이하·무주택·예술인·소득 낮음, 주거용 — 2026-12-13 사용자: 신혼부부는 해당 없음)에 안 맞는 글
 NOT_MINE_RE = re.compile(r"(장애인\s*전용|상가|점포|업무시설|오피스(?!텔)|사무실|공장|주차|"
                          r"채용|신입사원|용역|입찰|공사|업무\s*시간|현황|마감되었습니다|계약\s*결과|예비\s*당첨|당첨자)")
 ELDER_RE = re.compile(r"(고령자|어르신|노인)")
-YOUNG_RE = re.compile(r"(청년|신혼|신생아|대학생|사회초년)")
+NEWLYWED_RE = re.compile(r"(신혼|신생아)")
+YOUNG_RE = re.compile(r"(청년|예술|대학생|사회초년)")          # 사용자 조건에 들어가는 대상(신혼 제외, 2026-12-13)
+LOWINC_RE = re.compile(r"(수급자|저소득)")                       # 소득 낮음 — 고령자 공고와 함께면 남긴다
+PRIORITY_RE = re.compile(r"[(\[（][^)\]）]*(?:우선|포함)[^)\]）]*[)\]）]")   # '(신생아 가구 우선공급)' — 전용이 아니라 우선 조건
+
+
+def for_others(title: str) -> bool:
+    """사용자 대상이 아닌 전용 공고 — 고령자 전용, 신혼부부·신생아 전용('신혼희망타운 행복주택' 등).
+    '청년·신혼부부'처럼 청년·예술인이 함께 적힌 공고는 남긴다(표에서 신혼 행만 뺀다)."""
+    if YOUNG_RE.search(title or ""):      # 청년은 괄호 안('(청년 포함)')이어도 사용자 대상(검수 2/2)
+        return False
+    t = PRIORITY_RE.sub("", title or "")
+    if NEWLYWED_RE.search(t) and "일반" not in re.sub(r"신혼부부?\s*일반", "", t):   # '신혼부부 일반공급'의 '일반'은 아님
+        return True                       # '저소득 신혼부부 전세임대'도 신혼 전용(검수 1/2)
+    return bool(ELDER_RE.search(t) and not LOWINC_RE.search(t))
 
 
 def mine(title: str) -> bool:
-    """모집공고이면서 사용자 조건에 안 맞는 글이 아닌 것.
-    고령자 전용은 빼되, '청년·고령자'처럼 청년·신혼이 함께 적힌 공고는 남긴다."""
+    """모집공고이면서 사용자 조건에 안 맞는 글이 아닌 것."""
     if not is_recruit(title) or NOT_MINE_RE.search(title):
         return False
-    return not (ELDER_RE.search(title) and not YOUNG_RE.search(title))
+    return not for_others(title)
 
 
 def fetch_sh(pages: int = 3) -> list[dict]:

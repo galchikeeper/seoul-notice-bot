@@ -353,11 +353,12 @@ def collect(state: dict, today: dt.date):
             rows, fails = res if isinstance(res, tuple) else (res, [])     # GH 는 (공고, 읽기 실패한 글)
             if fails:                                                      # 못 읽은 글은 seen 에 안 올라가 다음 실행에서 다시 시도된다
                 errors.append(f"{label} 상세 {len(fails)}건 읽기 실패: " + " / ".join(f["title"][:20] + "…" for f in fails[:3]))
-            board(label, key, [{**x, "mine": True} for x in rows], mk)
+            board(label, key, [{**x, "mine": not S.for_others(x["title"])} for x in rows], mk)
             cur = {n.get("board_id") for n in news}
             for x in rows:                              # 접수 중인 동안은 마감 추적에 올린다(마감 당일 카드)
                 nn = mk(x)
                 if (x.get("end") and nn["board_id"] not in cur and (nn.get("days_left") or 0) >= 0
+                        and not S.for_others(x["title"])
                         and tnorm(x["title"]) not in set(state.get("myhome_alerted", []))):   # 마이홈이 알린 같은 제목은 그쪽이 맡는다
                     open_now.append(nn)
         except Exception as e:
@@ -450,6 +451,8 @@ def refresh_tracking(state: dict, open_now: list[dict], today: dt.date) -> list[
     alive, urgent = [], []
     for row in keep.values():
         if str(row.get("board_id")) in held:
+            continue
+        if S.for_others(row.get("raw_title") or row.get("title") or ""):   # 배포 전부터 추적하던 신혼·고령자 전용도 뺀다(2026-12-13)
             continue
         left = S.dday_days(row.get("deadline", ""), today)
         if left is None or left < 0:
@@ -551,11 +554,17 @@ def _apply_url(n: dict) -> str:
 MIN_AREA = float(os.environ.get("MIN_AREA", "30"))   # 전용 이 값(㎡) 미만 타입은 표에서 뺀다
 
 
+def newlywed_only(text: str) -> bool:
+    """표 행의 유형·타입 글자가 신혼부부·신생아 전용인지('신혼부부 특별공급'). '청년 또는 신혼부부'는 청년도 되므로 아님.
+    사용자는 신혼부부 자격이 없어(2026-12-13) 이런 행은 카드에 싣지 않는다."""
+    t = re.sub(r"신혼희망타운", "", re.sub(r"\s+", "", text or ""))   # 단지 이름('과천 S4 신혼희망타운 46A')은 유형이 아니다(검수 1/2)
+    return bool(re.search(r"신혼|신생아", t)) and not re.search(r"청년|예술|대학생|사회초년", t)
+
+
 def short_kind(kind: str) -> str:
-    """'청년 또는 신혼 부부 특별' → '청년·신혼 특별' (표 칸이 좁아 짧게)."""
+    """'청년 또는 신혼 부부 특별' → '청년 특별' (표 칸이 좁아 짧게, 신혼은 사용자 조건 밖이라 적지 않음)."""
     k = kind or ""
-    y, h = "청년" in k, "신혼" in k
-    base = "청년·신혼" if y and h else "청년" if y else "신혼" if h else ""
+    base = "청년" if "청년" in k else ""
     sup = "특별" if "특별" in k else "일반" if "일반" in k else ""
     return " ".join(x for x in (base, sup) if x) or k[:10]
 
@@ -706,10 +715,11 @@ def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
     flags = [] if n.get("deadline") else ["⏰ 마감일 확인 필요"]
     if n.get("deadline") and deadline_passed(n["deadline"], today or dt.datetime.now(KST).date()):
         flags.append(f"⌛ 오늘 {n['deadline'].split()[-1]} 마감 시각이 지났을 수 있음 — 신청 가능 여부 확인")
-    allr = n.get("ely_rows") or []
+    allr0 = n.get("ely_rows") or []
+    allr = [r for r in allr0 if not newlywed_only(f"{r.get('type', '')} {r.get('kind', '')}")]   # 신혼 전용 타입 빼기
     # 전용면적이 적힌 공고(예: 어바니엘 염창)는 다른 출처와 같은 기준으로 MIN_AREA㎡ 미만 타입을 뺀다
     src = [r for r in allr if not r.get("area") or float(r["area"]) >= MIN_AREA]
-    skip = bool(allr) and not src
+    skip = (bool(allr) and not src) or (bool(allr0) and not allr)
     dropped = len(allr) - len(src)
     if not src or any(not r.get("area") for r in src):
         flags.append("📐 면적 확인 필요")
@@ -787,10 +797,15 @@ def slack_item(n: dict, today: dt.date, fetch_pdf: bool = True) -> dict:
             print(f"slack: PDF 읽기 실패 {n.get('board_id')} ({type(e).__name__})")
             types, complete = [], False
 
+    all_types = types
+    types = [t for t in types if not newlywed_only(f"{t.get('kind', '')} {t.get('label', '')}")]   # 신혼 전용 행 빼기
+    newly = len(all_types) - len(types)
     known = [t for t in types if _area_val(t) is not None]
     kept = [t for t in types if _area_val(t) is None or _area_val(t) >= MIN_AREA]
     # 모든 타입이 면적 미만일 때만 뺀다. 표 일부를 못 읽었으면(못 읽은 쪽에 큰 타입이 있을 수 있음) 빼지 않는다
     skip = bool(types) and complete and len(known) == len(types) and not kept
+    if all_types and not types and complete:      # 읽은 표가 전부 신혼 전용 — 사용자가 넣을 수 있는 집이 없음
+        skip = True
     area_unknown = (not types) or (not complete) or any(_area_val(t) is None for t in kept)
 
     if kept:
@@ -812,6 +827,8 @@ def slack_item(n: dict, today: dt.date, fetch_pdf: bool = True) -> dict:
         note += " · 일부 표를 읽지 못함(공고문 확인)"
     if len(kept) < len(types) and not skip:
         note += f" · 전용 {MIN_AREA:g}㎡ 미만 {len(types) - len(kept)}개 타입 제외"
+    if newly and not skip:
+        note += f" · 내 조건 밖 {newly}개 타입 제외"     # 신혼 글자는 싣지 않는다(2026-12-13 사용자 지시)
     if "elig" not in n and fetch_pdf:
         n = {**n, "elig": eligibility_of(n)}
     elig = list(n.get("elig") or [])
@@ -822,15 +839,20 @@ def slack_item(n: dict, today: dt.date, fetch_pdf: bool = True) -> dict:
         flags.insert(0, f"⌛ 오늘 {n['deadline'].split()[-1]} 마감 시각이 지났을 수 있음 — 신청 가능 여부 확인")
     if start and _not_started(start, today):       # 신청 링크가 '신청기간이 아님'으로 뜨는 때를 미리 알린다
         flags.insert(0, f"⏳ 신청 시작 전 — {start}부터 신청 가능")
+    kinds = [t.get("kind") or "" for t in kept]
+    if any("특별" in k for k in kinds) and any("일반" in k for k in kinds):
+        flags.append("🎯 소득 낮음 → 특별공급 행 지원 가능(소득 순위·기준은 공고문 확인)")
+    if "예술인" in title or any(k == "예술인" for k, _ in elig):
+        flags.append("🎨 예술인 대상 공급·자격 언급 있음 — 공고문 확인")
     if area_unknown and n.get("area_rule"):        # 매입임대처럼 집별 면적이 없고 가구원수별 기준만 있는 공고
         # 표가 이미 기준 행(면적 칸에 '40㎡ 이하' 등)이면 위 줄은 겹치니 붙이지 않는다
         in_rows = kept and all(str(t.get("area", "")).endswith(("이하", "초과", "미만")) for t in kept)
-        keep = [f for f in flags if f.startswith(("⏰", "⌛", "⏳"))]          # 마감·신청 시작 표시는 남긴다
+        keep = [f for f in flags if f.startswith(("⏰", "⌛", "⏳", "🎯", "🎨"))]   # 마감·신청 시작·내 조건 표시는 남긴다
         flags = keep if in_rows else keep + [f"📐 전용면적 기준: {n['area_rule']}"]
     return {"top": top, "flags": flags,
             "elig": ELIG.line(elig), "elig_items": elig,
             "rows": rows, "caption": f"{name} 임대조건", "note": note, "fallback_text": fallback,
-            "urgent": urgent, "skip": skip, "dropped_types": len(types) - len(kept),
+            "urgent": urgent, "skip": skip, "dropped_types": len(types) - len(kept), "dropped_newlywed": newly,
             "notice_url": n["url"], "apply_url": _apply_url(n),
             # 예전 카드 형식(send_notices)과의 호환용
             "title": top, "summary": fallback, "meta": note}
@@ -892,7 +914,10 @@ def myhome_queue_merge(old: list[dict], new: list[dict], today: dt.date) -> list
     cut = str(today - dt.timedelta(days=MYHOME_QUEUE_DAYS))
     out, keys = [], set()
     for q in new + list(old or []):
-        if q.get("key") in keys or str(q.get("queued", "")) < cut:
+        if not isinstance(q, dict) or not q.get("key") or q["key"] in keys or str(q.get("queued", "")) < cut:
+            continue
+        qn = q.get("n") or {}
+        if S.for_others(qn.get("raw_title") or qn.get("title") or ""):   # 이미 들어가 있던 신혼·고령자 전용도 뺀다(2026-12-13)
             continue
         keys.add(q["key"])
         out.append(q)
@@ -1267,7 +1292,7 @@ def main() -> int:
         cards = [c for c in cards if not c["skip"]]
         # 마감임박(마감 빠른 순) → 신규(기존 순서). 정렬은 안정 정렬이라 신규끼리 순서는 그대로
         cards.sort(key=lambda c: (0, *order.get(id(c), (999, 0))) if c["urgent"] else (1, 0, 0))
-        print(f"slack: 전용 {MIN_AREA:g}㎡ 미만으로 제외 {len(small)}건"
+        print(f"slack: 전용 {MIN_AREA:g}㎡ 미만·신혼부부 전용으로 제외 {len(small)}건"
               + (" — " + ", ".join(c["top"][:30] for c in small) if small else ""))
         n_urgent = sum(1 for c in cards if c["urgent"])
         n_new = sum(1 for c in cards if not c["urgent"])

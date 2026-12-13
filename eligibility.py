@@ -39,6 +39,13 @@ def _eok(won: int) -> str:
     return " ".join(x for x in (f"{e}억" if e else "", f"{m:,}만" if m else "") if x) or "0"
 
 
+def _newlywed_amount(ctx: str) -> bool:
+    """금액 바로 앞 글자(ctx)에서 더 가까운 대상이 신혼·예비부부면 True — '신혼부부3억…이하청년2억…'의 청년 금액은 남긴다."""
+    nw = max((m.end() for m in re.finditer(r"신혼|예비부부|구성될", ctx)), default=-1)
+    yg = max((m.end() for m in re.finditer(r"청년", ctx)), default=-1)
+    return nw > yg
+
+
 def summarize(text: str) -> list[tuple[str, str]]:
     """공고문 글자 → [('나이', '만19~39세'), ('주택', '무주택 (세대원 전부)'), ...].
     중요한 순서(나이·주택·소득·자산·차량·거주·혼인·공급·입주·제한·대출·성별)로, 공고에 보이는 항목만."""
@@ -75,9 +82,12 @@ def summarize(text: str) -> list[tuple[str, str]]:
         out.append(("소득", STD))
 
     # 자산 — '총자산 3억4,500만원 이하'
+    # 신혼·예비부부 기준 금액은 싣지 않는다 — 같은 문장의 금액 앞 60자 안에 신혼·예비·구성될이 있으면 신혼 기준(2026-12-13 검수 1/2:
+    # 청년안심주택 6718 '세대(예비 신혼부부의 경우 구성될)의 총 자산 가액 3억4,500만 원')
     ast = _uniq(m.group(1) for m in re.finditer(
         r"(?:총자산|보유자산|자산(?:가액|총액|기준)?)(?:이|은|는|합계|기준)?[가-힣]{0,4}?"
-        r"(\d+억(?:[\d,]+만)?원|[\d,]{3,}만원)(?:이하|이내)", t))
+        r"(\d+억(?:[\d,]+만)?원|[\d,]{3,}만원)(?:이하|이내)", t)
+        if not _newlywed_amount(re.split(r"[.。]", t[max(0, m.start() - 60):m.start(1)])[-1]))   # 같은 문장 안만
     if ast:
         out.append(("자산", "·".join(_money(x) for x in ast[:2]) + " 이하"))
     else:
@@ -85,11 +95,13 @@ def summarize(text: str) -> list[tuple[str, str]]:
         a1 = re.search(r"청년\(본인\)자산기준은(\d{2}~\d{2})세가구", t)
         a2 = re.search(r"신혼부부\(구성될\)세대자산기준은소득(\d)분위", t)
         amt = re.search(r"(?<![\d,.])(\d{2,4})\s+(\d{2,4})\s+단위\s*:\s*백만\s*원", text or "")
+        # 신혼부부 기준은 사용자 조건 밖이라 적지 않는다(2026-12-13) — 청년 기준만
         if amt and a1 and a2:          # 표 머리 순서: 청년 | (예비)신혼부부 | 비고 (단위: 백만원)
-            out.append(("자산", f"청년 {_eok(int(amt.group(1)) * 1_000_000)} / 신혼 {_eok(int(amt.group(2)) * 1_000_000)}"))
-        elif a1 or a2:
-            out.append(("자산", " · ".join(x for x in (
-                f"청년 {a1.group(1)}세 가구" if a1 else "", f"신혼 소득{a2.group(1)}분위" if a2 else "") if x) + " 기준(금액 공고문 참고)"))
+            out.append(("자산", f"청년 {_eok(int(amt.group(1)) * 1_000_000)}"))
+        elif a1:
+            out.append(("자산", f"청년 {a1.group(1)}세 가구 기준(금액 공고문 참고)"))
+        elif a2:
+            out.append(("자산", STD))
         elif re.search(r"자산기준[–\-:/]|자산기준에따라|자산기준을", t):
             out.append(("자산", STD))
 
@@ -120,16 +132,11 @@ def summarize(text: str) -> list[tuple[str, str]]:
     if live:
         out.append(("거주", " · ".join(live)))
 
-    # 혼인·신혼 — 소개 문구('무주택 청년 및 신혼부부의 주거안정…')의 '신혼부부'는 쓰지 않는다(2026-11-23 사용자 결정)
-    # 대상별 조건(신혼): 혼인 기간·예비신혼 혼인신고. '1세대로 간주·1건만 신청'은 신청 방법이라 자격 표에 넣지 않는다
-    mar = []
-    m = re.search(r"혼인(?:기간|한지|신고일로부터|신고일기준)?(?:이)?(\d{1,2})년이내", t)
-    if m:
-        mar.append(f"혼인 {m.group(1)}년 이내")
-    if re.search(r"예비신혼부부[^※■]{0,30}?(?:입주일?|입주전|계약일?)까지혼인신고", t):
-        mar.append("예비는 입주 전 혼인신고")
-    if mar:
-        out.append(("혼인", " · ".join(mar)))
+    # 혼인 조건은 신혼부부 대상이라 사용자 조건 밖 — 자격 표에 싣지 않는다(2026-12-13 사용자 지시)
+
+    # 예술인 — 사용자 조건(예술인). 공고문에 예술인 공급·자격이 언급되면 표에 알린다
+    if re.search(r"예술인(?:특별공급|공급|우선|대상|자격|전용|가구|세대|에게|으로서)|예술활동증명|예술인복지법", t):
+        out.append(("예술인", "예술인 대상 언급 있음 — 공고문 확인"))
 
     # 특별/일반 공급
     sp, gen = "특별공급" in t, "일반공급" in t
@@ -181,9 +188,7 @@ def table_rows(items) -> list[tuple[str, str]]:
     d = dict(items)
     rows: list[tuple[str, str]] = []
     who = []
-    if "혼인" in d:
-        who.append(" / ".join(x for x in (f"청년 {d['나이']}" if "나이" in d else "", f"신혼 {d['혼인']}") if x))
-    elif "나이" in d:
+    if "나이" in d:
         who.append(d["나이"])
     for k in ("주택", "성별"):
         if k in d:
@@ -195,7 +200,7 @@ def table_rows(items) -> list[tuple[str, str]]:
         same = len({v for _, v in money}) == 1 and money[0][1] == STD        # 셋 다 '공고문 참고'면 한 번만
         rows.append(("·".join(k for k, _ in money), STD if same else
                      " · ".join(f"{k} {v}" for k, v in money) if len(money) > 1 else money[0][1]))
-    for k in ("거주", "공급", "입주"):
+    for k in ("예술인", "거주", "공급", "입주"):
         if k in d:
             rows.append((k, d[k]))
     lim = [f"{d['불가']} 불가"] if "불가" in d else []

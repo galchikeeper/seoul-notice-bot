@@ -34,7 +34,7 @@ class T(unittest.TestCase):
         got = E.summarize(SOCO)
         self.assertEqual(got, [
             ("나이", "19~39세"), ("주택", "무주택(세대원 전부)"), ("소득", "공고문 참고"),
-            ("자산", "청년 30~39세 가구 · 신혼 소득3분위 기준(금액 공고문 참고)"), ("차량", "4,542만 원 이하"),
+            ("자산", "청년 30~39세 가구 기준(금액 공고문 참고)"), ("차량", "4,542만 원 이하"),   # 신혼 기준은 싣지 않음(2026-12-13)
             ("거주", "1순위 광진구(소득 같을 때)"), ("공급", "특별·일반"), ("불가", "반려동물")])
         # '임대사업자 … 대출 불가 시', '대출이 불가능 또는 일부 제한' 은 규정이 아니므로 넣지 않는다
         self.assertNotIn("대출", dict(got))
@@ -44,20 +44,27 @@ class T(unittest.TestCase):
         rows = E.table_rows(E.summarize(SOCO + SOCO_TABLES))
         self.assertEqual(rows, [
             ("대상", "19~39세 · 무주택(세대원 전부)"),
-            ("소득·자산·차량", "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 / 신혼 3억 4,500만 · 차량 4,542만 원 이하"),
+            ("소득·자산·차량", "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 · 차량 4,542만 원 이하"),
             ("거주", "1순위 광진구(소득 같을 때)"), ("공급", "특별·일반"), ("제한", "반려동물 불가")])
         self.assertFalse(any("금액은 공고문" in v for _, v in rows))     # 각주 줄은 없앴다
         self.assertEqual(E.split_money(rows)[1:3], [
             ("소득", "월평균 100·110·120%(1~3순위)"),
-            ("자산·차량", "자산 청년 2억 5,100만 / 신혼 3억 4,500만 · 차량 4,542만 원 이하")])
+            ("자산·차량", "자산 청년 2억 5,100만 · 차량 4,542만 원 이하")])
 
     def test_missing_rows_not_made(self):         # 공고에 없는 항목은 행을 만들지 않는다
         self.assertEqual(E.table_rows([("차량", "4,542만 원 이하"), ("공급", "일반")]),
                          [("차량", "4,542만 원 이하"), ("공급", "일반")])
 
-    def test_by_target(self):                     # 대상마다 다르면 나눠 적는다
+    def test_by_target(self):                     # 신혼부부 조건은 사용자 대상 밖이라 싣지 않는다(2026-12-13 사용자 지시)
         got = E.summarize("입주신청자는 만 19세 이상 만 39세 이하. 신혼부부는 혼인 기간 7년 이내인 자. 무주택자")
-        self.assertEqual(E.table_rows(got)[0], ("대상", "청년 만19~39세 / 신혼 혼인 7년 이내 · 무주택"))
+        self.assertEqual(E.table_rows(got)[0], ("대상", "만19~39세 · 무주택"))
+        self.assertNotIn("혼인", dict(got))
+        self.assertFalse(any("신혼" in v for _, v in E.table_rows(E.summarize(SOCO + SOCO_TABLES))))
+
+    def test_artist(self):                        # 사용자 조건: 예술인 — 공고문에 언급되면 자격 표에 알린다
+        got = E.summarize("입주자격: 만 19세 이상 만 39세 이하 무주택자. 예술인 특별공급 물량 별도 배정, 예술활동증명 필요")
+        self.assertEqual(dict(got)["예술인"], "예술인 대상 언급 있음 — 공고문 확인")
+        self.assertIn(("예술인", "예술인 대상 언급 있음 — 공고문 확인"), E.table_rows(got))
 
     def test_elyes_ocr(self):
         self.assertEqual(E.table_rows(E.summarize(ELYES)), [
