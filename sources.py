@@ -467,9 +467,34 @@ def elyes_region_of(title: str, regions: dict) -> str:
     return "미확인"
 
 
+def elyes_complex_urls() -> dict[str, str]:
+    """단지명 → 단지 페이지 주소(/complex/detail?pid=…). 그 페이지에 타입별 '계약신청' 버튼이 있어 카드의 '신청하기'로 쓴다
+    (2026-12-13: 엘리스 카드에 신청 버튼이 아예 없었음). 못 받으면 {} — 카드는 '공고 보기'만 단다."""
+    from urllib.parse import urljoin
+    try:
+        r = requests.post(f"{ELYES}/complex/data/stay/list-all", headers=ELYES_FORM_H, timeout=TIMEOUT)
+        stays = r.json().get("stayList", [])
+    except Exception:
+        return {}
+    return {x["proj_name"]: urljoin(ELYES + "/", x["landing_url"]) for x in stays
+            if x.get("proj_name") and x.get("landing_url")}
+
+
+def elyes_apply_url(title: str, urls: dict[str, str]) -> str:
+    """'[어바니엘 천호] …' → 그 단지 페이지. 이름이 여러 단지에 걸리면('문래 롯데캐슬' ↔ 아파트·오피스텔) 엉뚱한 단지로
+    보내지 않게 '' (공고 보기 버튼만)."""
+    m = re.match(r"\s*\[([^\]]+)\]", title or "")
+    b = _norm(m.group(1)) if m else ""
+    if not b:
+        return ""
+    hit = [u for name, u in urls.items() if (n := _norm(name)) and (b in n or n in b)]
+    return hit[0] if len(set(hit)) == 1 else ""
+
+
 def fetch_elyes(regions: dict) -> list[dict]:
     import html as _html
     from urllib.parse import urljoin
+    urls = elyes_complex_urls()
     r = requests.post(f"{ELYES}/post/data/recruit/list", headers=ELYES_FORM_H, timeout=TIMEOUT,
                       data="searchSelect=title&searchKeyword=&i_iNowPageNo=1&i_iPageSize=60")   # 며칠 밀려도 놓치지 않게 넉넉히
     r.raise_for_status()
@@ -483,6 +508,7 @@ def fetch_elyes(regions: dict) -> list[dict]:
         imgs = [urljoin(ELYES + "/", u) for u in re.findall(r'<img[^>]+src="([^"]+)"', body)]
         out.append({"id": x.get("nt_idx"), "title": title, "date": x.get("row_input_date") or "",
                     "region": reg, "url": elyes_detail_url(x.get("nt_idx") or "", x.get("nt_code") or "BHCT"),
+                    "apply_url": elyes_apply_url(title, urls),
                     "images": imgs[:6], "text": _strip(body)[:500],
                     "mine": mine(title) and reg not in ("범위 밖", "서울 밖")})
     return out

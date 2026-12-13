@@ -28,6 +28,35 @@ class TitleDeadline(unittest.TestCase):
         self.assertEqual(S.elyes_title_deadline("[x] 모집공고 (접수기간: 12/30~1/2)", "2026.12.29"),
                          (dt.date(2027, 1, 2), None))
 
+    def test_apply_url(self):                     # 2026-12-13: 엘리스 카드에 신청하기 버튼이 없었음 → 단지 페이지로
+        urls = {"어바니엘 천호": "https://www.elyes.co.kr/complex/detail?pid=cheonho",
+                "어바니엘 충정로(청년안심주택)": "https://www.elyes.co.kr/complex/detail?pid=chungjeongro",
+                "어바니엘 염창역": "https://www.elyes.co.kr/complex/detail?pid=yeomchang",
+                "용산 남영역 롯데캐슬 헤리티지(청년안심주택)": "https://www.elyes.co.kr/complex/detail?pid=namyoung",
+                "용산 원효 루미니(청년안심주택)": "https://www.elyes.co.kr/complex/detail?pid=youngsan",
+                "한강 롯데캐슬 22단지": "https://www.elyes.co.kr/complex/detail?pid=kimpo",
+                "어바니엘 한강": "https://www.elyes.co.kr/complex/detail?pid=hankang",
+                "문래 롯데캐슬": "https://www.elyes.co.kr/complex/detail?pid=munrae",
+                "문래 롯데캐슬 오피스텔": "https://www.elyes.co.kr/complex/detail?pid=munrae2"}
+        for title, pid in [("[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)", "cheonho"),
+                           ("[어바니엘 충정로] 공실세대 모집공고 (공고일:'26.12.11)", "chungjeongro"),
+                           ("[어바니엘 염창] 공실세대 모집공고", "yeomchang"),
+                           ("[남영역 롯데캐슬] 공실세대 모집공고", "namyoung"),
+                           ("[용산원효루미니] 추가모집공고(접수일 12/12)", "youngsan"),
+                           ("[어바니엘 한강] 공실세대 모집공고", "hankang")]:
+            self.assertEqual(S.elyes_apply_url(title, urls), f"https://www.elyes.co.kr/complex/detail?pid={pid}", title)
+        self.assertEqual(S.elyes_apply_url("[문래 롯데캐슬] 재임대 모집공고", urls), "")    # 아파트·오피스텔 둘 다 걸림
+        self.assertEqual(S.elyes_apply_url("[없는 단지] 모집공고", urls), "")
+        self.assertEqual(S.elyes_apply_url("제목에 단지명 괄호 없음", urls), "")
+        n = {**notice("[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)"),
+             "apply_url": "https://www.elyes.co.kr/complex/detail?pid=cheonho", "deadline": "12/13(일) 18:00", "days_left": 1}
+        c = bot.slack_item(n, dt.date(2026, 12, 12))
+        self.assertEqual(c["apply_url"], "https://www.elyes.co.kr/complex/detail?pid=cheonho")
+        for mode in ("data_table", "table", "text"):                    # 실제 발송 블록에 [신청하기] 버튼
+            btns = [e for b in SL.notice_blocks(c, mode) if b.get("type") == "actions" for e in b["elements"]]
+            self.assertIn(("신청하기", "https://www.elyes.co.kr/complex/detail?pid=cheonho"),
+                          [(e["text"]["text"], e.get("url")) for e in btns], mode)
+
     def test_detail_url(self):
         self.assertEqual(S.elyes_detail_url("HQf+P2==", "BHCT"),
                          "https://www.elyes.co.kr/post/recruit/detail?i_sNtCode=BHCT&nt_idx=HQf%2BP2%3D%3D")

@@ -276,7 +276,8 @@ def collect(state: dict, today: dt.date):
                                             + (" (지역 미확인)" if x["region"] == "미확인" else ""),
                 "name": x["title"][:40], "raw_title": x["title"], "kicker": "롯데 엘리스 모집공고", "addr": "",
                 "deadline": "", "dday": "", "urgent": False, "is_recruit": True, "types": [],
-                "url": x["url"], "site": "", "pdf": None, "images": x.get("images", []), "posted": x.get("date", "")}
+                "url": x["url"], "apply_url": x.get("apply_url", ""), "site": "", "pdf": None,
+                "images": x.get("images", []), "posted": x.get("date", "")}
         board("엘리스", "elyes_seen", el, ely_notice)
         now = dt.datetime.now(KST).replace(tzinfo=None)
         if now.date() != today:                       # 시험에서 today 를 바꾼 경우
@@ -711,7 +712,7 @@ def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
             "elig": ELIG.line(n.get("elig") or []), "elig_items": list(n.get("elig") or []),
             "caption": f"{name} 임대조건", "note": note, "fallback_text": fallback,
             "urgent": urgent, "skip": skip, "dropped_types": dropped,
-            "notice_url": n["url"], "apply_url": "",
+            "notice_url": n["url"], "apply_url": _apply_url(n),      # 단지 페이지(타입별 계약신청 버튼)
             "title": top, "summary": fallback, "meta": note}
 
 
@@ -995,8 +996,8 @@ def elyes_preview(days: int = 4) -> int:
             print(f"\n[제외: 조건 밖·모집 아님] {x['title']}")
             continue
         n = {"board_id": f"elyes:{x['id']}", "source": "elyes", "title": f"롯데 엘리스 — {x['title']}",
-             "name": x["title"][:40], "raw_title": x["title"], "url": x["url"], "pdf": None,
-             "images": x["images"], "posted": x["date"]}
+             "name": x["title"][:40], "raw_title": x["title"], "url": x["url"], "apply_url": x.get("apply_url", ""),
+             "pdf": None, "images": x["images"], "posted": x["date"]}
         e = elyes_enrich(n, now)
         if e is None:
             print(f"\n[보내지 않음: 마감 지남] {x['title']}")
