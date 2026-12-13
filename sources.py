@@ -536,6 +536,39 @@ def elyes_images(urls: list[str]) -> list[bytes]:
 _T_DATE = re.compile(r"(?:(\d{2,4})\.\s*)?(\d{1,2})\s*[./]\s*(\d{1,2})")
 
 
+def elyes_title_start(title: str, posted: str = "") -> tuple[dt.date, int | None] | None:
+    """제목의 접수 기간에서 시작 (날짜, 시각 또는 None) — 공고문 이미지 글자 인식이 실패해도 신청하기 버튼에
+    '…부터'를 붙이려고 쓴다(2026-12-13 검수: 접수 전 공고에 '…까지'가 붙음). '공고일'은 접수가 아니므로 보지 않는다.
+    '(접수기간: 12/11~12/13)' → 12/11 · "(접수일시: '26. 12.18(금) 10시~15시)" → 12/18 10시 · "(접수일 '26.12.15)" → 12/15"""
+    t = re.sub(r"[(（]\s*[월화수목금토일]\s*[)）]", "", title or "")
+    m = re.search(r"접수[^)\]]*", t)
+    if not m:
+        return None
+    seg = m.group(0).replace("'", "").replace("‘", "").replace("’", "")
+    first = next(_T_DATE.finditer(seg), None)
+    if not first:
+        return None
+    pm = re.match(r"(\d{4})\.(\d{1,2})", posted or "")
+    py, pmon = (int(pm.group(1)), int(pm.group(2))) if pm else (dt.date.today().year, dt.date.today().month)
+    y = int(first.group(1)) if first.group(1) else None
+    mo, d = int(first.group(2)), int(first.group(3))
+    if y is None:
+        y = py + (1 if mo < pmon - 6 else 0)
+    elif y < 100:
+        y += 2000
+    try:
+        day = dt.date(y, mo, d)
+    except ValueError:
+        return None
+    # 시작 시각: 첫 날짜 바로 뒤의 'H시' 또는 'H~H시'의 앞 숫자(다음 날짜가 나오기 전까지만 본다)
+    rest = seg[first.end():]
+    nxt = _T_DATE.search(rest)
+    rest = rest[:nxt.start()] if nxt else rest
+    hm = re.match(r"\s*(\d{1,2})\s*(?:시|:\d{2})?\s*~\s*\d{1,2}\s*시", rest) or re.match(r"\s*(\d{1,2})\s*시", rest)
+    hour = int(hm.group(1)) if hm and 0 <= int(hm.group(1)) <= 23 else None
+    return day, hour
+
+
 def elyes_title_deadline(title: str, posted: str = "") -> tuple[dt.date, int | None] | None:
     """제목의 접수 기간에서 마감 (날짜, 시각 또는 None).  '공고일' 은 마감이 아니므로 보지 않는다.
     '(접수기간: 11/20~11/22)' · '(접수기간: 26.11.11~26.11.15)' · "(접수: '26.11.13(금) 10~15시)" · "(접수일 '26.11.17)" """

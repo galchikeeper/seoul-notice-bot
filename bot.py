@@ -611,7 +611,9 @@ def elyes_enrich(n: dict, now: dt.datetime, images: list[bytes] | None = None) -
     for e in r["errors"]:
         print(f"elyes: {title[:30]} — {e}")
     end = r["apply"][1]
+    ocr_ok = True                          # 공고문 일정이 제목과 맞는지(다르면 공고문 시작도 믿지 않는다)
     if end and td and end.date() != td[0]:
+        ocr_ok = False
         print(f"elyes: 제목 마감 {td[0]} 와 공고문 {end:%Y-%m-%d} 가 달라 제목 날짜를 씀 — {title[:40]}")
         end = None
     if end is None and td:
@@ -628,7 +630,16 @@ def elyes_enrich(n: dict, now: dt.datetime, images: list[bytes] | None = None) -
         print(f"elyes: 자격 읽기 실패 ({type(e).__name__})")
         m["elig"] = []
     m["ely_rows"] = rows
-    m["ely_sched"] = {"apply": r["apply"] if r["apply"][1] else (None, end), "winner": r["winner"],
+    a0 = r["apply"][0] if r["apply"][1] and ocr_ok else None
+    ts = S.elyes_title_start(title, n.get("posted", ""))
+    if a0 is None and ts:                  # 공고문에서 시작을 못 읽으면 제목의 접수 시작(날짜만이면 시각 00:00 = 모름)
+        a0 = dt.datetime.combine(ts[0], dt.time(ts[1], 0) if ts[1] is not None else dt.time(0, 0))
+        if end and a0 > end:
+            a0 = None
+    elif a0 is not None and ts and ts[1] is not None and a0.date() == ts[0] and a0.time() == dt.time(0, 0):
+        a0 = dt.datetime.combine(ts[0], dt.time(ts[1], 0))   # 공고문은 날짜만 읽힘 → 같은 날 제목의 시각으로 보충(독산 10시)
+    # 신청 끝은 카드 머리의 마감과 같은 값(end) — 공고문·제목 마감이 다를 때 버튼 '…까지'와 머리 마감이 어긋나지 않게
+    m["ely_sched"] = {"apply": (a0, end), "winner": r["winner"],
                       "contract": r["contract"]}
     if end:
         left = (end.date() - now.date()).days
@@ -666,6 +677,22 @@ def _ely_sched_text(sc: dict) -> str:
     if c1:
         parts.append("계약 " + (f"{_md(c0, False)}~" if c0 else "") + _md(c1, False))
     return " · ".join(parts)
+
+
+def _ely_apply_label(sc: dict, today: dt.date | None, now: dt.datetime | None = None) -> str:
+    """신청하기 버튼 글자에 신청 기간: 시작 전 '신청하기 · 12/11(금) 18:00부터', 시작 뒤 '신청하기 · 12/13(일) 18:00까지'
+    (2026-12-13 사용자 요청 — 엘리스는 계약신청 창을 주소로 바로 열 수 없어 날짜를 버튼에 보인다)."""
+    a0, a1 = sc.get("apply") or (None, None)
+    if now is None:
+        now = dt.datetime.now(KST).replace(tzinfo=None)
+        if today and now.date() != today:          # 시험·재현에서 today 를 바꾼 경우: 그 날 정오 기준
+            now = dt.datetime.combine(today, dt.time(12, 0))
+    # 시작 시각을 모르면(00:00 — 제목에 날짜만) 시작일 당일까지 '…부터'(그날 몇 시에 열리는지 모르므로 '까지'로 단정하지 않음)
+    if a0 and (a0 > now if a0.time() != dt.time(0, 0) else now.date() <= a0.date()):
+        return f"신청하기 · {_md(a0)}부터"
+    if a1:
+        return f"신청하기 · {_md(a1)}까지"
+    return "신청하기"
 
 
 def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
@@ -712,7 +739,9 @@ def elyes_slack_item(n: dict, today: dt.date | None = None) -> dict:
             "elig": ELIG.line(n.get("elig") or []), "elig_items": list(n.get("elig") or []),
             "caption": f"{name} 임대조건", "note": note, "fallback_text": fallback,
             "urgent": urgent, "skip": skip, "dropped_types": dropped,
-            "notice_url": n["url"], "apply_url": _apply_url(n),      # 단지 페이지(타입별 계약신청 버튼)
+            # 단지 페이지(타입별 계약신청 버튼) — 못 찾으면 그 공실세대 게시물로(버튼은 항상 보이게, 2026-12-13 사용자 요청)
+            "notice_url": n["url"], "apply_url": _apply_url(n) or n["url"],
+            "apply_label": _ely_apply_label(n.get("ely_sched") or {}, today),
             "title": top, "summary": fallback, "meta": note}
 
 
@@ -831,7 +860,10 @@ def fallback_card(n: dict) -> dict:
     return {"top": top, "flags": ["⚠ 카드 자동 작성 실패 — 공고문 확인"], "elig": "", "elig_items": [], "rows": None,
             "caption": f"{name} 임대조건", "note": "", "fallback_text": "임대조건: 공고문 확인",
             "urgent": bool(n.get("urgent")), "skip": False, "dropped_types": 0,
-            "notice_url": n.get("url") or "https://soco.seoul.go.kr", "apply_url": _apply_url(n) if n.get("source") == "soco" else "",
+            "notice_url": n.get("url") or "https://soco.seoul.go.kr",
+            # 엘리스는 대체 카드에도 신청하기(단지 페이지, 없으면 공실세대 게시물) — 2026-12-13 사용자 요청 '버튼은 항상 보이게'
+            "apply_url": _apply_url(n) if n.get("source") == "soco"
+            else (_apply_url(n) or n.get("url") or "") if n.get("source") == "elyes" else "",
             "title": top, "summary": "임대조건: 공고문 확인", "meta": ""}
 
 
@@ -1003,6 +1035,8 @@ def elyes_preview(days: int = 4) -> int:
             print(f"\n[보내지 않음: 마감 지남] {x['title']}")
             continue
         c = slack_item(e, now.date())
+        if "apply_label" in c:                     # 미리보기는 지정 시각(ELYES_PREVIEW_AT) 기준으로 버튼 글자를 다시 쓴다(검수 1/2)
+            c["apply_label"] = _ely_apply_label(e.get("ely_sched") or {}, now.date(), now)
         if c["skip"]:
             print(f"\n[보내지 않음: 모든 타입 전용 {MIN_AREA:g}㎡ 미만] {x['title']}")
             continue

@@ -21,7 +21,7 @@ def card_blocks(c: dict, idx: int) -> list[dict]:
                 "url": c["notice_url"][:3000]}]
     if c.get("apply_url") and len(c["apply_url"]) <= 3000:
         buttons.append({"type": "button", "action_id": f"apply_{idx}", "style": "primary",
-                        "text": {"type": "plain_text", "text": "신청하기"},
+                        "text": {"type": "plain_text", "text": (c.get("apply_label") or "신청하기")[:75]},
                         "url": c["apply_url"]})
     for k, f in enumerate((c.get("files") or [])[:2]):          # 받은 공고문 사본(원래 링크가 막혀도 열림)
         label = "📎 공고문 사본" if k == 0 else f"📎 첨부 {k + 1}"

@@ -24,6 +24,19 @@ class TitleDeadline(unittest.TestCase):
         for t, want in cases.items():
             self.assertEqual(S.elyes_title_deadline(t, "2026.11.20"), want, t)
 
+    def test_title_start(self):                    # 공고문 글자 인식이 실패해도 제목으로 접수 시작(2026-12-13 검수 1/2)
+        cases = {
+            "[어바니엘 염창] 공실세대 모집공고 (접수기간: 12/11~12/13)": (dt.date(2026, 12, 11), None),
+            "[독산역 롯데캐슬] 59타입 재임대 모집공고(접수일시: '26. 12.18(금) 10시~15시)": (dt.date(2026, 12, 18), 10),
+            "[독산역 롯데캐슬] 재임대 모집공고(접수: '26.11.13(금) 10~15시)": (dt.date(2026, 11, 13), 10),
+            "[용산원효루미니] 추가모집공고(접수일 '26.12.15)": (dt.date(2026, 12, 15), None),
+            "[사송 롯데캐슬] 재임대 모집공고(접수기간: 26.11.11~26.11.15)": (dt.date(2026, 11, 11), None),
+            "[남영역 롯데캐슬] 공실세대 모집공고 (공고일:'26.12.11)": None,
+        }
+        for t, want in cases.items():
+            self.assertEqual(S.elyes_title_start(t, "2026.12.11"), want, t)
+        self.assertEqual(S.elyes_title_start("[x] 모집공고 (접수기간: 12/30~1/2)", "2026.12.29"), (dt.date(2026, 12, 30), None))
+
     def test_year_wrap(self):
         self.assertEqual(S.elyes_title_deadline("[x] 모집공고 (접수기간: 12/30~1/2)", "2026.12.29"),
                          (dt.date(2027, 1, 2), None))
@@ -49,13 +62,52 @@ class TitleDeadline(unittest.TestCase):
         self.assertEqual(S.elyes_apply_url("[없는 단지] 모집공고", urls), "")
         self.assertEqual(S.elyes_apply_url("제목에 단지명 괄호 없음", urls), "")
         n = {**notice("[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)"),
-             "apply_url": "https://www.elyes.co.kr/complex/detail?pid=cheonho", "deadline": "12/13(일) 18:00", "days_left": 1}
+             "apply_url": "https://www.elyes.co.kr/complex/detail?pid=cheonho", "deadline": "12/13(일) 18:00", "days_left": 1,
+             "ely_rows": []}                                # 실제 엘리스 공고는 elyes_enrich 뒤 항상 ely_rows 가 있다
         c = bot.slack_item(n, dt.date(2026, 12, 12))
         self.assertEqual(c["apply_url"], "https://www.elyes.co.kr/complex/detail?pid=cheonho")
         for mode in ("data_table", "table", "text"):                    # 실제 발송 블록에 [신청하기] 버튼
             btns = [e for b in SL.notice_blocks(c, mode) if b.get("type") == "actions" for e in b["elements"]]
             self.assertIn(("신청하기", "https://www.elyes.co.kr/complex/detail?pid=cheonho"),
                           [(e["text"]["text"], e.get("url")) for e in btns], mode)
+        # 단지 페이지를 못 찾으면(문래 롯데캐슬 등) 신청하기는 그 공실세대 게시물로 — 버튼은 항상 보인다
+        c2 = bot.slack_item({**n, "apply_url": ""}, dt.date(2026, 12, 12))
+        self.assertEqual(c2["apply_url"], n["url"])
+        # 버튼 글자에 신청 기간(시작 전 '…부터', 시작 뒤 '…까지')
+        sc = {"apply": (D(2026, 12, 11, 18), D(2026, 12, 13, 18))}
+        self.assertEqual(bot.slack_item({**n, "ely_sched": sc}, dt.date(2026, 12, 11))["apply_label"],
+                         "신청하기 · 12/11(금) 18:00부터")          # 그 날 정오 기준 → 18시 전
+        self.assertEqual(bot.slack_item({**n, "ely_sched": sc}, dt.date(2026, 12, 12))["apply_label"],
+                         "신청하기 · 12/13(일) 18:00까지")
+        # 카드 만들기가 실패해 대체 카드로 나가도 신청하기는 남는다
+        self.assertEqual(bot.fallback_card(n)["apply_url"], "https://www.elyes.co.kr/complex/detail?pid=cheonho")
+        self.assertEqual(bot.fallback_card({**n, "apply_url": ""})["apply_url"], n["url"])
+        # 시작 시각을 모르면(제목에 날짜만, 00:00) 시작일 당일까지 '…부터', 다음 날부터 '…까지'
+        sd = {"apply": (D(2026, 12, 15), D(2026, 12, 15, 23, 59))}
+        self.assertEqual(bot._ely_apply_label(sd, None, D(2026, 12, 15, 9)), "신청하기 · 12/15(화)부터")
+        self.assertEqual(bot._ely_apply_label(sd, None, D(2026, 12, 14, 20)), "신청하기 · 12/15(화)부터")
+        self.assertEqual(bot._ely_apply_label({"apply": (D(2026, 12, 11), D(2026, 12, 13, 23, 59))}, None,
+                                              D(2026, 12, 12, 9)), "신청하기 · 12/13(일)까지")
+        # 지정 시각(미리보기) 기준: 18시 시작 공고를 19시에 보면 '까지'
+        self.assertEqual(bot._ely_apply_label(sc, None, D(2026, 12, 11, 19)), "신청하기 · 12/13(일) 18:00까지")
+        # 공고문 인식 실패(이미지 없음) → 제목으로 시작·마감: 독산 12/18 10시~15시, 12/13 기준 '…부터'
+        e = bot.elyes_enrich({**notice("[독산역 롯데캐슬] 59타입 재임대 모집공고(접수일시: '26. 12.18(금) 10시~15시)", "2026.12.11"),
+                              "ely_rows": []}, D(2026, 12, 13, 12), images=[])
+        self.assertEqual(e["ely_sched"]["apply"], (D(2026, 12, 18, 10), D(2026, 12, 18, 15)))
+        self.assertEqual(bot.slack_item(e, dt.date(2026, 12, 13))["apply_label"], "신청하기 · 12/18(금) 10:00부터")
+        # 공고문 일정이 제목 마감과 다르면 버튼·머리 마감 모두 제목 기준(어긋나지 않게)
+        from unittest import mock
+        fake = {"rows": [], "apply": (D(2026, 12, 1, 18), D(2026, 12, 3, 18)), "winner": None,
+                "contract": (None, None), "raw_apply": "", "errors": []}
+        with mock.patch.object(bot.OCR, "read_images", return_value=fake):
+            e2 = bot.elyes_enrich({**notice("[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/11~12/13)", "2026.12.11"),
+                                   "ely_rows": []}, D(2026, 12, 12, 12), images=[b"x"])
+        self.assertEqual(e2["ely_sched"]["apply"], (D(2026, 12, 11), D(2026, 12, 13, 23, 59)))
+        self.assertEqual(e2["deadline"], "12/13(일)")
+        self.assertEqual(bot.slack_item(e2, dt.date(2026, 12, 12))["apply_label"], "신청하기 · 12/13(일)까지")
+        c3 = bot.slack_item({**n, "ely_sched": sc}, dt.date(2026, 12, 12))
+        btns = [e for b in SL.notice_blocks(c3, "data_table") if b.get("type") == "actions" for e in b["elements"]]
+        self.assertIn("신청하기 · 12/13(일) 18:00까지", [e["text"]["text"] for e in btns])
 
     def test_detail_url(self):
         self.assertEqual(S.elyes_detail_url("HQf+P2==", "BHCT"),
