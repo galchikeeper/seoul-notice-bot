@@ -795,6 +795,9 @@ def rent_rule_rows_from_text(text: str) -> list[dict]:
 # LH 매입임대 예비입주자 공고(마이홈 21637 등): 집별 면적·금액은 공고문이 아닌 별도 첨부 '주택내역'에만 있고
 # (마이홈 페이지에는 그 첨부가 없음, 2026-12-14 확인) 공고문에는 '시중 시세 40∼50% 수준의 임대료' 기준만 있다.
 LH_RULE = re.compile(r"시중\s*시세\s*의?\s*(\d{1,2})\s*%?(?:\s*[∼~～\-]\s*(\d{1,2})\s*%)?\s*수준")
+LH_RANKS = re.compile(r"(\d순위)\s+([\d·,]+순위)\s*\n\s*시중\s*시세\s*의?\s*(\d{1,2})\s*%\s+시중\s*시세\s*의?\s*(\d{1,2})\s*%"
+                      r"[\s임대조건]*\(\s*임대보증금\s*([\d,]+)\s*만\s*원\s*\)\s*\(\s*임대보증금\s*([\d,]+)\s*만\s*원\s*\)")
+LH_DEP = re.compile(r"[^\n(]{0,15}임대보증금\s*\(\s*([\d,]+)\s*만\s*원\s*\)")
 HOUSE_LIST = re.compile(r"면적[^\n]{0,30}세부\s*내역은?\s*첨부\s*[“\"'‘]?\s*주택\s*내역")
 
 
@@ -805,10 +808,18 @@ def lh_rule_rows_from_text(text: str) -> tuple[list[dict], str]:
     m, h = LH_RULE.search(t), HOUSE_LIST.search(t)
     if not (m and h):
         return [], ""
+    rule = "주택별 상이(공고문 첨부 '주택내역'에서 확인)"
+    # 순위별 표(21637): '1순위 2·3순위 / 시중 시세의 40% 시중 시세의 50% / (임대보증금 100만원) (임대보증금 200만원)'
+    r = LH_RANKS.search(t)
+    if r:
+        return ([{"kind": "", "label": f"매입임대 {r.group(i)}", "area": "주택별 상이",
+                  "prices": [{"ratio": f"시세 {r.group(i + 2)}%", "deposit": float(r.group(i + 4).replace(",", "")),
+                              "rent": "주택별 상이"}]} for i in (1, 2)], rule)
     ratio = f"시세 {m.group(1)}~{m.group(2)}% 수준" if m.group(2) else f"시세 {m.group(1)}% 수준"
+    d = next((x for x in (LH_DEP.match(t, y.end()) for y in LH_RULE.finditer(t)) if x), None)   # '…40%수준의 임대료 및 임대보증금(60만원)'(21636)
+    dep = float(d.group(1).replace(",", "")) if d else "주택별 상이"
     return ([{"kind": "", "label": "매입임대", "area": "주택별 상이",
-              "prices": [{"ratio": ratio, "deposit": "주택별 상이", "rent": "주택별 상이"}]}],
-            "주택별 상이(공고문 첨부 '주택내역'에서 확인)")
+              "prices": [{"ratio": ratio, "deposit": dep, "rent": "주택별 상이"}]}], rule)
 
 
 def _man_rows(lines: list[str]) -> list[dict]:

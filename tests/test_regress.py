@@ -54,7 +54,7 @@ def test_file_case(case):
     for k, v in exp.get("elig_values", {}).items():
         assert dict(m["elig"]).get(k) == v, m["elig"]
     card = bot.slack_item(m, TODAY, fetch_pdf=False)
-    probs = G.check(card, res, archived=[{"url": "x"}])
+    probs = G.check(card, res, archived=[{"url": "x"}], source=case["source"])   # 마이홈 전용 면적 관문까지(검수 1/2)
     if exp.get("gate_ok"):
         assert probs == [], probs
     if exp.get("deadline") == "":
