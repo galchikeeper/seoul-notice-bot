@@ -792,6 +792,25 @@ def rent_rule_rows_from_text(text: str) -> list[dict]:
              "prices": [{"ratio": f"시세 {m.group(1)}%({m.group(2)}순위 {m.group(3)}%) 이내", "deposit": "주택별 상이", "rent": "주택별 상이"}]}]
 
 
+# LH 매입임대 예비입주자 공고(마이홈 21637 등): 집별 면적·금액은 공고문이 아닌 별도 첨부 '주택내역'에만 있고
+# (마이홈 페이지에는 그 첨부가 없음, 2026-12-14 확인) 공고문에는 '시중 시세 40∼50% 수준의 임대료' 기준만 있다.
+LH_RULE = re.compile(r"시중\s*시세\s*의?\s*(\d{1,2})\s*%?(?:\s*[∼~～\-]\s*(\d{1,2})\s*%)?\s*수준")
+HOUSE_LIST = re.compile(r"면적[^\n]{0,30}세부\s*내역은?\s*첨부\s*[“\"'‘]?\s*주택\s*내역")
+
+
+def lh_rule_rows_from_text(text: str) -> tuple[list[dict], str]:
+    """LH 매입임대 공고 → (기준 한 행(금액·면적은 '주택별 상이'), 면적 안내 한 줄).
+    '세부내역은 첨부 주택내역 참조'와 '시중 시세 N% 수준' 두 문장이 모두 있을 때만 — 없으면 ([], '')(지어내지 않는다)."""
+    t = re.sub(r"[ \t]+", " ", text or "")
+    m, h = LH_RULE.search(t), HOUSE_LIST.search(t)
+    if not (m and h):
+        return [], ""
+    ratio = f"시세 {m.group(1)}~{m.group(2)}% 수준" if m.group(2) else f"시세 {m.group(1)}% 수준"
+    return ([{"kind": "", "label": "매입임대", "area": "주택별 상이",
+              "prices": [{"ratio": ratio, "deposit": "주택별 상이", "rent": "주택별 상이"}]}],
+            "주택별 상이(공고문 첨부 '주택내역'에서 확인)")
+
+
 def _man_rows(lines: list[str]) -> list[dict]:
     """'단위 : 만 원' 표가 칸마다 줄로 풀린 경우(청년안심주택 6806): '9,700 53' 처럼 숫자 2개만 있는 줄 = 보증금·월세.
     전용면적·타입은 위로 6줄 안의 '36.12㎡'·'(40A)'."""
@@ -916,6 +935,16 @@ def fill(n: dict, res: dict) -> dict:
                                "prices": [{"ratio": "기준", "deposit": "주택별 상이", "rent": "주택별 상이"}]}
                               for who, area in rules]
                 m["types_complete"] = True
+        else:
+            ts = m.get("types") or []
+            rows, rule = lh_rule_rows_from_text(res["text"])
+            if rows and all(p.get("deposit") is None and p.get("rent") is None for t in ts for p in t.get("prices") or []):
+                # LH 매입임대(예비입주자): 집별 면적·금액은 별도 첨부 '주택내역'에만 있음 → 시세 비율 기준 한 행 + 면적 안내
+                kind = next((t.get("kind") for t in ts if t.get("kind")), "")
+                m["types"] = [{**r, "kind": kind} for r in rows]
+                m["types_complete"] = True
+                m["area_rule"] = rule
+                how.append("임대조건: 공고문 시세 비율 기준(집별 금액·면적은 첨부 주택내역)")
     if not m.get("elig"):
         try:
             m["elig"] = ELIG.summarize(res["text"]) if res["text"] else []

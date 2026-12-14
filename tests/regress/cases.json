@@ -979,6 +979,92 @@
         ],
         "apply_end": "2026-12-13T18:00"
       }
+    },
+    {
+      "id": "myhome-21637-youth-purchase",
+      "why": "깨졌던 공고(2026-12-13, 맥 실패 기록 myhome:21637): LH 서울 청년 매입임대 예비입주자 — 집별 면적·금액은 별도 첨부 '주택내역'에만 있고 마이홈 페이지엔 공고문 PDF 1개뿐이라 API 값(면적·금액 빈 칸)만 남아 관문 실패 → 공고문 1쪽 '시중 시세 40∼50% 수준' 기준 한 행 + 면적은 '주택별 상이(첨부 주택내역)' 안내. 마감은 마이홈 API endDe(공고문 '마감일 12.16(수) 16:00'과 같음).",
+      "source": "myhome",
+      "title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21637",
+      "files": [
+        "myhome-21637-youth-purchase.pdf"
+      ],
+      "n_extra": {
+        "deadline": "2026-12-16",
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "rows": [
+          [
+            "매입임대",
+            "주택별 상이",
+            "주택별 상이",
+            "주택별 상이"
+          ]
+        ],
+        "deadline": "2026-12-16",
+        "elig_keys": [
+          "나이",
+          "주택"
+        ],
+        "gate_ok": true
+      }
+    },
+    {
+      "id": "myhome-21636-dorm-youth",
+      "why": "깨졌던 공고(2026-12-13, 맥 실패 기록 myhome:21636): LH 서울 기숙사형 청년주택 예비입주자 — 21637 과 같은 원인. 공고문 '시중 시세 40%수준의 임대료' 기준 한 행(범위 없는 한 숫자 형태).",
+      "source": "myhome",
+      "title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21636",
+      "files": [
+        "myhome-21636-dorm-youth.pdf"
+      ],
+      "n_extra": {
+        "deadline": "2026-12-16",
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "rows": [
+          [
+            "매입임대",
+            "주택별 상이",
+            "주택별 상이",
+            "주택별 상이"
+          ]
+        ],
+        "deadline": "2026-12-16",
+        "elig_keys": [
+          "나이",
+          "주택"
+        ],
+        "gate_ok": true
+      }
     }
   ],
   "live": [
