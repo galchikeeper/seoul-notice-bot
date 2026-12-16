@@ -168,6 +168,33 @@ def open_pdf(data: bytes):
         return pdfplumber.open(io.BytesIO(buf.getvalue()))
 
 
+def split_side_by_side(t: list[list]) -> list[tuple[str, list[list]]]:
+    """같은 머리(구분·호실·전용면적·보증금·임대료)가 한 줄에 두 번 이상 되풀이되는 표(SH 백암복지재단 314905:
+    장안파크빌1 | 영라이프 두 건물 표가 좌우로 붙음)를 건물별 표로 쪼갠다 → [(건물 이름, 표), …].
+    되풀이가 아니면 [('', t)] — 그대로 읽는다. 쪼개지 않으면 오른쪽 건물 월세가 왼쪽 호실 면적에 붙는다."""
+    width = max((len(r) for r in t), default=0)
+    for h in range(min(3, len(t))):
+        row = [_clean(c) for c in t[h]] + [""] * (width - len(t[h]))
+        if sum("전용" in c for c in row) < 2:
+            continue
+        for w in range(3, width // 2 + 1):
+            if width % w or not row[0]:
+                continue
+            if all(row[j * w:(j + 1) * w] == row[:w] for j in range(width // w)):
+                out = []
+                for j in range(width // w):
+                    sub = [(list(r) + [None] * width)[j * w:(j + 1) * w] for r in t]
+                    title = ""
+                    if h > 0:                    # 머리 위 줄이 건물 이름 칸(가로로 합쳐짐)이면 그 첫 줄을 이름으로
+                        top = (sub[0][0] or "").split("\n")[0].strip()
+                        if top and not re.search(r"전용|보증금|임대료|월세", top):
+                            title = _clean(top)
+                    out.append((title, sub))
+                return out
+        break
+    return [("", t)]
+
+
 def parse_pdf_bytes(data: bytes) -> tuple[list[dict], str]:
     out, reasons = [], []
     with open_pdf(data) as pdf:
@@ -177,9 +204,15 @@ def parse_pdf_bytes(data: bytes) -> tuple[list[dict], str]:
                 head = " ".join(_clean(c) for r in t[:3] for c in r)
                 if not ("전용" in head and "보증금" in head and re.search(r"임대료|월세", head)):
                     continue
-                rows, why = parse_table(t)
-                if why:
-                    reasons.append(why)
+                rows = []
+                for title, part in split_side_by_side(t):
+                    got, why = parse_table(part)
+                    if why:
+                        reasons.append(why)
+                    for r in got:
+                        if title and not r["kind"]:
+                            r["kind"] = title
+                    rows += got
                 # 표가 특별공급·일반공급으로 나뉜 공고는 구분이 표 바로 위 제목에만 있다
                 x0, top, x1, _ = tb.bbox
                 above = page.crop((x0, max(0, top - 70), x1, top)).extract_text() or ""

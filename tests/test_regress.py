@@ -134,3 +134,10 @@ def test_live(case):
     assert res["files"], "첨부를 찾지 못함"
     f = res["files"][0]
     assert f["kind"] == case["first_file_kind"] and case["first_file_name_has"] in f["name"], f["name"]
+
+
+def test_row_range_bullet_needs_notice_prefix():
+    # 머리표만 붙은 '• 서류접수' 줄(당첨자 서류 단계)은 마감으로 고르지 않는다 — '모집공고 및 서류접수'(314905)만 허용(검수 1/2)
+    t = "• 청약접수 : 2026. 12. 1.(월) 10:00 ~ 12. 3.(수) 17:00\n• 서류접수 : 2027. 1. 5.(화) ~ 2027. 1. 7.(목)"
+    assert R.deadline_from_text(t) == "12/3(수)"
+    assert R.deadline_from_text("      • 모집공고 및 서류접수 : 2026. 12. 15.(화) ~ 2027. 1. 3.(일)") == "1/3(일)"
