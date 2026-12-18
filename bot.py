@@ -1085,6 +1085,22 @@ def elyes_preview(days: int = 4) -> int:
     return 0
 
 
+def button_test() -> int:
+    """[변경 2026-12-18] 수동 실행 slack_test=1 + page_only=1: [한 페이지로 보기] 버튼이 붙은 요약 메시지 1건만
+    '🧪 시험'으로 보낸다. 공고별 메시지·카톡·상태 파일·한 페이지 HTML은 건드리지 않는다(이미 배포된 페이지로 연결)."""
+    slk = SL.from_env()
+    if not slk:
+        print("버튼 시험: SLACK_WEBHOOK_URL 없음 — 보내지 않음")
+        return 1
+    now = dt.datetime.now(KST).replace(tzinfo=None)
+    head = f"🧪 시험 · {now:%-m/%-d} 한 페이지 버튼 확인"
+    foot = "실제 알림 아님 · 상태 파일 변경 없음 · 다음 정기 실행부터 요약 메시지에 이 버튼이 붙어요"
+    url = f"{OP.pages_base()}/?v={now:%Y%m%d%H%M}"
+    ok = slk.send_payload(OP.button_payload(head, foot, url))
+    print(f"버튼 시험: 메시지 {1 if ok else 0}건 성공 / {0 if ok else 1}건 실패 → {url}")
+    return 0 if ok else 1
+
+
 def preview_send(now: dt.datetime) -> int:
     """미리보기 카드 몇 개를 슬랙에 '🧪 시험'으로 보낸다(카드 형식 확인용). 상태 파일은 건드리지 않는다.
     고르는 것: 엘리스 2건 + 자격 줄이 긴 청년안심주택 1건 + 자격을 읽은 SH 1건."""
@@ -1151,6 +1167,8 @@ def main() -> int:
         return test_send(os.environ["TEST_SEND"])
     if os.environ.get("ELYES_PREVIEW") == "1":
         return elyes_preview()
+    if os.environ.get("SLACK_TEST") == "1" and os.environ.get("PAGE_ONLY") == "1":
+        return button_test()                 # [변경 2026-12-18] slack_test=1 + page_only=1: 버튼 요약 1건만 시험 발송
     if os.environ.get("SLACK_TEST") == "1":
         if os.environ.get("DRY_RUN") == "1":
             print("slack test: dry_run=1 이라 보내지 않음")

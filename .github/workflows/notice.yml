@@ -22,7 +22,7 @@ on:
         required: false
         default: ""
       slack_test:
-        description: "슬랙 시험 — 1이면 슬랙에 시험 메시지 1건만 보냄 (상태 파일·카톡 안 건드림)"
+        description: "슬랙 시험 — 1이면 슬랙에 시험 메시지 1건만 보냄 (상태 파일·카톡 안 건드림). page_only=1 과 함께면 [한 페이지로 보기] 버튼 요약 1건만"
         required: false
         default: "0"
       elyes_preview:
