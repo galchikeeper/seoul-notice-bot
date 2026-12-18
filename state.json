@@ -200,32 +200,6 @@
     },
     {
       "source": "soco",
-      "board_no": 589,
-      "board_id": 6937,
-      "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-18",
-      "operator": "인트러스제1호전문투자형사모부동산투자(유)",
-      "file_id": "27b89bf9f2284f418012eedf07de97bd",
-      "body": "왕십리역 라봄성동 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 라봄성동\n■주택위치 : 서울특별시 성동구 마장동 836일원 (2호선 왕십리역 6번 출구, 마장역 4번 출구)\n■공급호수 : 총 346세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■협약서 사업자명 : 인트러스제1호전문투자형사모부동산투자(유)\n■시공사 : 우암건설\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 18. (금) 10:00 ~ 12. 21. (월) 10:00\n■서류심사 대상자 발표 :\n‘26. 12. 23. (수) 13:00\n■서류사본제출(이메일) : 개별 안내\n■계약체결 및 원본서류제출 : 개별 안내\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/GUT4Q6wL\n■ 문의전화 : 02-6459-9200\n■ 운영시간 : 월~금 10:00~16:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6937&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=27b89bf9f2284f418012eedf07de97bd&fileSn=1",
-      "addr": "서울특별시 성동구 마장동 836일원",
-      "station": "2호선 왕십리역 6번 출구, 마장역 4번 출구",
-      "supply": "총 346세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
-      "apply_raw": "‘26. 12. 18. (금) 10:00 ~ 12. 21. (월) 10:00",
-      "deadline": "12/21(월) 10:00",
-      "apply_start": "12/18(금) 10:00",
-      "site": "https://naver.me/GUT4Q6wL",
-      "apply_url": "https://naver.me/GUT4Q6wL",
-      "tel": "02-6459-9200",
-      "days_left": 3,
-      "dday": "D-3",
-      "urgent": true,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
       "board_no": 588,
       "board_id": 6936,
       "title": "[민간임대] 연신내역 더스튜디오163 추가모집공고",
@@ -264,6 +238,19 @@
       "apply_url": "https://domussc.com",
       "days_left": 2,
       "dday": "D-2"
+    },
+    {
+      "board_id": 6937,
+      "name": "왕십리역 라봄성동",
+      "deadline": "12/21(월) 10:00",
+      "apply_start": "12/18(금) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6937&menuNo=400008",
+      "addr": "서울특별시 성동구 마장동 836일원",
+      "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=27b89bf9f2284f418012eedf07de97bd&fileSn=1",
+      "apply_url": "https://naver.me/GUT4Q6wL",
+      "days_left": 3,
+      "dday": "D-3"
     },
     {
       "board_id": 6938,
@@ -527,6 +514,7 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "315132",
     "315114",
     "315109",
     "315000",
@@ -722,7 +710,6 @@
     "Gan2zQ1aaWovSJGrgEQ0iQ==",
     "LxKaVSlLU4vQHpMRWrwD+A==",
     "mmMV/Pdw+BE2tMGrgzrQuw==",
-    "Uz0OVNftpzcyCz/mgKQqmg==",
     "YsfZy9Do8biFc4sSsSBqTA==",
     "5FfJiqVeVB9XHRdSgtZL7Q==",
     "qwSbGBxxOaHoJEQzQoisiw==",
@@ -776,8 +763,9 @@
     "Pk2M97kvRO0KnsLBifkjDA==",
     "v4bzwhizv+lS4r1bav9xPw==",
     "Qz0WrxO4SvJRy9I0L5g2cQ==",
-    "fnJ+ytrUTlMKGdSaFrZWrw==",
     "m/iyf9s1mCCBHlqY40ARCA==",
+    "Uz0OVNftpzcyCz/mgKQqmg==",
+    "fnJ+ytrUTlMKGdSaFrZWrw==",
     "nTBE63aTqmV0E0vC/wTgKw==",
     "bdHwWsB2fYCYGlaV+SPSsg==",
     "nc9yKGTHTbXq2oTaI/z/lw==",
@@ -840,6 +828,7 @@
     "21591"
   ],
   "alerted_titles": [
+    "민간임대왕십리역라봄성동추가모집공고",
     "민간임대상봉역상봉동양엔파트추가모집공고",
     "민간임대숭곡초교역예정성북펠릭스추가모집공고",
     "민간임대노량진역더써밋타워추가모집공고",
@@ -848,7 +837,6 @@
     "민간임대노량진역한강더퍼스트타워추가모집공고",
     "민간임대강변역비바힐스강변추가모집공고",
     "민간임대아차산역백악관타워추가모집공고",
-    "민간임대왕십리역라봄성동추가모집공고",
     "민간임대연신내역더스튜디오163추가모집공고",
     "토지임대부사회주택옥류서원입주자모집공고",
     "어바니엘충정로공실세대모집공고공고일261217",
@@ -2106,6 +2094,7 @@
     "date": "2026-12-18",
     "keys": [
       "6936:preview",
+      "6937",
       "6937:preview",
       "6938",
       "6940:preview",
