@@ -1,0 +1,29 @@
+# [변경 2026-12-18] 한 페이지 사이트 내리기 — 사용자 요청("사이트 꺼줘").
+# 목록·상세 화면 없이 404 안내 파일 하나만 배포해 예전 주소가 더 이상 공고 화면을 열지 않게 한다.
+# 슬랙 알림 봇(notice.yml)과 무관. 봇은 SLACK_ONEPAGE=0(기본)이라 docs/ 를 만들지 않아 다시 배포되지 않는다.
+name: 한 페이지 사이트 내리기
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  off:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - name: 빈 사이트 만들기(404 안내만)
+        run: |
+          mkdir -p off
+          printf '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>없는 페이지</title><p>이 페이지는 닫혔습니다.</p>\n' > off/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: off
+      - name: 배포
+        uses: actions/deploy-pages@v4
