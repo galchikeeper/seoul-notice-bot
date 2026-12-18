@@ -554,7 +554,7 @@ def _apply_url(n: dict) -> str:
 
 # [변경 2026-12-18 3차] "1"(기본): 슬랙 발송은 예전 그대로(요약 + 공고별 메시지 + 마감임박 반복 알림), 요약 메시지에
 #   [한 페이지로 보기] 버튼만 붙이고 한 페이지(docs/index.html)를 갱신 · "0": 버튼·페이지 없이 예전 흐름 그대로(되돌리기용)
-ONEPAGE = os.environ.get("SLACK_ONEPAGE", "1") != "0"
+ONEPAGE = os.environ.get("SLACK_ONEPAGE", "0") == "1"   # [변경 2026-12-18] 사용자 요청으로 버튼·한 페이지 끔(슬랙은 예전 그대로). 다시 켜려면 SLACK_ONEPAGE=1
 
 MIN_AREA = float(os.environ.get("MIN_AREA", "30"))   # 전용 이 값(㎡) 미만 타입은 표에서 뺀다
 
