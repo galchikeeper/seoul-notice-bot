@@ -20,6 +20,7 @@ MONEY = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 RATIO = re.compile(r"(\d{1,3}(?:\s*~\s*\d{1,3})?)\s*%")
 AREA_UNIT = re.compile(r"(\d{1,3}(?:\.\d{1,2})?)\s*(?:㎡|m2|m²|㎥)")
 AREA_DEC = re.compile(r"^\s*(\d{1,3}\.\d{1,2})(?!\d)")
+AREA_PAREN = re.compile(r"\(\s*(\d{2,3}\.\d{1,2})\s*\)")       # '812호 (17.84)' — 괄호 안이 소수 숫자뿐
 SKIP_ROW = re.compile(r"^(합\s*계|소\s*계|계)$")
 
 
@@ -54,6 +55,19 @@ def _header_rows(t: list[list]) -> int:
     return k
 
 
+def _type_col(t: list[list], k: int) -> int | None:
+    """머리글에 '전용'이 없고 '호실명(타입)' 칸에 면적을 괄호로 적은 표(노량진역 더써밋타워 6943: '812호 (17.84)')의 그 칸 번호.
+    괄호 소수가 실제로 적힌 칸만 인정한다 — 공급·계약면적 칸과 면적 없는 타입 칸은 고르지 않는다."""
+    heads = ["".join(_clean(t[r][i]) if i < len(t[r]) else "" for r in range(k)) for i in range(max(len(r) for r in t))]
+    if any("전용" in h for h in heads):
+        return None
+    for i, h in enumerate(heads):
+        if re.search(r"호실|타입", h) and not re.search(r"보증|임대료|월세|근저당|공급면적|계약면적", h) and \
+           any(i < len(r) and AREA_PAREN.search(_clean(r[i])) for r in t[k:]):
+            return i
+    return None
+
+
 def _columns(t: list[list], k: int) -> dict | None:
     width = max(len(r) for r in t)
     top = [_clean(c) for c in t[0]] + [""] * (width - len(t[0]))
@@ -65,6 +79,8 @@ def _columns(t: list[list], k: int) -> dict | None:
     labels = [f"{filled[i]} {subs[i]}".strip() for i in range(width)]
 
     area = next((i for i, l in enumerate(labels) if "전용" in l), None)
+    if area is None:
+        area = _type_col(t, k)
     if area is None:
         return None
     group = [i for i, l in enumerate(labels) if "유형" in l and i != area]
@@ -90,6 +106,9 @@ def _columns(t: list[list], k: int) -> dict | None:
 def _area_label(cell: str) -> tuple[str, str]:
     """('20.20', '25형') — 면적을 못 읽으면 면적은 ''."""
     c = _clean(cell)
+    p = AREA_PAREN.search(c)
+    if p and not AREA_UNIT.search(c) and not AREA_DEC.search(c):     # '812호 (17.84)' — 괄호 안이 면적, 바깥이 이름
+        return p.group(1), _clean(c[:p.start()] + c[p.end():])
     m = AREA_UNIT.search(c) or AREA_DEC.search(c)
     area = m.group(1) if m else ""
     paren = re.search(r"\(([^)]*)\)?", c)
@@ -202,7 +221,9 @@ def parse_pdf_bytes(data: bytes) -> tuple[list[dict], str]:
             for tb in page.find_tables():
                 t = tb.extract()
                 head = " ".join(_clean(c) for r in t[:3] for c in r)
-                if not ("전용" in head and "보증금" in head and re.search(r"임대료|월세", head)):
+                if not ("보증금" in head and re.search(r"임대료|월세", head)):
+                    continue
+                if "전용" not in head and _type_col(t, _header_rows(t)) is None:
                     continue
                 rows = []
                 for title, part in split_side_by_side(t):

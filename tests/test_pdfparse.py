@@ -54,6 +54,12 @@ class T(unittest.TestCase):
             for r in rows:
                 self.assertNotEqual(r["area"], "23.02")
 
+    def test_type_column_without_area_is_skipped(self):   # '전용' 머리도 괄호 면적도 없는 표는 추측하지 않는다
+        head = ["공급 유형", "호실명 (타입)", "보증금", "임대료"]
+        self.assertEqual(P.parse_table([head, ["청년", "812호 (18A)", "9,200", "39.9"]])[0], [])
+        rows, _ = P.parse_table([head, ["청년", "812호 (17.84)", "9,200", "39.9"]])
+        self.assertEqual([(r["label"], r["area"]) for r in rows], [("812호", "17.84")])
+
     def test_unit_ambiguous_fails(self):            # 단위가 애매하면 채우지 않고 실패
         t = [["공급 유형", "주거 전용 (타입)", "보증금", "임대료"], ["청년", "20.00㎡ (25A)", "500,000", "3,000"]]
         rows, why = P.parse_table(t)
