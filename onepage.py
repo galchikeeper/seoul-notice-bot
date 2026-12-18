@@ -795,3 +795,76 @@ def publish(items: list[dict], now: dt.datetime, collected: dt.datetime | None =
     (docs / "index.html").write_text(render_page(items, now, collected), encoding="utf-8")
     (docs / ".nojekyll").write_text("", encoding="utf-8")
     return f"{pages_base()}/?v={now:%Y%m%d%H%M}"
+
+
+# ─────────────────────────── [변경 2026-12-18 4차] 슬랙 안에서 보는 목록 ───────────────────────────
+# 사용자 요청: 별도 사이트로 넘어가지 않고 슬랙 메시지 안에서 정보와 신청을 한 번에.
+# 한 페이지와 같은 저장소(state["page_items"])·같은 섹션 규칙(state_of)으로 요약 메시지 1건(블록 50개를 넘으면 여러 건)을 만든다.
+# 밖으로 나가는 링크는 공고마다 하나: 공식 신청 페이지(신청 링크가 없으면 공식 공고 페이지). 예고는 버튼 없이 시작 시각만.
+SLACK_MAX_BLOCKS = 50
+_SLACK_SECS = [("soon", "마감 임박", "D-DAY·D-1", "오늘·내일 마감 공고 없음"),
+               ("open", "지금 신청 가능", "마감 빠른 순", "지금 신청 가능한 공고 없음"),
+               ("pre", "예고", "신청 시작 빠른 순", "신청 시작 전 공고 없음")]
+
+
+def slack_row(it: dict, sec: str, d: int | None, now: dt.datetime, idx: int = 0) -> dict:
+    """목록 한 줄 = section 블록 1개. 1줄 `배지` *단지명* / 2줄 신청 기간 · 보증금/월세 · 세대수 / (시작 전) ⏰ 신청 …부터.
+    신청이 시작됐으면 오른쪽에 [신청하기] 버튼(공식 신청 페이지)."""
+    a, b = period_short(it)
+    l1 = f"`{badge_text(sec, d)}` *{_mrk(it.get('name') or CHECK)}*" + (" ⚠️" if it.get("check") == "fail" else "")
+    parts = []
+    if a or b:
+        parts.append(_mrk(a) + ((_mrk(b) if sec == "pre" else f"*{_mrk(b)}*") if b else ""))
+    sup = it.get("supply") or ""
+    parts += [x for x in (money_text(it), sup if re.search(r"\d", sup) else "") if x]
+    lines = [l1] + ([" · ".join(parts)] if parts else [])
+    s = _start_eff(it)
+    go = started(it, now) and sec != "pre"
+    if s and not go:
+        lines.append(f"⏰ 신청 {_md(s, it.get('start_t'), False)}부터")
+    blk = {"type": "section", "text": {"type": "mrkdwn", "text": "\n".join(lines)[:2900]}}
+    url = _url(it.get("apply_url")) or _url(it.get("notice_url"))
+    if go and url and len(url) <= 3000:
+        btn = {"type": "button", "action_id": f"list_{idx}", "url": url,
+               "text": {"type": "plain_text", "text": "신청하기" if _url(it.get("apply_url")) else "공고 보기"}}
+        if _url(it.get("apply_url")):
+            btn["style"] = "primary"
+        blk["accessory"] = btn
+    return blk
+
+
+def list_payloads(items: list[dict], now: dt.datetime, notes: list[str] | tuple = (), has_details: bool = False,
+                  collected: dt.datetime | None = None) -> list[dict]:
+    """슬랙 요약 목록 메시지(들). 1 마감 임박 · 2 지금 신청 가능 · 3 예고, 섹션 간 중복 없음. 마감된 공고는 뺀다."""
+    collected = collected or now
+    by: dict[str, list] = {"soon": [], "open": [], "pre": []}
+    for it in items:
+        sec, d = state_of(it, now)
+        if sec != "closed":
+            by[sec].append((it, d))
+    counts = [f"{t} {len(by[k])}" for k, t, _, _ in _SLACK_SECS if by[k] or k != "soon"]
+    head = f"🏠 {now.month}/{now.day}({WD[now.weekday()]}) 서울 임대주택 · " + (
+        " · ".join(counts) if any(by.values()) else "열린 공고 없음")
+    body: list[dict] = []
+    idx = 0
+    for n, (key, title, sort, empty) in enumerate(_SLACK_SECS, 1):
+        if n > 1:
+            body.append({"type": "divider"})
+        rows = sorted(by[key], key=lambda x: _sort_key(x[0], key))
+        body.append({"type": "section", "text": {"type": "mrkdwn", "text": (
+            f"*{n} {title}*  {len(rows)}건 · {sort}" + ("" if rows else f"\n{empty}"))}})
+        for it, d in rows:
+            body.append(slack_row(it, key, d, now, idx))
+            idx += 1
+    foot = f"금액 단위 만원(보증금/월세) · 수집 {collected:%H:%M}" + (" · 공고별 상세는 아래 메시지" if has_details else "")
+    notes_t = "\n".join(_mrk(re.sub(r"^\*|\*$", "", x)) for x in notes if x)
+    context = {"type": "context", "elements": [{"type": "mrkdwn", "text": (foot + ("\n" + notes_t if notes_t else ""))[:2900]}]}
+    header = {"type": "header", "text": {"type": "plain_text", "text": head[:150]}}
+    room = SLACK_MAX_BLOCKS - 2                      # 머리(또는 '이어서') 1 + 맺음 1
+    chunks = [body[i:i + room] for i in range(0, len(body), room)] or [[]]
+    out = []
+    for i, ch in enumerate(chunks):
+        top = header if i == 0 else {"type": "context", "elements": [{"type": "mrkdwn", "text": f"{_mrk(head)} · 이어서"}]}
+        blocks = [top] + ch + ([context] if i == len(chunks) - 1 else [])
+        out.append({"text": head, "blocks": blocks})
+    return out

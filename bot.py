@@ -863,6 +863,24 @@ def slack_item(n: dict, today: dt.date, fetch_pdf: bool = True) -> dict:
             "title": top, "summary": fallback, "meta": note}
 
 
+def attach_detail(c: dict, n: dict, today: dt.date, now: dt.datetime | None = None) -> None:
+    """[변경 2026-12-18 4차] 공고별 슬랙 메시지에 📅 일정·📍 위치 줄을 붙인다(값은 공고 원본에 있는 것만, 한 페이지 항목과 같은 규칙).
+    예고면 [공고문 보기] 버튼 글자에 신청 시작 시각. 실패해도 카드는 그대로 나간다."""
+    try:
+        now = now or dt.datetime.now(KST).replace(tzinfo=None)
+        it = OP.entry(c, n, today, apply_url=c.get("apply_url") or "", now=now)
+        per = OP.period_text(it)
+        lines = [f"신청 {per}" if per != OP.CHECK else f"신청 기간 {OP.CHECK}"]
+        lines += [f"{k} {v}" for k, v in it.get("timeline") or [] if k not in ("신청 시작", "신청 마감")]
+        c["sched_lines"] = lines
+        c["loc"] = " · ".join(x for x in (it.get("addr"), it.get("station")) if x)
+        s = OP._start_eff(it)
+        if s and now < s:
+            c["start_hint"] = OP._md(s, it.get("start_t"), False)
+    except Exception as ex:
+        print(f"slack: 일정·위치 줄 생략({type(ex).__name__}) — {str(n.get('name') or n.get('title'))[:20]}")
+
+
 def gated(n: dict, today: dt.date) -> dict:
     """공고 1건 → 공통 읽기(reader) → 카드 → 보내기 전 관문(gate). 실패는 카드에 '무엇이 왜'로 적고 실패 목록에 쌓는다."""
     try:
@@ -1295,6 +1313,8 @@ def main() -> int:
                     print(f"slack: 카드 만들기 실패 {type(ex).__name__} — {str(n.get('title'))[:30]}")
                     errors.append(f"카드 만들기 실패({type(ex).__name__}): {str(n.get('name') or n.get('title'))[:20]}")
                     c = fallback_card(n)
+                if SL.INLINE:
+                    attach_detail(c, n, today)        # [변경 4차] 📅 일정 · 📍 위치
                 order[id(c)] = deadline_key(n, today)
                 keymap[id(c)] = str(n.get("board_id") or n.get("url"))
                 nmap[id(c)] = n                       # [변경]
@@ -1348,14 +1368,16 @@ def main() -> int:
             print("slack: 추가 실행 — 새 공고 없음, 보내지 않음")
         summary = "\n".join(x for x in (f"*{header}*" if header else "", footer) if x)   # 예전 요약 메시지 글 그대로
         page_url = ""
-        if ONEPAGE:
+        store: dict | None = None
+        now_kst = dt.datetime.now(KST).replace(tzinfo=None)
+        if ONEPAGE or SL.INLINE:
             # [변경 2026-12-18 3차] 슬랙 발송 방식은 예전 그대로. 바뀌는 것은 두 가지뿐:
             #   1) 한 페이지 저장소(state["page_items"])를 이번 카드로 갱신 — 공고당 최신 상태 1개(D-3→D-DAY 반복 알림도 한 줄로 합침)
             #      아직 카드로 본 적 없는 추적 중·보류 공고는 가벼운 항목(표만 읽음)으로 채움 — 첫 배포 날에도 목록이 빈칸 없이 나오게
             #   2) 요약 메시지에 [한 페이지로 보기] 버튼을 붙인다. 공고별 메시지·마감임박 알림은 손대지 않는다
             # 페이지 만들기가 어떤 이유로 실패해도 슬랙은 예전 요약 그대로 나간다(try 밖에서 발송)
+            # [변경 4차] 같은 저장소를 슬랙 요약 목록(SLACK_INLINE)에도 쓴다. 페이지 파일은 SLACK_ONEPAGE=1 일 때만 쓴다
             try:
-                now_kst = dt.datetime.now(KST).replace(tzinfo=None)
                 store = state.setdefault("page_items", {})
                 for c in cards:
                     n = nmap.get(id(c), {})
@@ -1386,25 +1408,51 @@ def main() -> int:
                     it["tried"] = str(today)
                     OP.upsert(store, it)
                 OP.prune(store, now_kst)
-                page_url = OP.publish(list(store.values()), now_kst)
-                print(f"slack: 한 페이지 {len(store)}건 → {page_url}")
+                if ONEPAGE:
+                    page_url = OP.publish(list(store.values()), now_kst)
+                    print(f"slack: 한 페이지 {len(store)}건 → {page_url}")
+                else:
+                    print(f"slack: 요약 목록 저장소 {len(store)}건")
             except Exception as ex:
                 page_url = ""
-                print(f"⚠ 한 페이지 만들기 실패({type(ex).__name__}: {str(ex)[:80]}) — 슬랙은 예전 요약 그대로 보냄")
-        if header or footer:                       # 요약 줄은 따로 한 메시지, 공고는 1건 = 메시지 1개(예전과 같은 조건)
+                store = None
+                print(f"⚠ 공고 목록 만들기 실패({type(ex).__name__}: {str(ex)[:80]}) — 슬랙은 예전 요약 그대로 보냄")
+        if header or footer or (SL.INLINE and cards):   # 요약은 따로 한 메시지, 공고는 1건 = 메시지 1개
             send_payload = getattr(slk, "send_payload", None)
             ok = False
-            if ONEPAGE and page_url and send_payload:
+            if SL.INLINE and store is not None and send_payload:
+                # [변경 4차] 슬랙 안에서 다 보는 요약 목록(1 마감 임박 · 2 지금 신청 가능 · 3 예고 + 줄마다 [신청하기])
+                try:
+                    notes = [re.sub(r"^🏠 ", "이번 알림 ", header)] if header else []
+                    notes += [footer] if footer else []
+                    for pl in OP.list_payloads(list(store.values()), now_kst, notes, has_details=bool(cards)):
+                        if send_payload(pl):
+                            ok = True
+                            slack_msgs += 1
+                        else:
+                            if ok:                 # 앞 메시지는 나갔고 이어지는 것만 실패
+                                slack_failed += 1
+                            break
+                    if ok:
+                        header = footer = summary = ""   # 아래 예전 글 요약은 보내지 않는다
+                except Exception as ex:
+                    print(f"⚠ 요약 목록 메시지 실패({type(ex).__name__}) — 예전 요약 글로 보냄")
+            elif ONEPAGE and page_url and send_payload and summary:
                 try:
                     ok = send_payload(OP.button_payload(header, footer, page_url))  # [변경 3차] 예전 요약 + 버튼
                 except Exception as ex:
                     print(f"⚠ 버튼 메시지 실패({type(ex).__name__}) — 예전 요약 글로 다시 보냄")
-            if not ok:                             # 버튼 메시지가 실패하거나 페이지가 없으면 예전 글 그대로 다시 시도
-                ok = slk.send_text(summary)
-            if ok:
-                slack_msgs += 1
+            if ok and not summary:                 # [변경 4차] 요약 목록이 나감(메시지 수는 위에서 셈)
+                pass
+            elif not ok and not summary:           # 예전에도 요약이 없던 경우(공고 1건) — 목록이 실패하면 공고 메시지만
+                pass
             else:
-                slack_failed += 1
+                if not ok:                         # 버튼·목록 메시지가 실패하거나 페이지가 없으면 예전 글 그대로 다시 시도
+                    ok = slk.send_text(summary)
+                if ok:
+                    slack_msgs += 1
+                else:
+                    slack_failed += 1
         cards_to_send = cards                      # 공고별 메시지(신규·예고·마감임박 D-3~D-DAY)는 예전 그대로 전부. 되돌리기 SLACK_ONEPAGE=0
         for c in cards_to_send:
             if slk.send_notice(c):

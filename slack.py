@@ -7,6 +7,9 @@ from __future__ import annotations
 import os, re, time, requests
 
 CARDS_PER_MESSAGE = 12          # 카드 1개 = 블록 4개, 슬랙 메시지당 블록 50개 제한
+# [변경 2026-12-18 4차] 슬랙 안에서 다 보기: 공고별 메시지에 일정·위치를 넣고, 밖으로 나가는 버튼은 공식 링크 하나만
+# (신청하기 → 공식 신청 페이지, 신청 링크가 없거나 예고면 공식 공고 페이지). 예전 버튼 묶음으로 되돌리기 SLACK_INLINE=0
+INLINE = os.environ.get("SLACK_INLINE", "1") == "1"
 
 
 def _esc(s: str) -> str:
@@ -209,9 +212,33 @@ def notice_blocks(c: dict, mode: str, elig_style: str = "box") -> list[dict]:
     # 공고문 사본이 없으면(마이홈: robots 로 내려받기 금지) '공고문 파일'은 점검 항목에서 뺀다
     note = c["note"] + ((" · ✅ 자동 점검 통과(링크·조건" + ("·공고문 파일)" if c.get("files") else ")"))
                         if "gate" in c and not c["gate"] else "")
+    if INLINE and c.get("sched_lines"):                    # [변경 4차] 📅 일정 · 📍 위치(공고 원본에 있는 값만)
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": (
+            "*📅 일정*\n" + "\n".join(_esc(x) for x in c["sched_lines"]))[:2900]}})
+    if INLINE and c.get("loc"):
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": f"*📍 위치*  {_esc(c['loc'])}"[:2900]}})
     blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": _esc(note)[:2900]}]})
-    blocks.append(card_blocks({**c, "title": "", "summary": "", "meta": ""}, 0)[2])   # [공고 보기] [신청하기]
+    if INLINE:
+        btn = one_button(c)
+        if btn:
+            blocks.append({"type": "actions", "elements": [btn]})
+    else:
+        blocks.append(card_blocks({**c, "title": "", "summary": "", "meta": ""}, 0)[2])   # [공고 보기] [신청하기]
     return blocks
+
+
+def one_button(c: dict) -> dict | None:
+    """[변경 4차] 공고당 밖으로 나가는 링크 하나. 신청 링크가 있으면 [신청하기](공식 신청 페이지),
+    없으면(예고·신청 링크 없음) [공고문 보기](공식 공고 페이지, 예고면 신청 시작 시각을 버튼 글자에)."""
+    au, nu = (c.get("apply_url") or "").strip(), (c.get("notice_url") or "").strip()
+    if au.startswith("http") and len(au) <= 3000:
+        return {"type": "button", "action_id": "apply_0", "style": "primary", "url": au,
+                "text": {"type": "plain_text", "text": (c.get("apply_label") or "신청하기")[:75]}}
+    if nu.startswith("http") and len(nu) <= 3000:
+        label = "공고문 보기" + (f"(신청 {c['start_hint']}부터)" if c.get("start_hint") else "")
+        return {"type": "button", "action_id": "notice_0", "url": nu,
+                "text": {"type": "plain_text", "text": label[:75]}}
+    return None
 
 
 def _send_notice(self, c: dict) -> bool:
