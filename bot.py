@@ -24,6 +24,7 @@ from slack import Slack
 import slack as SL
 import gate as GATE
 import archive as AR
+import onepage as OP                 # [변경 2026-12-18] 슬랙 요약 1건 + 한 페이지 HTML
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state.json"
@@ -550,6 +551,10 @@ def _apply_url(n: dict) -> str:
     u = (n.get("apply_url") or "").strip()
     return u if u and len(u) <= 3000 and "soco.seoul.go.kr" not in u else ""
 
+
+# [변경 2026-12-18 3차] "1"(기본): 슬랙 발송은 예전 그대로(요약 + 공고별 메시지 + 마감임박 반복 알림), 요약 메시지에
+#   [한 페이지로 보기] 버튼만 붙이고 한 페이지(docs/index.html)를 갱신 · "0": 버튼·페이지 없이 예전 흐름 그대로(되돌리기용)
+ONEPAGE = os.environ.get("SLACK_ONEPAGE", "1") != "0"
 
 MIN_AREA = float(os.environ.get("MIN_AREA", "30"))   # 전용 이 값(㎡) 미만 타입은 표에서 뺀다
 
@@ -1173,6 +1178,11 @@ def main() -> int:
     # 슬랙: 카톡과 같은 내용(신규는 전부). 드라이런이면 보내지 않는다.
     if dry:
         slk = None
+    if os.environ.get("PAGE_ONLY") == "1" and ONEPAGE:
+        # [변경 2026-12-18 3차] 한 페이지만 새로 만들기: 수집·카드 만들기는 평소와 같고, 슬랙 대신 가짜 발송기(아무것도 안 보냄).
+        # 워크플로가 DRY_RUN=1 도 함께 켜서 상태 저장·사본 보관·실패 기록은 하지 않는다
+        slk = SL.NullSlack()
+        print("page_only: 슬랙 발송 없음 · 한 페이지만 만듦")
     print(f"channels: kakao={'on' if kk else 'off'} slack={'on' if slk else 'off'}")
     if not kk and not slk and os.environ.get("DRY_RUN") != "1":
         print("⚠ 보낼 채널이 없습니다(카톡 꺼짐 + SLACK_WEBHOOK_URL 없음) — 상태 저장 없이 종료")
@@ -1249,6 +1259,7 @@ def main() -> int:
         order: dict[int, tuple[int, int]] = {}       # 카드 → 마감 정렬 키
 
         keymap: dict[int, str] = {}
+        nmap: dict[int, dict] = {}                   # [변경] 카드 → 공고 원본(한 페이지에 일정·주소를 옮길 때만 읽음, 값은 바꾸지 않음)
 
         def take(n: dict, kind: str) -> None:
             if MYHOME_ON_MAC and n.get("source") == "myhome":
@@ -1268,6 +1279,7 @@ def main() -> int:
                     c = fallback_card(n)
                 order[id(c)] = deadline_key(n, today)
                 keymap[id(c)] = str(n.get("board_id") or n.get("url"))
+                nmap[id(c)] = n                       # [변경]
                 cards.append(c)
         for r in urgent_open:
             key = str(r.get("board_id") or r.get("url"))
@@ -1316,12 +1328,67 @@ def main() -> int:
         if quiet and not cards and not queued:
             header = footer = ""                   # 추가 실행은 새 공고가 있을 때만 보낸다
             print("slack: 추가 실행 — 새 공고 없음, 보내지 않음")
-        if header or footer:                       # 요약 줄은 따로 한 메시지, 공고는 1건 = 메시지 1개
-            if slk.send_text("\n".join(x for x in (f"*{header}*" if header else "", footer) if x)):
+        summary = "\n".join(x for x in (f"*{header}*" if header else "", footer) if x)   # 예전 요약 메시지 글 그대로
+        page_url = ""
+        if ONEPAGE:
+            # [변경 2026-12-18 3차] 슬랙 발송 방식은 예전 그대로. 바뀌는 것은 두 가지뿐:
+            #   1) 한 페이지 저장소(state["page_items"])를 이번 카드로 갱신 — 공고당 최신 상태 1개(D-3→D-DAY 반복 알림도 한 줄로 합침)
+            #      아직 카드로 본 적 없는 추적 중·보류 공고는 가벼운 항목(표만 읽음)으로 채움 — 첫 배포 날에도 목록이 빈칸 없이 나오게
+            #   2) 요약 메시지에 [한 페이지로 보기] 버튼을 붙인다. 공고별 메시지·마감임박 알림은 손대지 않는다
+            # 페이지 만들기가 어떤 이유로 실패해도 슬랙은 예전 요약 그대로 나간다(try 밖에서 발송)
+            try:
+                now_kst = dt.datetime.now(KST).replace(tzinfo=None)
+                store = state.setdefault("page_items", {})
+                for c in cards:
+                    n = nmap.get(id(c), {})
+                    try:
+                        OP.upsert(store, OP.entry(c, n, today, apply_url=c.get("apply_url") or _apply_url(n), now=now_kst))
+                    except Exception as ex:               # 한 건이 터져도 페이지와 슬랙은 계속
+                        errors.append(f"한 페이지 항목 실패({type(ex).__name__}): {str(n.get('name') or n.get('title'))[:20]}")
+                small_keys = {OP.page_key(nmap.get(id(c), {})) for c in small}   # 30㎡ 미만·신혼부부 전용으로 뺀 공고는 페이지에도 넣지 않는다
+                for k in small_keys:
+                    store.pop(k, None)
+                for row in (state.get("tracking") or []) + (state.get("apply_hold") or []) + [q["n"] for q in queued]:
+                    key = OP.page_key(row)
+                    if key in small_keys:
+                        continue
+                    old = store.get(key)
+                    if old and (old.get("types") or old.get("tried") == str(today)):
+                        OP.touch(old, OP.entry({}, row, today, apply_url=_apply_url(row), check="pending", now=now_kst))
+                        continue
+                    try:                                  # 표가 없을 때만 공고문을 한 번 읽는다(하루 한 번)
+                        lc = slack_item(row, today, fetch_pdf=OP.src_of(row) != "myhome")
+                    except Exception:
+                        lc = {}
+                    if lc.get("skip"):                    # 슬랙과 같은 기준(전용 MIN_AREA㎡ 미만만 있는 공고)으로 뺀다
+                        store.pop(key, None)
+                        continue
+                    it = OP.entry(lc, row, today, apply_url=_apply_url(row),
+                                  check="mac" if OP.src_of(row) == "myhome" else "pending", now=now_kst)
+                    it["tried"] = str(today)
+                    OP.upsert(store, it)
+                OP.prune(store, now_kst)
+                page_url = OP.publish(list(store.values()), now_kst)
+                print(f"slack: 한 페이지 {len(store)}건 → {page_url}")
+            except Exception as ex:
+                page_url = ""
+                print(f"⚠ 한 페이지 만들기 실패({type(ex).__name__}: {str(ex)[:80]}) — 슬랙은 예전 요약 그대로 보냄")
+        if header or footer:                       # 요약 줄은 따로 한 메시지, 공고는 1건 = 메시지 1개(예전과 같은 조건)
+            send_payload = getattr(slk, "send_payload", None)
+            ok = False
+            if ONEPAGE and page_url and send_payload:
+                try:
+                    ok = send_payload(OP.button_payload(header, footer, page_url))  # [변경 3차] 예전 요약 + 버튼
+                except Exception as ex:
+                    print(f"⚠ 버튼 메시지 실패({type(ex).__name__}) — 예전 요약 글로 다시 보냄")
+            if not ok:                             # 버튼 메시지가 실패하거나 페이지가 없으면 예전 글 그대로 다시 시도
+                ok = slk.send_text(summary)
+            if ok:
                 slack_msgs += 1
             else:
                 slack_failed += 1
-        for c in cards:
+        cards_to_send = cards                      # 공고별 메시지(신규·예고·마감임박 D-3~D-DAY)는 예전 그대로 전부. 되돌리기 SLACK_ONEPAGE=0
+        for c in cards_to_send:
             if slk.send_notice(c):
                 slack_msgs += 1
                 if id(c) in keymap:

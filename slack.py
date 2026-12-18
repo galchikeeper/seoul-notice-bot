@@ -82,6 +82,10 @@ class Slack:
     def send_text(self, text: str) -> bool:
         return self._post({"text": text})
 
+    def send_payload(self, payload: dict) -> bool:
+        """[변경 2026-12-18 3차] Block Kit 메시지 1건(요약 머리 줄 + [한 페이지로 보기] 버튼). 웹훅·봇 토큰 모드 모두 _post 를 그대로 쓴다."""
+        return self._post(payload)
+
     def send_notices(self, cards: list[dict], header: str = "", footer: str = "") -> tuple[int, int]:
         """카드들을 메시지 여러 개로 나눠 보낸다. (보낸 메시지 수, 실패한 메시지 수)."""
         if not cards:
@@ -303,6 +307,23 @@ class SlackBot(Slack):
             if not k.get("ok"):
                 print(f"slack(bot): 스레드 첨부 실패 {k.get('error')}")
         return done
+
+
+class NullSlack:
+    """[변경 2026-12-18 3차] 한 페이지만 새로 만들 때(PAGE_ONLY=1) 쓰는 가짜 발송기. 슬랙에 아무것도 보내지 않고 성공만 돌려준다."""
+    table_mode = ""
+
+    def send_text(self, text: str) -> bool:
+        return True
+
+    def send_payload(self, payload: dict) -> bool:
+        return True
+
+    def send_notice(self, card: dict) -> bool:
+        return True
+
+    def upload_thread(self, files) -> None:
+        return None
 
 
 def from_env() -> "Slack | None":
