@@ -101,13 +101,13 @@ class Send(unittest.TestCase):
         self.fake_requests([(400, "invalid_blocks"), (200, "ok")])
         s = self.slack.Slack("https://hooks.invalid/x")
         self.assertTrue(s.send_notice(self.card()))
-        self.assertEqual(self.calls, [["data_table"], ["table"]])
+        self.assertEqual(self.calls, [["table"], ["data_table"]])   # [5차] 검색·확대 아이콘이 없는 일반 표를 먼저
 
     def test_429_waits_same_format(self):
         self.fake_requests([(429, "", {"Retry-After": "2"}), (200, "ok")])
         s = self.slack.Slack("https://hooks.invalid/x")
         self.assertTrue(s.send_notice(self.card()))
-        self.assertEqual(self.calls, [["data_table"], ["data_table"]])
+        self.assertEqual(self.calls, [["table"], ["table"]])
 
     def test_timeout_no_resend(self):
         self.fake_requests([TimeoutError("t")])

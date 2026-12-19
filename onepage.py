@@ -810,18 +810,21 @@ _SLACK_SECS = [("soon", "마감 임박", "D-DAY·D-1", "오늘·내일 마감 �
 def slack_row(it: dict, sec: str, d: int | None, now: dt.datetime, idx: int = 0) -> dict:
     """목록 한 줄 = section 블록 1개. 1줄 `배지` *단지명* / 2줄 신청 기간 · 보증금/월세 · 세대수 / (시작 전) ⏰ 신청 …부터.
     신청이 시작됐으면 오른쪽에 [신청하기] 버튼(공식 신청 페이지)."""
+    from slack import tidy                        # [5차] 제목 꼬리('모집공고'·'(접수기간: …)') 정리
     a, b = period_short(it)
-    l1 = f"`{badge_text(sec, d)}` *{_mrk(it.get('name') or CHECK)}*" + (" ⚠️" if it.get("check") == "fail" else "")
+    l1 = f"`{badge_text(sec, d)}` *{_mrk(tidy(it.get('name') or '') or CHECK)}*"   # [5차] 점검 실패 ⚠️ 표시 뺌
     parts = []
     if a or b:
-        parts.append(_mrk(a) + ((_mrk(b) if sec == "pre" else f"*{_mrk(b)}*") if b else ""))
+        parts.append(_mrk(a) + _mrk(b))           # [5차] '~*12/20 18:00*' 처럼 별표가 그대로 보여 굵게 뺌
     sup = it.get("supply") or ""
     parts += [x for x in (money_text(it), sup if re.search(r"\d", sup) else "") if x]
     lines = [l1] + ([" · ".join(parts)] if parts else [])
     s = _start_eff(it)
     go = started(it, now) and sec != "pre"
     if s and not go:
-        lines.append(f"⏰ 신청 {_md(s, it.get('start_t'), False)}부터")
+        when = _md(s, it.get('start_t'), False)
+        if when not in (lines[1] if len(lines) > 1 else ""):   # [5차] 둘째 줄에 같은 시작 시각이 있으면 되풀이하지 않음
+            lines.append(f"⏰ 신청 {when}부터")
     blk = {"type": "section", "text": {"type": "mrkdwn", "text": "\n".join(lines)[:2900]}}
     url = _url(it.get("apply_url")) or _url(it.get("notice_url"))
     if go and url and len(url) <= 3000:
@@ -852,7 +855,7 @@ def list_payloads(items: list[dict], now: dt.datetime, notes: list[str] | tuple 
             body.append({"type": "divider"})
         rows = sorted(by[key], key=lambda x: _sort_key(x[0], key))
         body.append({"type": "section", "text": {"type": "mrkdwn", "text": (
-            f"*{n} {title}*  {len(rows)}건 · {sort}" + ("" if rows else f"\n{empty}"))}})
+            f"*{n} {title}*  {len(rows)}건" + ("" if rows else f"\n{empty}"))}})   # [5차] 정렬 설명 뺌
         for it, d in rows:
             body.append(slack_row(it, key, d, now, idx))
             idx += 1
@@ -860,11 +863,12 @@ def list_payloads(items: list[dict], now: dt.datetime, notes: list[str] | tuple 
     notes_t = "\n".join(_mrk(re.sub(r"^\*|\*$", "", x)) for x in notes if x)
     context = {"type": "context", "elements": [{"type": "mrkdwn", "text": (foot + ("\n" + notes_t if notes_t else ""))[:2900]}]}
     header = {"type": "header", "text": {"type": "plain_text", "text": head[:150]}}
-    room = SLACK_MAX_BLOCKS - 2                      # 머리(또는 '이어서') 1 + 맺음 1
+    context = None                                   # [5차] 맺음 줄(단위·수집 시각·이번 알림 건수) 뺌 — 금액 옆에 '만원'이 이미 있음
+    room = SLACK_MAX_BLOCKS - 1                      # 머리(또는 '이어서') 1
     chunks = [body[i:i + room] for i in range(0, len(body), room)] or [[]]
     out = []
     for i, ch in enumerate(chunks):
         top = header if i == 0 else {"type": "context", "elements": [{"type": "mrkdwn", "text": f"{_mrk(head)} · 이어서"}]}
-        blocks = [top] + ch + ([context] if i == len(chunks) - 1 else [])
+        blocks = [top] + ch + ([context] if context and i == len(chunks) - 1 else [])
         out.append({"text": head, "blocks": blocks})
     return out

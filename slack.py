@@ -155,7 +155,7 @@ def table_block(c: dict, mode: str) -> dict:
     cells = [[{"type": "raw_text", "text": h} for h in head]]
     cells += [[{"type": "raw_text", "text": x or "확인 실패"} for x in r] for r in rows]
     return {"type": "table", "rows": cells,
-            "column_settings": [{"is_wrapped": True}] + [{"align": "right"} if i in money else None
+            "column_settings": [{"is_wrapped": True}] + [{"align": "right"} if i in money else {"align": "left"}
                                                           for i in range(1, len(head))]}
 
 
@@ -187,9 +187,66 @@ def elig_table(c: dict) -> dict:
     return {"type": "table", "rows": cells, "column_settings": [{"is_wrapped": True}, {"is_wrapped": True}]}
 
 
+# ─────────────────────────── [변경 2026-12-19 5차] 핵심만 남기기 ───────────────────────────
+# 사용자가 실제 슬랙 화면에서 본 군더더기를 뺀다: 점검 결과(통과·실패), '…확인 필요' 표시, 단위·일정 반복 줄,
+# '공고문 확인'만 있는 빈 줄, 공고 제목의 '모집공고'·'(접수기간: …)' 꼬리. 점검 결과는 실행 로그에만 남는다.
+_KEEP_FLAGS = ("🎯", "🎨")          # 신청 판단에 쓰는 표시(소득 낮음 특별공급·예술인 공급)만 남긴다
+_UNKNOWN = "공고문 확인"
+
+
+def tidy(s: str) -> str:
+    """공고 제목 정리: '[어바니엘 천호] 공실세대 모집공고 (접수기간: 12/18~12/20)' → '어바니엘 천호 공실세대'."""
+    s = re.sub(r"\s*\((?:[^()]*(?:접수|공고일|신청기간|모집기간)[^()]*)\)", "", s or "")
+    s = re.sub(r"\[([^\]]+)\]\s*", r"\1 ", s)
+    s = re.sub(r"\s*(?:입주자\s*수시\s*모집|수시\s*모집|모집)\s*공고문?", "", s)
+    return re.sub(r"\s{2,}", " ", s).strip(" ·")
+
+
+def _known(x: str) -> bool:
+    return bool(x) and _UNKNOWN not in x
+
+
+def clean_blocks(c: dict, mode: str, elig_style: str = "box") -> list[dict]:
+    """[변경 5차] 공고 1건 = 맨 위 한 줄 · 임대조건 표 · 자격 · 📅 일정 · 📍 위치 · 공식 링크 버튼 하나. 모르는 칸은 줄째 뺀다."""
+    flags = [f for f in c.get("flags", []) if f.startswith(_KEEP_FLAGS)]
+    top = "\n".join([f"*{_esc(tidy(c['top']))}*", *(_esc(f) for f in flags)])
+    blocks = [{"type": "section", "text": {"type": "mrkdwn", "text": top[:2900]}}]
+    items = c.get("elig_items") or []
+    if c.get("rows") and mode in ("data_table", "table"):
+        blocks.append(table_block({**c, "caption": tidy(c.get("caption") or "")}, mode))
+        if items and elig_style == "table":                   # 임대조건 표 바로 아래에 자격 표
+            blocks.append(elig_table(c))
+        elif items:
+            blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": elig_box(c)[:2900]}})
+    else:
+        rent = "\n".join(_esc(x) for x in (c.get("fallback_text") or "").split("\n") if _known(x))
+        if rent and items and elig_style == "box":
+            rent = f"*🏠 임대조건 · 👤 자격*\n```{rent}\n\n{elig_lines(c)}```"
+        elif not rent and items and elig_style == "box":
+            rent = elig_box(c)
+        if rent:
+            blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": rent[:2900]}})
+        if items and elig_style == "table":
+            blocks.append(elig_table(c))
+    lines = [x for x in c.get("sched_lines") or [] if _known(x)]
+    if len(lines) == 1 and lines[0].startswith("신청") and lines[0].split("~")[-1].strip() in c["top"]:
+        lines = []                                         # 신청 기간만 있고 맨 위 줄과 같으면 되풀이하지 않음
+    if lines:
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": (
+            "*📅 일정*\n" + "\n".join(_esc(x) for x in lines))[:2900]}})
+    if c.get("loc"):
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": f"*📍 위치*  {_esc(c['loc'])}"[:2900]}})
+    btn = one_button(c)
+    if btn:
+        blocks.append({"type": "actions", "elements": [btn]})
+    return blocks
+
+
 def notice_blocks(c: dict, mode: str, elig_style: str = "box") -> list[dict]:
     """mode: 임대조건 표 형식(data_table/table/text). elig_style: 자격을 표(table)로 붙일지 네모 칸(box)으로 붙일지.
     임대조건 표와 자격 표 사이에는 다른 블록을 넣지 않는다."""
+    if INLINE:
+        return clean_blocks(c, mode, elig_style)
     top = "\n".join([*c.get("flags", []), f"*{_esc(c['top'])}*"])
     blocks = [{"type": "section", "text": {"type": "mrkdwn", "text": top[:2900]}}]
     if c.get("gate"):                                       # 보내기 전 관문 실패 — 무엇이 왜 (깨진 카드를 표시 없이 보내지 않는다)
@@ -245,10 +302,10 @@ def _send_notice(self, c: dict) -> bool:
     """임대조건 표 data_table → table → 줄 목록, 자격은 표 → 네모 칸 순서로 시도한다.
     한 메시지에 표 두 개를 슬랙이 거절하면(400 invalid_…) 자격만 네모 칸으로 바꿔 다시 보낸다. 처음 성공한 조합을 기억한다."""
     if c.get("rows"):
-        order = [(m, e) for m in ("data_table", "table", "text") for e in ("table", "box")]
-        if self.table_mode:
-            order = [x for x in order if ("data_table", "table", "text").index(x[0])
-                     >= ("data_table", "table", "text").index(self.table_mode)]
+        modes = ("table", "data_table", "text") if INLINE else ("data_table", "table", "text")   # [5차] 검색·확대 아이콘이 붙는 data_table 은 뒤로
+        order = [(m, e) for m in modes for e in ("table", "box")]
+        if self.table_mode in modes:
+            order = [x for x in order if modes.index(x[0]) >= modes.index(self.table_mode)]
     else:
         order = [("text", "table"), ("text", "box")]
     if self.elig_mode == "box" or not c.get("elig_items"):     # 자격 항목이 없으면 표/칸 구분이 의미 없다

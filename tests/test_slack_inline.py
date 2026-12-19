@@ -30,7 +30,7 @@ def test_list_sections_buttons():
     b = pls[0]["blocks"]
     assert b[0]["type"] == "header" and "마감 임박 1 · 지금 신청 가능 1 · 예고 1" in b[0]["text"]["text"]
     t = texts(b)
-    assert any(x.startswith("*1 마감 임박*  1건") for x in t)
+    assert "*1 마감 임박*  1건" in t and "*2 지금 신청 가능*  1건" in t      # [5차] 정렬 설명 없음
     assert not any("지난공고" in x for x in t)                     # 마감된 공고는 뺀다
     rows = {x["text"]["text"].split("*")[1]: x for x in b if x.get("type") == "section" and x["text"]["text"].startswith("`")}
     assert rows["열린단지"]["accessory"]["text"]["text"] == "신청하기"
@@ -38,8 +38,8 @@ def test_list_sections_buttons():
     assert "accessory" not in rows["예고단지"]                      # 예고는 버튼 없이
     assert "⏰ 신청 12/21 09:00부터" in rows["예고단지"]["text"]["text"]
     assert "`D-DAY`" in rows["오늘마감"]["text"]["text"]
-    ctx = b[-1]["elements"][0]["text"]
-    assert "공고별 상세는 아래 메시지" in ctx and "이번 알림 신규 1건" in ctx
+    assert b[-1]["type"] == "section" and not any(x["type"] == "context" for x in b)   # [5차] 맺음 줄 없음
+    assert "*" not in rows["열린단지"]["text"]["text"].split("\n")[1]                  # '~*12/20 18:00*' 별표 없음
     # 밖으로 나가는 링크는 공식 신청 페이지뿐(한 페이지 주소 없음)
     assert "github.io" not in json.dumps(pls, ensure_ascii=False)
 
@@ -106,5 +106,43 @@ def test_main_sends_list_payload(tmp_path, monkeypatch):
         assert bot.main() == 0
     assert len(sent["payload"]) == 1 and sent["text"] == [] and len(sent["notice"]) == 2
     s = json.dumps(sent["payload"][0], ensure_ascii=False)
-    assert "공고1" in s and "공고2" in s and "이번 알림 신규 2건" in s
+    assert "공고1" in s and "공고2" in s
     assert all(c.get("sched_lines") for c in sent["notice"])
+
+
+def test_clean_notice_core_only():
+    """[5차] 실제 슬랙 화면에서 본 군더더기가 빠지는지: 점검 줄·확인 필요 표시·단위/일정 반복 줄·'공고문 확인' 빈 줄·제목 꼬리."""
+    c = {"top": "⚠️ D-1 · [어바니엘 천호] 공실세대 모집공고 (접수기간: 12/18~12/20) · 마감 12/20(일) 18:00",
+         "flags": ["📐 면적 확인 필요", "⌛ 오늘 18:00 마감 시각이 지났을 수 있음", "🎨 예술인 대상 공급·자격 언급 있음 — 공고문 확인"],
+         "rows": None, "fallback_text": "임대조건: 공고문 확인", "note": "단위: 만원 · 신청 12/18 · ✅",
+         "notice_url": "https://soco.example/n", "apply_url": "https://apply.example/a", "elig_items": [],
+         "gate": ["링크 — 봇 실행 서버에서 접속 안 됨"], "files": [{"url": "https://github.com/x.pdf", "kind": "pdf"}],
+         "sched_lines": ["신청 12/18(금) 18:00 ~ 12/20(일) 18:00", "발표·계약 공고문 확인"], "loc": "서울특별시 강동구"}
+    b = SL.notice_blocks(c, "text", "box")
+    s = json.dumps(b, ensure_ascii=False)
+    for junk in ("면적 확인 필요", "마감 시각이 지났을 수", "자동 점검", "단위: 만원", "임대조건: 공고문 확인",
+                 "발표·계약 공고문 확인", "모집공고", "접수기간", "공고문 사본", "github.com"):
+        assert junk not in s, junk
+    assert b[0]["text"]["text"].startswith("*⚠️ D-1 · 어바니엘 천호 공실세대 · 마감 12/20(일) 18:00*")
+    assert "🎨 예술인" in b[0]["text"]["text"]                                   # 신청 판단에 쓰는 표시는 남김
+    assert [x["type"] for x in b] == ["section", "section", "actions"]   # 맨 위 · 위치 · 버튼 (신청 기간만 있는 일정은 맨 위 줄과 같아서 뺌)
+    assert "📅 일정" not in s
+    c2 = dict(c, sched_lines=["신청 12/18(금) 18:00 ~ 12/20(일) 18:00", "발표 12/21(월) 10:00"])
+    b2 = SL.notice_blocks(c2, "text", "box")
+    assert [x["type"] for x in b2] == ["section", "section", "section", "actions"]  # 발표가 있으면 일정 칸을 보여줌
+
+
+def test_tidy_titles():
+    assert SL.tidy("[어바니엘 충정로] 공실세대 모집공고 (공고일:'26.12.17)") == "어바니엘 충정로 공실세대"
+    assert SL.tidy("2026 다자녀 전세임대 입주자 수시모집 공고") == "2026 다자녀 전세임대"
+    assert SL.tidy("[서울지역본부] 일반 매입임대주택 예비입주자 모집공고") == "서울지역본부 일반 매입임대주택 예비입주자"
+    assert SL.tidy("미아사거리역 미아 헤리츠타워") == "미아사거리역 미아 헤리츠타워"
+
+
+def test_pre_row_no_repeat():
+    """[5차] 예고 줄: 둘째 줄에 같은 시작 시각이 이미 있으면 '⏰ 신청 …부터' 줄을 붙이지 않는다."""
+    now = dt.datetime(2026, 12, 19, 9, 0)
+    same = OP.slack_row(item("같은날", "2026-12-21T10:00", "2026-12-21T18:00"), "pre", 2, now)
+    assert "⏰" not in same["text"]["text"] and "12/21 10:00" in same["text"]["text"]
+    diff = OP.slack_row(item("여러날", "2026-12-21T09:00", "2026-12-23T17:00"), "pre", 2, now)
+    assert "⏰ 신청 12/21 09:00부터" in diff["text"]["text"]

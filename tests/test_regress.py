@@ -119,13 +119,14 @@ def test_slack_shows_gate_lines():
          "files": [{"url": "https://github.com/x/y.pdf", "kind": "pdf"}]}
     blocks = SL.notice_blocks(c, "text", "box")
     s = json.dumps(blocks, ensure_ascii=False)
-    assert "자동 점검 실패" in s and "임대조건 — 못 읽음" in s
-    # [변경 4차] 슬랙 안에서 다 보기: 밖으로 나가는 버튼은 공식 링크 하나(공고문 사본 버튼 없음)
+    # [변경 5차] 슬랙에는 점검 결과를 보이지 않는다(실행 로그에만). 모르는 칸('공고문 확인'만 있는 줄)도 뺀다
+    assert "자동 점검" not in s and "공고문 확인" not in s
     btns = [e for b in blocks if b.get("type") == "actions" for e in b["elements"]]
     assert [(e["text"]["text"], e["url"]) for e in btns] == [("공고문 보기", "https://a.b/c")]
     from unittest import mock
-    with mock.patch.object(SL, "INLINE", False):                 # SLACK_INLINE=0 이면 예전 버튼 묶음
-        assert "공고문 사본" in json.dumps(SL.notice_blocks(c, "text", "box"), ensure_ascii=False)
+    with mock.patch.object(SL, "INLINE", False):                 # SLACK_INLINE=0 이면 예전 형식(점검 줄·사본 버튼)
+        old = json.dumps(SL.notice_blocks(c, "text", "box"), ensure_ascii=False)
+        assert "자동 점검 실패" in old and "임대조건 — 못 읽음" in old and "공고문 사본" in old
 
 
 @pytest.mark.skipif(os.environ.get("REGRESS_LIVE") != "1", reason="REGRESS_LIVE=1 일 때만(실제 사이트 접속)")

@@ -170,6 +170,9 @@ class Enrich(unittest.TestCase):
         self.assertTrue(bot.slack_item({**n, "ely_rows": rows[:1]}, dt.date(2026, 11, 21))["skip"])
 
     def test_table_blocks(self):
+        from unittest import mock
+        mock.patch.object(SL, "INLINE", False).start()     # 예전 형식(SLACK_INLINE=0) 그대로 확인
+        self.addCleanup(mock.patch.stopall)
         rows = [{"type": "A", "deposit": 10_000_000, "rent": 628_000, "floor": "10층", "dir": "남향", "use": "도생"}]
         n = {**notice("[어바니엘 천호] 공실세대 모집공고 (접수기간: 11/20~11/22)"), "ely_rows": rows,
              "deadline": "11/22(일) 18:00", "days_left": 1, "dday": "D-1",
@@ -197,6 +200,11 @@ class EligBox(unittest.TestCase):
         n = {**notice("[어바니엘 천호] 공실세대 모집공고 (접수기간: 11/20~11/22)"), "ely_rows": rows,
              "deadline": "11/22(일)", "elig": elig}
         return bot.slack_item(n, dt.date(2026, 11, 21))
+
+    def setUp(self):
+        from unittest import mock
+        mock.patch.object(SL, "INLINE", False).start()     # 예전 형식(SLACK_INLINE=0) 그대로 확인
+        self.addCleanup(mock.patch.stopall)
 
     def test_tables_adjacent(self):               # 임대조건 표 바로 다음이 자격 표 — 사이에 다른 줄 없음
         c = self.card([("입주", "12/27까지 가능해야 함"), ("불가", "법인·외국인")])
