@@ -15,164 +15,7 @@
     "65397",
     "65394"
   ],
-  "apply_hold": [
-    {
-      "source": "soco",
-      "board_no": 597,
-      "board_id": 6945,
-      "title": "[민간임대] 상봉역 상봉동양엔파트 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-21",
-      "operator": "김대용",
-      "file_id": "11ae1832f83c456793c88294c709560f",
-      "body": "상봉역 상봉동양엔파트 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 상봉동양엔파트\n■주택위치 : 서울특별시 중랑구 망우로 266 (7호선, 경의중앙선, 경춘선 상봉역 5번 출구)\n■공급호수 : 총 299세대 중 금회 추가모집 공공지원민간임대 5세대 (일반공급 5세대)\n■사업주체 : 김대용\n■시공사 : ㈜동양\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 21. (월) 10:00 ~ 23:00\n■서류심사 대상자 발표 :\n‘26. 12. 22. (화) 16:00\n■당첨자 서류 사본 제출(이메일) : ~\n‘26. 12. 27. (일) 23:00\n■계약체결 및 원본서류제출 :\n‘26. 12. 28. (월) ~ 27. 01. 04. (월) 10:00 ~ 16:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/FuNuFl0Z\n■ 문의전화 : 02-493-1006\n■ 운영시간 : 10:00~16:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=11ae1832f83c456793c88294c709560f&fileSn=1",
-      "addr": "서울특별시 중랑구 망우로 266",
-      "station": "7호선, 경의중앙선, 경춘선 상봉역 5번 출구",
-      "supply": "총 299세대 중 금회 추가모집 공공지원민간임대 5세대 (일반공급 5세대)",
-      "apply_raw": "‘26. 12. 21. (월) 10:00 ~ 23:00",
-      "deadline": "12/21(월) 23:00",
-      "apply_start": "12/21(월) 10:00",
-      "site": "https://naver.me/FuNuFl0Z",
-      "apply_url": "https://naver.me/FuNuFl0Z",
-      "tel": "02-493-1006",
-      "days_left": 3,
-      "dday": "D-3",
-      "urgent": true,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
-      "board_no": 595,
-      "board_id": 6943,
-      "title": "[민간임대] 노량진역 더써밋타워 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-21",
-      "operator": "코레이트노량진역청년주택 유한회사",
-      "file_id": "2b940c0545a642ba9f03818f89b3793f",
-      "body": "노량진\n역 더써밋타워\n청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 더써밋타워\n■주택위치 : 서울특별시 동작구 장승배기로 174 (9호선 노량진역 4번 출구)\n■공급호수 : 총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대)\n■사업주체 : 코레이트노량진역청년주택전문투자형사모부동산투자 유한회사\n■시공사 : 강남건영(주)\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 21. (월) 10:00 ~ 18:00\n■서류심사 대상자 발표 :\n‘26. 12. 22. (화) 14:00\n■서류사본제출(이메일) : ~\n‘26. 12. 24. (목)\n■계약체결 및 원본서류제출 :\n‘26. 12. 28. (월) ~ 12. 31. (금) 10:00 ~ 17:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://thesummittower.co.kr/\n■ 문의전화 : 02-823-5410\n■ 운영시간 : 월~금 10:00~18:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=2b940c0545a642ba9f03818f89b3793f&fileSn=1",
-      "addr": "서울특별시 동작구 장승배기로 174",
-      "station": "9호선 노량진역 4번 출구",
-      "supply": "총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대)",
-      "apply_raw": "‘26. 12. 21. (월) 10:00 ~ 18:00",
-      "deadline": "12/21(월) 18:00",
-      "apply_start": "12/21(월) 10:00",
-      "site": "https://thesummittower.co.kr/",
-      "apply_url": "https://thesummittower.co.kr/",
-      "tel": "02-823-5410",
-      "days_left": 3,
-      "dday": "D-3",
-      "urgent": true,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
-      "board_no": 594,
-      "board_id": 6942,
-      "title": "[민간임대] 연신내역 루체스테이션 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-21",
-      "operator": "(주)위드웰에셋",
-      "file_id": "c1750e1579fb4c369e33587c46b9a4d4",
-      "body": "연신내\n역 루체스테이션\n청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 연신내역 루체스테이션\n■주택위치 : 서울특별시 은평구 통일로 838-21 (3,6호선 연신내역 3번 출구)\n■공급호수 : 총 264세대 중 금회 추가공급 공공지원민간임대 6세대 (특별공급 2세대, 일반공급 4세대)\n■사업주체 : 주식회사 위드웰에셋\n■시공사 : 새천년종합건설 주식회사\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 21. (월) 10:00 ~ 12. 22. (화) 23:00\n■서류심사 대상자 발표 :\n‘26. 12. 24. (목)\n17:00\n■서류사본제출(이메일) :\n‘26. 12. 28. (월) ~ 12. 30. (수)\n■계약체결 및 원본서류제출 :\n‘27. 01. 04. (월) ~ 01. 06. (수) 10:00 ~ 17:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/FQurRkGs\n■ 문의전화 : 02-356-7106\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c1750e1579fb4c369e33587c46b9a4d4&fileSn=1",
-      "addr": "서울특별시 은평구 통일로 838-21",
-      "station": "3,6호선 연신내역 3번 출구",
-      "supply": "총 264세대 중 금회 추가공급 공공지원민간임대 6세대 (특별공급 2세대, 일반공급 4세대)",
-      "apply_raw": "‘26. 12. 21. (월) 10:00 ~ 12. 22. (화) 23:00",
-      "deadline": "12/22(화) 23:00",
-      "apply_start": "12/21(월) 10:00",
-      "site": "https://naver.me/FQurRkGs",
-      "apply_url": "https://naver.me/FQurRkGs",
-      "tel": "02-356-7106",
-      "days_left": 4,
-      "dday": "D-4",
-      "urgent": false,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
-      "board_no": 593,
-      "board_id": 6941,
-      "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-21",
-      "operator": "㈜하월곡동대한제43호위탁관리부동산투자회사",
-      "file_id": "c6b76d9b317e4ad6bac76092f78232ad",
-      "body": "미아사거리역 미아 헤리츠타워 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 미아 헤리츠타워\n■주택위치 : 서울특별시 성북구 월계로 38 (4호선 미아사거리역 2번 출구)\n■공급호수 : 총 254세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■사업주체 : (주)하월곡동대한제43호위탁관리부동산투자회사\n■시공사 : 디앤시건설(주)\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 21. (월) 09:00 ~ 12. 23. (수) 17:00\n■서류심사 대상자 발표 :\n‘26. 12. 24. (목) 17:00\n■당첨자 서류 제출(이메일) : 추후 개별 연락\n■세대 확인 및 계약체결 : 추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/GIIkBuu3\n■ 문의전화 :\n02-909-4601\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c6b76d9b317e4ad6bac76092f78232ad&fileSn=1",
-      "addr": "서울특별시 성북구 월계로 38",
-      "station": "4호선 미아사거리역 2번 출구",
-      "supply": "총 254세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
-      "apply_raw": "‘26. 12. 21. (월) 09:00 ~ 12. 23. (수) 17:00",
-      "deadline": "12/23(수) 17:00",
-      "apply_start": "12/21(월) 09:00",
-      "site": "https://naver.me/GIIkBuu3",
-      "apply_url": "https://naver.me/GIIkBuu3",
-      "tel": "02-909-4601",
-      "days_left": 5,
-      "dday": "D-5",
-      "urgent": false,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
-      "board_no": 592,
-      "board_id": 6940,
-      "title": "[민간임대] 노량진역 한강더퍼스트타워 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-21",
-      "operator": "주식회사 문배",
-      "file_id": "6511431975e04adf889dacfe88882d63",
-      "body": "노량진역 한강더퍼스트타워 청년안심주택 입주자 추모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 노량진역 한강더퍼스트타워\n■주택위치 : 서울특별시 동작구 노량진동 39-20번지 (1,9호선 노량진역 6번 출구)\n■공급호수 : 총 260세대 중 금회  추가모집 공공지원민간임대 1세대 (일반공급 1세대)\n■사업주체 : 주식회사 문배\n■시공사 : 강남건영(주)\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 21. (월) 10:00 ~ 18:00\n■서류심사 대상자 발표 :\n‘26. 12. 22. (화)\n14:00\n■당첨자 서류 사본 제출(이메일) :\n‘2\n6. 12. 23. (수)\n■계약체결 및 원본서류제출 : ‘26. 12. 24. (목) 10:00 ~ 17:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://thefirsttower.imweb.me\n■ 문의전화 :\n02-823-3920\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 11:30~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6940&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=6511431975e04adf889dacfe88882d63&fileSn=1",
-      "addr": "서울특별시 동작구 노량진동 39-20번지",
-      "station": "1,9호선 노량진역 6번 출구",
-      "supply": "총 260세대 중 금회  추가모집 공공지원민간임대 1세대 (일반공급 1세대)",
-      "apply_raw": "‘26. 12. 21. (월) 10:00 ~ 18:00",
-      "deadline": "12/21(월) 18:00",
-      "apply_start": "12/21(월) 10:00",
-      "site": "https://thefirsttower.imweb.me",
-      "apply_url": "https://thefirsttower.imweb.me",
-      "tel": "02-823-3920",
-      "days_left": 3,
-      "dday": "D-3",
-      "urgent": true,
-      "is_recruit": true
-    },
-    {
-      "source": "soco",
-      "board_no": 591,
-      "board_id": 6939,
-      "title": "[민간임대] 강변역 비바힐스강변 추가모집공고",
-      "posted": "2026-12-17",
-      "apply_from": "2026-12-21",
-      "operator": "정지량 외 6명",
-      "file_id": "9e2d54581c8843cbb52a81741ff57853",
-      "body": "강변역 비바힐스강변\n청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 비바힐스강변\n■주택위치 : 서울특별시 광진구 구의동 593-11 (2호선 강변역 4번 출구)\n■공급호수 : 총 98세대 중 금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대)\n■사업주체 : 정지량 외 6명\n■시공사 : (주)우암건설\n[공급일정]\n■모집공고 : ‘26. 12. 17. (목)\n■청약신청 : ‘26. 12. 21. (월) 10:00 ~ 16:00\n■서류심사 대상자 발표 :\n‘26. 12. 22. (화) 11:00\n■서류사본제출(이메일) :\n‘26. 12. 23. (수) ~ 12. 24. (목)\n■계약체결 및 원본서류제출 :\n‘27. 01. 02. (토) 10:00 ~ 11:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/Fpwqxrrm\n■ 문의전화 : 010-2314-7380\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9e2d54581c8843cbb52a81741ff57853&fileSn=1",
-      "addr": "서울특별시 광진구 구의동 593-11",
-      "station": "2호선 강변역 4번 출구",
-      "supply": "총 98세대 중 금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대)",
-      "apply_raw": "‘26. 12. 21. (월) 10:00 ~ 16:00",
-      "deadline": "12/21(월) 16:00",
-      "apply_start": "12/21(월) 10:00",
-      "site": "https://naver.me/Fpwqxrrm",
-      "apply_url": "https://naver.me/Fpwqxrrm",
-      "tel": "010-2314-7380",
-      "days_left": 3,
-      "dday": "D-3",
-      "urgent": true,
-      "is_recruit": true
-    }
-  ],
+  "apply_hold": [],
   "tracking": [
     {
       "board_id": 6937,
@@ -184,6 +27,45 @@
       "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
       "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=27b89bf9f2284f418012eedf07de97bd&fileSn=1",
       "apply_url": "https://naver.me/GUT4Q6wL",
+      "days_left": 0,
+      "dday": "D-DAY"
+    },
+    {
+      "board_id": 6939,
+      "name": "강변역 비바힐스강변",
+      "deadline": "12/21(월) 16:00",
+      "apply_start": "12/21(월) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
+      "addr": "서울특별시 광진구 구의동 593-11",
+      "title": "[민간임대] 강변역 비바힐스강변 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9e2d54581c8843cbb52a81741ff57853&fileSn=1",
+      "apply_url": "https://naver.me/Fpwqxrrm",
+      "days_left": 0,
+      "dday": "D-DAY"
+    },
+    {
+      "board_id": 6943,
+      "name": "노량진역 더써밋타워",
+      "deadline": "12/21(월) 18:00",
+      "apply_start": "12/21(월) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
+      "addr": "서울특별시 동작구 장승배기로 174",
+      "title": "[민간임대] 노량진역 더써밋타워 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=2b940c0545a642ba9f03818f89b3793f&fileSn=1",
+      "apply_url": "https://thesummittower.co.kr/",
+      "days_left": 0,
+      "dday": "D-DAY"
+    },
+    {
+      "board_id": 6940,
+      "name": "노량진역 한강더퍼스트타워",
+      "deadline": "12/21(월) 18:00",
+      "apply_start": "12/21(월) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6940&menuNo=400008",
+      "addr": "서울특별시 동작구 노량진동 39-20번지",
+      "title": "[민간임대] 노량진역 한강더퍼스트타워 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=6511431975e04adf889dacfe88882d63&fileSn=1",
+      "apply_url": "https://thefirsttower.imweb.me",
       "days_left": 0,
       "dday": "D-DAY"
     },
@@ -214,6 +96,19 @@
       "dday": "D-DAY"
     },
     {
+      "board_id": 6945,
+      "name": "상봉역 상봉동양엔파트",
+      "deadline": "12/21(월) 23:00",
+      "apply_start": "12/21(월) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
+      "addr": "서울특별시 중랑구 망우로 266",
+      "title": "[민간임대] 상봉역 상봉동양엔파트 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=11ae1832f83c456793c88294c709560f&fileSn=1",
+      "apply_url": "https://naver.me/FuNuFl0Z",
+      "days_left": 0,
+      "dday": "D-DAY"
+    },
+    {
       "board_id": 6944,
       "name": "숭곡초교역(예정) 성북펠릭스",
       "deadline": "12/22(화) 23:00",
@@ -225,6 +120,32 @@
       "apply_url": "",
       "days_left": 1,
       "dday": "D-1"
+    },
+    {
+      "board_id": 6942,
+      "name": "연신내역 루체스테이션",
+      "deadline": "12/22(화) 23:00",
+      "apply_start": "12/21(월) 10:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
+      "addr": "서울특별시 은평구 통일로 838-21",
+      "title": "[민간임대] 연신내역 루체스테이션 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c1750e1579fb4c369e33587c46b9a4d4&fileSn=1",
+      "apply_url": "https://naver.me/FQurRkGs",
+      "days_left": 1,
+      "dday": "D-1"
+    },
+    {
+      "board_id": 6941,
+      "name": "미아사거리역 미아 헤리츠타워",
+      "deadline": "12/23(수) 17:00",
+      "apply_start": "12/21(월) 09:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
+      "addr": "서울특별시 성북구 월계로 38",
+      "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=c6b76d9b317e4ad6bac76092f78232ad&fileSn=1",
+      "apply_url": "https://naver.me/GIIkBuu3",
+      "days_left": 2,
+      "dday": "D-2"
     },
     {
       "board_id": "myhome:21604",
@@ -475,6 +396,7 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "315216",
     "315159",
     "315157",
     "315111",
@@ -802,18 +724,18 @@
     "21591"
   ],
   "alerted_titles": [
-    "민간임대숭곡초교역예정성북펠릭스추가모집공고",
-    "민간임대연신내역더스튜디오163추가모집공고",
-    "어바니엘천호공실세대모집공고접수기간12181220",
-    "어바니엘한강공실세대모집공고접수기간12181220",
-    "어바니엘가산공실세대모집공고접수기간12181220",
-    "민간임대왕십리역라봄성동추가모집공고",
     "민간임대상봉역상봉동양엔파트추가모집공고",
     "민간임대노량진역더써밋타워추가모집공고",
     "민간임대연신내역루체스테이션추가모집공고",
     "민간임대미아사거리역미아헤리츠타워추가모집공고",
     "민간임대노량진역한강더퍼스트타워추가모집공고",
     "민간임대강변역비바힐스강변추가모집공고",
+    "민간임대숭곡초교역예정성북펠릭스추가모집공고",
+    "민간임대연신내역더스튜디오163추가모집공고",
+    "어바니엘천호공실세대모집공고접수기간12181220",
+    "어바니엘한강공실세대모집공고접수기간12181220",
+    "어바니엘가산공실세대모집공고접수기간12181220",
+    "민간임대왕십리역라봄성동추가모집공고",
     "민간임대아차산역백악관타워추가모집공고",
     "토지임대부사회주택옥류서원입주자모집공고",
     "어바니엘충정로공실세대모집공고공고일261217",
@@ -2249,6 +2171,10 @@
       "6936",
       "6937",
       "6938",
+      "6941",
+      "6942",
+      "6944",
+      "6945",
       "elyes:Na4TBxtb+nKMTCZwsBh/iQ==",
       "myhome:21604",
       "myhome:21658",
@@ -3081,24 +3007,7 @@
         }
       ],
       "missing": [],
-      "elig": [
-        [
-          "대상",
-          "19~39세 · 무주택(세대원 전부)"
-        ],
-        [
-          "소득·자산·차량",
-          "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 · 차량 4,542만 원 이하"
-        ],
-        [
-          "거주",
-          "1순위 중랑구(소득 같을 때)"
-        ],
-        [
-          "공급",
-          "특별·일반"
-        ]
-      ],
+      "elig": [],
       "timeline": [
         [
           "신청 시작",
@@ -3125,8 +3034,12 @@
           "12/28(월) ~ 27. 1/4(월) 10:00 ~ 16:00"
         ]
       ],
-      "gate": [],
-      "check": "pending",
+      "gate": [
+        "링크 — 봇 실행 서버(GitHub·해외)에서 접속 안 됨(SSLError) — 휴대폰에서는 열릴 수 있음",
+        "파일 — 공고문.pdf: 내려받기 실패(ConnectionError)",
+        "자격 — 공고문에서 자격 문장을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)"
+      ],
+      "check": "fail",
       "flags": [],
       "note": "추가모집 · 전용 30㎡ 미만 3개 타입 제외",
       "addr": "서울특별시 중랑구 망우로 266",
@@ -3134,10 +3047,9 @@
       "apply_url": "https://naver.me/FuNuFl0Z",
       "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
       "file": null,
-      "light": true,
-      "updated": "2026-12-21T06:59",
-      "seen": "2026-12-21",
-      "tried": "2026-12-21"
+      "light": false,
+      "updated": "2026-12-21T10:38",
+      "seen": "2026-12-21"
     },
     "6942": {
       "key": "6942",
@@ -3169,7 +3081,24 @@
         }
       ],
       "missing": [],
-      "elig": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "소득·자산·차량",
+          "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 · 차량 4,542만 원 이하"
+        ],
+        [
+          "거주",
+          "1순위 은평구(소득 같을 때)"
+        ],
+        [
+          "공급",
+          "특별·일반"
+        ]
+      ],
       "timeline": [
         [
           "신청 시작",
@@ -3197,18 +3126,20 @@
         ]
       ],
       "gate": [],
-      "check": "pending",
+      "check": "ok",
       "flags": [],
       "note": "추가모집 · 전용 30㎡ 미만 3개 타입 제외",
       "addr": "서울특별시 은평구 통일로 838-21",
       "station": "3,6호선 연신내역 3번 출구",
       "apply_url": "https://naver.me/FQurRkGs",
       "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
-      "file": null,
-      "light": true,
-      "updated": "2026-12-20T06:45",
-      "seen": "2026-12-21",
-      "tried": "2026-12-20"
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-6942-4b1fce7c-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2026-12-21T10:38",
+      "seen": "2026-12-21"
     },
     "6941": {
       "key": "6941",
@@ -3277,19 +3208,23 @@
           "추후 개별 연락"
         ]
       ],
-      "gate": [],
-      "check": "pending",
+      "gate": [
+        "링크 — 봇 실행 서버(GitHub·해외)에서 접속 안 됨(SSLError) — 휴대폰에서는 열릴 수 있음",
+        "파일 — 공고문.pdf: 내려받기 실패(ConnectionError)",
+        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)",
+        "자격 — 공고문에서 자격 문장을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)"
+      ],
+      "check": "fail",
       "flags": [],
-      "note": "추가모집 · 내 조건 밖 1개 타입 제외",
+      "note": "추가모집",
       "addr": "서울특별시 성북구 월계로 38",
       "station": "4호선 미아사거리역 2번 출구",
       "apply_url": "https://naver.me/GIIkBuu3",
       "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
       "file": null,
-      "light": true,
-      "updated": "2026-12-20T06:45",
-      "seen": "2026-12-21",
-      "tried": "2026-12-20"
+      "light": false,
+      "updated": "2026-12-21T10:38",
+      "seen": "2026-12-21"
     },
     "6936": {
       "key": "6936",
@@ -3349,76 +3284,6 @@
       "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6936&menuNo=400008",
       "file": null,
       "light": false,
-      "updated": "2026-12-21T06:59",
-      "seen": "2026-12-21",
-      "tried": "2026-12-21"
-    },
-    "6943": {
-      "key": "6943",
-      "slug": "soco-6943",
-      "src": "soco",
-      "src_label": "청년안심주택",
-      "name": "노량진역 더써밋타워",
-      "start": "2026-12-21T10:00",
-      "start_t": true,
-      "end": "2026-12-21T18:00",
-      "end_t": true,
-      "supply": "1세대",
-      "supply_full": "총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (일반공급 1세대)",
-      "deposit": "",
-      "rent": "",
-      "types": [],
-      "missing": [],
-      "elig": [
-        [
-          "대상",
-          "19~39세 · 무주택(세대원 전부)"
-        ],
-        [
-          "차량",
-          "4,542만 원 이하"
-        ],
-        [
-          "공급",
-          "일반"
-        ]
-      ],
-      "timeline": [
-        [
-          "신청 시작",
-          "12/21(월) 10:00"
-        ],
-        [
-          "신청 마감",
-          "12/21(월) 18:00"
-        ],
-        [
-          "모집공고",
-          "12/17(목)"
-        ],
-        [
-          "서류심사 대상자 발표",
-          "12/22(화) 14:00"
-        ],
-        [
-          "서류사본제출(이메일)",
-          "~ 12/24(목)"
-        ],
-        [
-          "계약체결 및 원본서류제출",
-          "12/28(월) ~ 12/31(금) 10:00 ~ 17:00"
-        ]
-      ],
-      "gate": [],
-      "check": "pending",
-      "flags": [],
-      "note": "추가모집",
-      "addr": "서울특별시 동작구 장승배기로 174",
-      "station": "9호선 노량진역 4번 출구",
-      "apply_url": "https://thesummittower.co.kr/",
-      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
-      "file": null,
-      "light": true,
       "updated": "2026-12-21T06:59",
       "seen": "2026-12-21",
       "tried": "2026-12-21"
