@@ -482,6 +482,9 @@ def deadline_from_text(text: str) -> str:
     d = _deadline_from_block(lines)                 # '▣ 접수일정' 블록이 있으면 그 안의 가장 늦은 날(방문·인터넷 접수가 섞인 표)
     if d:
         return d
+    d = _deadline_from_detail(lines)                # SH 장기전세 '청약 신청 세부 일정 및 장소'(순위별 접수일이 표 칸에 흩어짐)
+    if d:
+        return d
     for i, ln in enumerate(lines):
         if not re.search(r"(접수|신청)(기간|일정|일시|기한|마감)|신청서접수|청약(기간|일정)", _sp(ln)):
             continue
@@ -516,6 +519,29 @@ def _deadline_from_block(lines: list[str]) -> str:
         for ln2 in lines[i + 1:i + 25]:
             if re.match(r"\s*▣", ln2):
                 break
+            ds += [_date_of(m) for m in YMD.finditer(ln2) if _ok(m)]
+        if ds:
+            return _fmt(max(ds))
+    return ""
+
+
+DETAIL_HEAD = re.compile(r"청약\s*신청\s*세부\s*일정")
+DETAIL_END = re.compile(r"^\s*(?:0\d\s*\||\d\s+[가-힣]{2,})")     # 다음 장 머리('02 | 신청관련 문의', '3 공급 현황'). 쪽 바닥글 '10 | 서울…'은 아님
+
+
+def _deadline_from_detail(lines: list[str]) -> str:
+    """'청약 신청 세부 일정 및 장소' 블록(SH 장기전세 제52차 315155·미리내집 제9차 315160): 1·2·3·4순위 접수일이 표 칸에
+    흩어져 있어(1순위 1/14~1/15, 2순위 1/18, 3·4순위 1/19) 블록 안(다음 장 머리 전, 최대 160줄)의 연도 있는 날짜 중
+    가장 늦은 날을 마감으로 쓴다. 접수 결과 게시·발표 줄은 뺀다. 블록이 없으면 ''."""
+    for i, ln in enumerate(lines):
+        if not DETAIL_HEAD.search(ln):
+            continue
+        ds = []
+        for ln2 in lines[i + 1:i + 160]:
+            if DETAIL_END.match(ln2):
+                break
+            if re.search(r"결과|게시|발표|가능\s*여부", ln2):
+                continue
             ds += [_date_of(m) for m in YMD.finditer(ln2) if _ok(m)]
         if ds:
             return _fmt(max(ds))
@@ -697,6 +723,8 @@ def rent_rows_from_text(text: str) -> list[dict]:
         out = _list_rows(lines)
     if not out:
         out = _supply_rows(lines)
+    if not out and JEONSE_HEAD.search(text or ""):
+        out = _jeonse_rows(lines)
     if not out and re.search(r"\(\s*천\s*원\s*\)", text or ""):
         out = _kchun_rows(lines)
     if not out and re.search(r"단위\s*[:：]?\s*만\s*원", text or ""):
@@ -778,6 +806,59 @@ def _kchun_rows(lines: list[str]) -> list[dict]:
         out.append({"kind": "", "label": label, "area": a,
                     "prices": [{"ratio": "-", "deposit": round(d / 10, 2), "rent": round(w / 10_000, 2)}]})   # 천원→만원, 원→만원
     return out
+
+
+JEONSE_HEAD = re.compile(r"전세\s*금액\s*\(\s*천\s*원\s*\)")
+JEONSE_ROW = re.compile(r"(\d{1,3}(?:,\d{3})+)\s+(\d{1,3}(?:,\d{3})+)\s+(\d{1,3}(?:,\d{3})+)\s+"
+                        r"(\d{2,3}\.\d{2})\s+(\d{1,3}\.\d{2})\s+(\d{1,3}\.\d{2})\s+(\d{2,3}\.\d{1,2})")   # 합계는 끝 0 이 빠지기도 함(171.4)
+
+
+def _jeonse_rows(lines: list[str]) -> list[dict]:
+    """SH 장기전세 공급표(제52차 315155·미리내집 제9차 315160): 한 줄에 '전세금액(천원) 계·계약금(10%)·잔금(90%) |
+    주거전용 주거공용 기타공용 합계'. 월세가 없고 단지·유형 행이 100개를 넘어 카드 한 장에 다 못 싣는다
+    → 전용면적(정수 ㎡)별로 묶어 한 행: 면적은 그 묶음의 가장 작은 값(30㎡ 기준 판정용), 보증금은 최저~최고(만원), 월세 0.
+    계 = 계약금 + 잔금, 전용+공용+기타 = 합계(±0.02) 일 때만 한 행으로 본다(다른 표 줄을 잘못 읽지 않게)."""
+    groups: dict[int, dict] = {}
+    for ln in lines:
+        m = JEONSE_ROW.search(ln)
+        if not m:
+            continue
+        tot, down, rest = (int(m.group(k).replace(",", "")) for k in (1, 2, 3))
+        a, b, c, s = (float(m.group(k)) for k in (4, 5, 6, 7))
+        if tot != down + rest or abs(a + b + c - s) > 0.02 or not (10_000 <= tot <= 2_000_000):   # 1천만~20억(천원)
+            continue
+        g = groups.setdefault(int(a), {"areas": set(), "deps": set()})
+        g["areas"].add(a)
+        g["deps"].add(tot)
+    out = []
+    for k in sorted(groups):
+        g = groups[k]
+        lo, hi = min(g["deps"]) / 10, max(g["deps"]) / 10          # 천원→만원
+        dep = lo if lo == hi else f"{_man(lo)}~{_man(hi)}"
+        out.append({"kind": "", "label": f"{k}㎡형", "area": f"{min(g['areas']):.2f}",
+                    "prices": [{"ratio": "전세", "deposit": dep, "rent": 0}]})
+    return out
+
+
+def jeonse_rows_from_files(files: list[dict], pages: int = 80) -> list[dict]:
+    """read() 는 PDF 앞 20쪽만 글자로 읽는다. 장기전세 공급표는 그 뒤까지 이어지기도 해서(제52차 315155: 15~21쪽 —
+    20쪽까지만 읽으면 114㎡ 최저 금액이 빠짐) 전세금액(천원) 머리가 있는 PDF 는 전체 쪽으로 다시 읽어 묶는다. 없으면 []."""
+    for f in files or []:
+        if f.get("kind") != "pdf" or not f.get("data"):
+            continue
+        try:
+            t, _ = pdf_text(f["data"], pages=pages)
+        except Exception:
+            continue
+        if JEONSE_HEAD.search(t):
+            rows = _jeonse_rows(t.split("\n"))
+            if rows:
+                return rows
+    return []
+
+
+def _man(v: float) -> str:
+    return f"{int(v):,}" if float(v).is_integer() else f"{v:,.1f}"
 
 
 RULE = re.compile(r"시중\s*전세\s*가격?\s*의\s*(\d{1,2})\s*%\s*\(\s*(\d)\s*순위\s*(\d{1,2})\s*%\s*\)\s*내에서")
@@ -919,6 +1000,8 @@ def fill(n: dict, res: dict) -> dict:
                     break
         if not m.get("types"):
             rows = rent_rows_from_text(res["text"])
+            if rows and rows == _jeonse_rows((res["text"] or "").split("\n")):
+                rows = jeonse_rows_from_files(res["files"]) or rows    # 장기전세 공급표는 20쪽을 넘기도 함(제52차 15~21쪽)
             if rows:
                 m["types"], m["types_complete"] = rows, True
                 how.append("임대조건: 공고문 글자 줄")
