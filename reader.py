@@ -857,6 +857,67 @@ def jeonse_rows_from_files(files: list[dict], pages: int = 80) -> list[dict]:
     return []
 
 
+def _hcol(head: list[str], pat: str, start: int = 0) -> int | None:
+    return next((k for k in range(start, len(head)) if re.search(pat, head[k])), None)
+
+
+def happy_rows_from_pdf(data: bytes, pages: int = 40) -> list[dict]:
+    """SH 행복주택 공급표(2026년 3차 315316): '자치구 | 단지명 | 공급유형(㎡) | 공급구분(청년은 소득있음·소득없음 두 줄) | 호수 |
+    임대보증금(천원) 계·계약금(20%)·잔금(80%) | 월임대료(원) | 세대별 계약면적 주거전용·주거공용·기타공용·합계'.
+    보증금이 천원 단위이고 금액이 면적보다 앞이라 글자 줄 읽기에 안 걸리고, 머리글이 3줄이라 일반 표 읽기도 칸을 못 찾는다.
+    pdfplumber 표에서 이 머리글(임대보증금(천원)·계약금·잔금·월임대료(원)·주거전용)이 다 있는 표만 읽는다.
+    합쳐진 칸(단지명·유형·구분·면적이 위 행에만 있음)은 위 값을 이어 쓴다. 계 = 계약금 + 잔금 일 때만 한 행. 없으면 []."""
+    from pdfparse import open_pdf, _clean
+    out = []
+    try:
+        with open_pdf(data) as pdf:
+            for page in pdf.pages[:pages]:
+                txt = _sp(page.extract_text() or "")
+                if not ("임대보증금(천원)" in txt and "월임대료" in txt):
+                    continue                        # 머리 글자가 없는 쪽은 표를 읽지 않는다(큰 PDF 는 표 읽기가 느림)
+                for t in page.extract_tables():
+                    if len(t) < 4:
+                        continue
+                    head = [_sp(" ".join(_clean(r[k]) for r in t[:3] if k < len(r))) for k in range(len(t[0]))]
+                    c_name, c_type = _hcol(head, r"단지명"), _hcol(head, r"공급유형")
+                    c_kind, c_dep = _hcol(head, r"공급구분"), _hcol(head, r"임대보증금\(천원\)")
+                    c_rent = _hcol(head, r"월임대료\(원\)")
+                    c_area = _hcol(head, r"주거전용")
+                    if None in (c_name, c_type, c_kind, c_dep, c_rent, c_area):
+                        continue
+                    if not (re.search(r"계약금", head[c_dep + 1] if c_dep + 1 < len(head) else "")
+                            and re.search(r"잔금", head[c_dep + 2] if c_dep + 2 < len(head) else "")):
+                        continue
+                    name = typ = kind = area = ""
+                    for r in t[3:]:
+                        cell = lambda k: _clean(r[k]) if k < len(r) and r[k] is not None else None
+                        if cell(c_name) is not None:                # 칸 안 줄바꿈은 낱말 중간에서도 끊긴다('북서울자이폴라\n리스') → 붙인다
+                            name, typ, kind, area = " ".join(r[c_name].replace("\n", "").split()), "", "", ""
+                        if cell(c_type) is not None:
+                            typ, kind, area = cell(c_type), "", ""
+                        if cell(c_kind) is not None:
+                            kind = _sp(cell(c_kind))
+                        if cell(c_area) is not None:
+                            area = cell(c_area)
+                        sub = cell(c_kind + 1) or ""            # 청년의 '소득있음·소득없음' 칸
+                        try:
+                            tot, down, rest = (int(_sp(cell(k) or "").replace(",", "")) for k in (c_dep, c_dep + 1, c_dep + 2))
+                            rent = int(_sp(cell(c_rent) or "").replace(",", ""))
+                        except ValueError:
+                            continue
+                        if tot != down + rest or not (1_000 <= tot <= 1_500_000 and 10_000 <= rent <= 3_000_000):
+                            continue
+                        if not re.fullmatch(r"\d{1,3}\.\d{1,2}", area or ""):
+                            continue
+                        nm = re.sub(r"_?\(?서울리츠\s*\d\s*호\)?", "", name).strip()   # 소유 표시('_서울리츠2호')는 단지 이름이 아님
+                        label = f"{nm[:20]} {typ}형" + (f" {_sp(sub)}" if re.search(r"소득", sub) else "")
+                        out.append({"kind": kind, "label": label.strip(), "area": area,
+                                    "prices": [{"ratio": "-", "deposit": round(tot / 10, 2), "rent": round(rent / 10_000, 2)}]})
+    except Exception:
+        return []
+    return out
+
+
 def _man(v: float) -> str:
     return f"{int(v):,}" if float(v).is_integer() else f"{v:,.1f}"
 
@@ -1005,6 +1066,14 @@ def fill(n: dict, res: dict) -> dict:
             if rows:
                 m["types"], m["types_complete"] = rows, True
                 how.append("임대조건: 공고문 글자 줄")
+        if not m.get("types") and re.search(r"임대보증금\s*\(\s*천\s*원\s*\)", res["text"] or ""):
+            for f in res["files"]:                  # SH 행복주택 공급표(보증금 천원·머리글 3줄) — PDF 표 칸으로 읽는다
+                if f.get("kind") == "pdf" and f.get("data"):
+                    rows = happy_rows_from_pdf(f["data"])
+                    if rows:
+                        m["types"], m["types_complete"] = rows, True
+                        how.append("임대조건: PDF 공급표(천원)")
+                        break
         if not m.get("types"):
             rows = rent_rule_rows_from_text(res["text"])
             if rows:

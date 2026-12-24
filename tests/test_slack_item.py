@@ -239,6 +239,12 @@ class ProfileReview(unittest.TestCase):          # 검수 1/2 지적
         self.assertTrue(S.for_others("2026 신혼부부 일반공급 매입임대 입주자 모집공고"))
         self.assertFalse(S.for_others("행복주택(신혼부부·일반) 입주자 모집공고"))
 
+    def test_job_program_dropped(self):         # failures sh:315476(2026-12-24): SH 게시판의 일자리 사업 참여자 모집은 집 공고가 아님
+        import sources as S
+        self.assertFalse(S.mine("2027년 매력일자리(홈코디 주거상담가 인큐베이팅) 신규 참여자 모집공고"))
+        self.assertTrue(S.mine("일자리연계형 지원주택 입주자 모집공고"))
+        self.assertTrue(S.mine("2026년 3차 행복주택 입주자 모집공고(2026.12.23. 공고)"))
+
     def test_youth_in_parens_kept(self):        # 검수 2/2: 괄호 안의 '청년 포함'도 사용자 대상
         import sources as S
         self.assertTrue(S.mine("신혼·신생아 전세임대 입주자 모집공고(청년 포함)"))
