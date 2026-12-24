@@ -155,6 +155,8 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "315476",
+    "315477",
     "315430",
     "315316",
     "315317",
@@ -498,6 +500,7 @@
     "21591"
   ],
   "alerted_titles": [
+    "2027년매력일자리홈코디주거상담가인큐베이팅신규참여자모집공고",
     "2026년3차행복주택입주자모집공고20261223공고",
     "제52차장기전세주택입주자모집공고20261221공고",
     "제9차장기전세주택2미리내집입주자모집공고20261221",
@@ -2348,7 +2351,8 @@
   "sent_keys": {
     "date": "2026-12-24",
     "keys": [
-      "sh:315316"
+      "sh:315316",
+      "sh:315476"
     ]
   },
   "page_items": {
@@ -2988,6 +2992,52 @@
       },
       "light": false,
       "updated": "2026-12-24T08:35",
+      "seen": "2026-12-24"
+    },
+    "sh:315476": {
+      "key": "sh:315476",
+      "slug": "sh-315476",
+      "src": "sh",
+      "src_label": "SH",
+      "name": "2027년 매력일자리(홈코디 주거상담가 인큐베이팅) 신규 참여자 모집공고",
+      "start": "",
+      "start_t": false,
+      "end": "",
+      "end_t": false,
+      "supply": "",
+      "supply_full": "",
+      "deposit": "",
+      "rent": "",
+      "types": [],
+      "missing": [],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 마감",
+          "공고문 확인"
+        ],
+        [
+          "발표·계약",
+          "공고문 확인"
+        ]
+      ],
+      "gate": [
+        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(pdf · PDF 글자 · 글자 2,663자)",
+        "자격 — 공고문에서 자격 문장을 찾지 못함(pdf · PDF 글자 · 글자 2,663자)"
+      ],
+      "check": "fail",
+      "flags": [],
+      "note": "모집공고",
+      "addr": "",
+      "station": "",
+      "apply_url": "",
+      "notice_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315476",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/sh-315476-70c96491-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2026-12-24T11:57",
       "seen": "2026-12-24"
     }
   }
