@@ -235,8 +235,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -268,8 +268,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 노원구",
       "deadline": "2027-01-06",
-      "days_left": 12,
-      "dday": "D-12",
+      "days_left": 11,
+      "dday": "D-11",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -313,8 +313,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 96,
-      "dday": "D-96",
+      "days_left": 95,
+      "dday": "D-95",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -350,7 +350,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -2437,59 +2437,11 @@
         "site": "",
         "pdf": null
       }
-    },
-    {
-      "key": "myhome:21665|new|2026-12-11",
-      "kind": "new",
-      "queued": "2026-12-11",
-      "n": {
-        "board_id": "myhome:21665",
-        "source": "myhome",
-        "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
-        "name": "하남풍산3단지 국민임대 예비입주자 모집",
-        "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
-        "kicker": "LH 국민임대",
-        "addr": "경기도 하남시",
-        "deadline": "2026-12-16",
-        "days_left": 5,
-        "dday": "D-5",
-        "urgent": false,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "국민임대",
-            "label": "하남풍산3",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 2568.8,
-                "rent": 21.98
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
-        "site": "",
-        "pdf": null
-      }
     }
   ],
   "sent_keys": {
-    "date": "2026-12-25",
-    "keys": [
-      "6947:preview",
-      "6948:preview",
-      "6949:preview",
-      "6950:preview",
-      "6951:preview",
-      "6952:preview",
-      "6953:preview",
-      "6954:preview",
-      "sh:315491"
-    ]
+    "date": "2026-12-26",
+    "keys": []
   },
   "page_items": {
     "myhome:21604": {
@@ -2730,7 +2682,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-20T06:45",
-      "seen": "2026-12-25",
+      "seen": "2026-12-26",
       "tried": "2026-12-20"
     },
     "myhome:21629": {
@@ -2800,7 +2752,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-20T06:45",
-      "seen": "2026-12-25",
+      "seen": "2026-12-26",
       "tried": "2026-12-20"
     },
     "6941": {
@@ -3065,7 +3017,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-23T08:35",
-      "seen": "2026-12-25",
+      "seen": "2026-12-26",
       "tried": "2026-12-23"
     },
     "sh:315316": {
@@ -3176,68 +3128,6 @@
       "updated": "2026-12-24T11:57",
       "seen": "2026-12-24"
     },
-    "6950": {
-      "key": "6950",
-      "slug": "soco-6950",
-      "src": "soco",
-      "src_label": "청년안심주택",
-      "name": "노량진역 더써밋타워",
-      "start": "2026-12-28T10:00",
-      "start_t": true,
-      "end": "2026-12-28T18:00",
-      "end_t": true,
-      "supply": "1세대",
-      "supply_full": "총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (특별공급 1세대)",
-      "deposit": "",
-      "rent": "",
-      "types": [],
-      "missing": [],
-      "elig": [],
-      "timeline": [
-        [
-          "신청 시작",
-          "12/28(월) 10:00"
-        ],
-        [
-          "신청 마감",
-          "12/28(월) 18:00"
-        ],
-        [
-          "모집공고",
-          "12/24(목)"
-        ],
-        [
-          "서류심사 대상자 발표",
-          "12/29(화) 14:00"
-        ],
-        [
-          "서류사본제출(이메일)",
-          "~ 12/31(목)"
-        ],
-        [
-          "계약체결 및 원본서류제출",
-          "1/4(월) ~ 1/8(금) 10:00 ~ 17:00"
-        ]
-      ],
-      "gate": [
-        "링크 — 봇 실행 서버(GitHub·해외)에서 접속 안 됨(SSLError) — 휴대폰에서는 열릴 수 있음",
-        "파일 — 공고문.pdf: 내려받기 실패(ConnectionError)",
-        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)",
-        "자격 — 공고문에서 자격 문장을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)"
-      ],
-      "check": "fail",
-      "flags": [],
-      "note": "추가모집",
-      "addr": "서울특별시 동작구 장승배기로 174",
-      "station": "9호선 노량진역 4번 출구",
-      "apply_url": "https://thesummittower.co.kr/",
-      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6950&menuNo=400008",
-      "file": null,
-      "light": false,
-      "updated": "2026-12-25T08:19",
-      "seen": "2026-12-25",
-      "tried": "2026-12-25"
-    },
     "6954": {
       "key": "6954",
       "slug": "soco-6954",
@@ -3297,8 +3187,8 @@
       "file": null,
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-25",
-      "tried": "2026-12-25"
+      "seen": "2026-12-26",
+      "tried": "2026-12-26"
     },
     "6953": {
       "key": "6953",
@@ -3394,7 +3284,7 @@
       },
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-25"
+      "seen": "2026-12-26"
     },
     "6952": {
       "key": "6952",
@@ -3494,7 +3384,7 @@
       },
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-25"
+      "seen": "2026-12-26"
     },
     "6951": {
       "key": "6951",
@@ -3551,8 +3441,8 @@
       "file": null,
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-25",
-      "tried": "2026-12-25"
+      "seen": "2026-12-26",
+      "tried": "2026-12-26"
     },
     "6949": {
       "key": "6949",
@@ -3665,7 +3555,7 @@
       },
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-25"
+      "seen": "2026-12-26"
     },
     "6947": {
       "key": "6947",
