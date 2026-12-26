@@ -3942,6 +3942,63 @@
       "light": false,
       "updated": "2026-12-25T08:19",
       "seen": "2026-12-25"
+    },
+    "6950": {
+      "key": "6950",
+      "slug": "soco-6950",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "노량진역 더써밋타워",
+      "start": "2026-12-28T10:00",
+      "start_t": true,
+      "end": "2026-12-28T18:00",
+      "end_t": true,
+      "supply": "1세대",
+      "supply_full": "총 299세대 중 금회 추가모집 공공지원민간임대 1세대 (특별공급 1세대)",
+      "deposit": "",
+      "rent": "",
+      "types": [],
+      "missing": [],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 시작",
+          "12/28(월) 10:00"
+        ],
+        [
+          "신청 마감",
+          "12/28(월) 18:00"
+        ],
+        [
+          "모집공고",
+          "12/24(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "12/29(화) 14:00"
+        ],
+        [
+          "서류사본제출(이메일)",
+          "~ 12/31(목)"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "1/4(월) ~ 1/8(금) 10:00 ~ 17:00"
+        ]
+      ],
+      "gate": [],
+      "check": "pending",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 동작구 장승배기로 174",
+      "station": "9호선 노량진역 4번 출구",
+      "apply_url": "https://thesummittower.co.kr/",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6950&menuNo=400008",
+      "file": null,
+      "light": true,
+      "updated": "2026-12-26T09:36",
+      "seen": "2026-12-26",
+      "tried": "2026-12-26"
     }
   }
 }
