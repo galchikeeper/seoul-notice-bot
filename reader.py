@@ -1037,6 +1037,34 @@ def area_rule_from_text(text: str) -> str:
 
 
 
+def lh_jeonse_rows_from_text(text: str) -> tuple[list[dict], str]:
+    """LH 기존주택 전세임대(마이홈 19834 다자녀 전세임대, 2026-12-28): 집이 정해지지 않고 입주자가 고른 전셋집을
+    LH 가 빌려 주는 방식이라 금액 표가 원래 없다. '전세금 지원한도액' 표의 수도권(서울) 값 + 기본임대조건
+    ('임대보증금 : … 전세보증금의 2%', '월 임대료 … 연 1.2~2.2% 이자') + '국민주택 규모(전용면적 85㎡) 이하'를 한 행으로.
+    돌려주는 값: (행, 면적 기준 한 줄). 전세임대 공고가 아니거나 한도·보증금 비율을 못 찾으면 ([], '')."""
+    t = text or ""
+    head = re.search(r"전세금\s*지원\s*한도액", t)
+    if not head:
+        return [], ""
+    lim = re.compile(r"기본\s+(\d억[\d천백십]*(?:만)?원?)").search(t, head.start())   # 한도 표 '기본 1억5천5백만원 …' 첫 값 = 수도권
+    dep = re.search(r"임대보증금\s*[:：][^\n]*?전세보증금의\s*(\d{1,2}(?:\.\d)?)\s*%", t)
+    if not (lim and dep and re.search(r"수도권", t[head.start():lim.start()])):
+        return [], ""
+    rate = re.search(r"연\s*(\d(?:\.\d)?\s*[~～∼]\s*\d(?:\.\d)?)\s*%\s*이자", t)
+    am = re.search(r"전용면적\s*(\d{2,3})\s*㎡\s*\)?\s*이하", t)
+    area = f"{am.group(1)}㎡ 이하" if am else ""
+    rule = ""
+    if am:
+        rule = f"가구원수 무관 {area}"
+        if re.search(r"전용면적\s*" + am.group(1) + r"\s*㎡\s*초과\s*주택\s*지원\s*가능", t):
+            rule += f" · 미성년 자녀 3명 이상 또는 5인 이상 가구는 {am.group(1)}㎡ 초과 가능"
+            area += "(예외)"
+    row = {"kind": "", "label": f"수도권 지원한도 {lim.group(1)}", "area": area,
+           "prices": [{"ratio": "지원", "deposit": f"전세금의 {dep.group(1)}%",
+                       "rent": f"지원금 이자 연 {re.sub(r'\s|[～∼]', lambda x: '~' if x.group().strip() else '', rate.group(1))}%" if rate else "주택별 상이"}]}
+    return [row], rule
+
+
 TABLE_PAGE = re.compile(r"모집\s*세대|공급\s*세대|공급\s*내역|임대\s*조건|모집\s*호")
 
 
@@ -1157,6 +1185,15 @@ def fill(n: dict, res: dict) -> dict:
                 m["types_complete"] = True
                 m["area_rule"] = rule
                 how.append("임대조건: 공고문 시세 비율 기준(집별 금액·면적은 첨부 주택내역)")
+            elif all(p.get("deposit") is None and p.get("rent") is None for t in ts for p in t.get("prices") or []):
+                rows, rule = lh_jeonse_rows_from_text(res["text"])
+                if rows:                            # LH 전세임대: 집이 정해지지 않아 금액 표 없음 → 지원 기준 한 행
+                    kind = next((t.get("kind") for t in ts if t.get("kind")), "")
+                    m["types"] = [{**r, "kind": kind} for r in rows]
+                    m["types_complete"] = True
+                    if rule:
+                        m["area_rule"] = rule
+                    how.append("임대조건: 전세임대 지원 기준(집이 정해지지 않아 금액 표 없음)")
     if not m.get("elig"):
         try:
             m["elig"] = ELIG.summarize(res["text"]) if res["text"] else []

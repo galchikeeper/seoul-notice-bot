@@ -2049,6 +2049,45 @@
         "text_method": "PDF 글자",
         "gate_ok": true
       }
+    },
+    {
+      "id": "myhome-19834-multichild-jeonse",
+      "source": "myhome",
+      "why": "깨졌던 공고(2026-12-28, failures_local.jsonl myhome:19834): LH 2026 다자녀 전세임대 수시모집 — 입주자가 고른 전셋집을 LH가 빌려 주는 방식이라 금액 표가 원래 없고 API 행은 보증금·월세·면적이 비어 '임대조건·면적' 관문 실패. 값은 공고문 5~6쪽과 대조: 전세금 지원한도액 표 '기본 수도권(서울, 경기, 인천) 1억5천5백만원', 기본임대조건 '임대보증금 : 지원한도액 범위 내 전세보증금의 2%', '월 임대료: … 연 1.2~2.2% 이자', 지원가능 주택 '국민주택 규모(전용면적 85㎡) 이하', '미성년 자녀 세 명 이상 또는 가구원수 5인 이상인 경우 전용면적 85㎡ 초과 주택 지원 가능'",
+      "title": "2026 다자녀 전세임대 입주자 수시모집 공고",
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19834",
+      "files": [
+        "myhome-19834-multichild-jeonse.pdf"
+      ],
+      "n_extra": {
+        "deadline": "2026-12-31",
+        "types": [
+          {
+            "kind": "전세임대",
+            "label": "아파트",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "rows": [
+          [
+            "수도권 지원한도 1억5천5백만원",
+            "85㎡ 이하(예외)",
+            "전세금의 2%",
+            "지원금 이자 연 1.2~2.2%"
+          ]
+        ],
+        "deadline": "2026-12-31",
+        "gate_ok": true
+      }
     }
   ],
   "live": [
