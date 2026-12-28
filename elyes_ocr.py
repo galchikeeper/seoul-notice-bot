@@ -380,9 +380,10 @@ def parse_when(s: str) -> tuple[dt.datetime | None, dt.datetime | None]:
     return start, end
 
 
-def read_images(images: list[bytes]) -> dict:
+def read_images(images: list[bytes], rent_fields=None) -> dict:
     """공고문 이미지들 → {'rows': [...], 'apply': (시작, 끝), 'winner': 시각, 'contract': (시작, 끝), 'errors': [...]}.
-    rows 의 보증금·월세는 원 단위 정수. 읽지 못한 값은 빈 값."""
+    rows 의 보증금·월세는 원 단위 정수. 읽지 못한 값은 빈 값.
+    rent_fields: 머리 칸 패턴(기본 RENT_FIELDS). PDF 속 그림 표(reader.image_rent_rows_from_pdf)는 '주택유형'도 타입으로 본다."""
     out = {"rows": [], "apply": (None, None), "winner": None, "contract": (None, None),
            "raw_apply": "", "errors": []}
     if not available():
@@ -398,7 +399,7 @@ def read_images(images: list[bytes]) -> dict:
         g = np.asarray(im)
         for t in find_tables(g):
             head = [read_cell(im, c) for c in t[0]]
-            rc = _map_head(head, RENT_FIELDS)
+            rc = _map_head(head, rent_fields or RENT_FIELDS)
             if not out["rows"] and "deposit" in rc and "rent" in rc:
                 body = []
                 for row in t[1:]:

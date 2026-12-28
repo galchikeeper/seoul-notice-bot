@@ -148,3 +148,12 @@ def test_row_range_bullet_needs_notice_prefix():
     t = "• 청약접수 : 2026. 12. 1.(월) 10:00 ~ 12. 3.(수) 17:00\n• 서류접수 : 2027. 1. 5.(화) ~ 2027. 1. 7.(목)"
     assert R.deadline_from_text(t) == "12/3(수)"
     assert R.deadline_from_text("      • 모집공고 및 서류접수 : 2026. 12. 15.(화) ~ 2027. 1. 3.(일)") == "1/3(일)"
+
+
+def test_image_rent_rows_broken_pdf_does_not_raise():
+    """그림 표 OCR 단계는 깨진 PDF 에서도 예외 없이 [] — fill() 의 마감·자격 채우기가 끊기지 않는다(검수 1/2)."""
+    assert R.image_rent_rows_from_pdf(b"%PDF-1.4 broken") == []
+    res = {"page_problem": "", "files": [{"name": "a.pdf", "kind": "pdf", "data": b"%PDF-1.4 broken", "how": "", "chars": 0}],
+           "text": "접수기간 : 2026. 12. 1.(화) ~ 12. 3.(목)"}
+    m = R.fill({"source": "sh", "title": "t", "types": [], "deadline": ""}, res)
+    assert m["types"] == [] or m["types"] is None or not m["types"]

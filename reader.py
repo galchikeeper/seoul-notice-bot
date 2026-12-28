@@ -1036,6 +1036,46 @@ def area_rule_from_text(text: str) -> str:
     return " · ".join(f"{a} {b}" for a, b in area_rules_from_text(text))
 
 
+
+TABLE_PAGE = re.compile(r"모집\s*세대|공급\s*세대|공급\s*내역|임대\s*조건|모집\s*호")
+
+
+def image_rent_rows_from_pdf(data: bytes, pages: int = 20, max_pages: int = 3) -> list[dict]:
+    """임대표가 글자가 아니라 그림으로 박힌 PDF(SH 315392 창동 — 글자는 3,844자라 쪽 OCR 도 안 탐, 2026-12-28).
+    표 제목(모집세대·공급세대·임대조건 등)이 있고 쪽 폭 60% 넘는 그림이 있는 쪽만(최대 3쪽) 그림으로 바꿔
+    엘리스와 같은 표 칸 OCR 로 읽는다. 금액이 하나라도 말이 안 되면(plausible) 버린다 — 지어내지 않는다."""
+    import elyes_ocr as OCR
+    if not OCR.available():
+        return []
+    from pdfparse import open_pdf
+    import pypdfium2 as pdfium
+    fields = [("type", r"주택유형|타입|^타|입$")] + [f for f in OCR.RENT_FIELDS if f[0] != "type"]
+    doc = None
+    try:                                        # 깨진·암호 PDF 등 어떤 오류든 이 단계만 건너뛴다(마감·자격 채우기는 계속)
+        cand = []
+        with open_pdf(data) as pdf:
+            for i, p in enumerate(pdf.pages[:pages]):
+                if TABLE_PAGE.search(p.extract_text() or "") and any(im["width"] >= 0.6 * p.width for im in p.images):
+                    cand.append(i)
+        if not cand:
+            return []
+        doc = pdfium.PdfDocument(data)
+        for i in cand[:max_pages]:
+            buf = io.BytesIO()
+            doc[i].render(scale=2).to_pil().save(buf, "PNG")
+            rows = OCR.read_images([buf.getvalue()], rent_fields=fields)["rows"]
+            if rows and all(OCR.plausible(x) for x in rows):
+                return [{"kind": x.get("kind") or "", "label": x.get("type") or "", "area": x.get("area") or "",
+                         "prices": [{"ratio": "-", "deposit": round(x["deposit"] / 10_000, 2),
+                                     "rent": round(x["rent"] / 10_000, 2)}]} for x in rows]
+    except Exception:
+        return []
+    finally:
+        if doc is not None:
+            doc.close()
+    return []
+
+
 def fill(n: dict, res: dict) -> dict:
     """읽은 결과로 빈 칸만 채운 사본. 이미 값이 있는 칸(출처가 준 값)은 건드리지 않는다."""
     import eligibility as ELIG
@@ -1086,6 +1126,14 @@ def fill(n: dict, res: dict) -> dict:
                 if rule:
                     m["area_rule"] = rule
                 how.append("임대조건: 보증금 지원 기준(실주택 없음)")
+        if not m.get("types"):                      # 마지막 수단: PDF 속 그림 표(창동 315392)
+            for f in res["files"]:
+                if f.get("kind") == "pdf" and f.get("data"):
+                    rows = image_rent_rows_from_pdf(f["data"])
+                    if rows:
+                        m["types"], m["types_complete"] = rows, True
+                        how.append("임대조건: PDF 속 그림 표 OCR")
+                        break
     if m.get("source") == "myhome" and not any((t.get("area") or "") for t in m.get("types") or []):
         rules = area_rules_from_text(res["text"])
         if rules:
