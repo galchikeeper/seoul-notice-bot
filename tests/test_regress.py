@@ -157,3 +157,13 @@ def test_image_rent_rows_broken_pdf_does_not_raise():
            "text": "접수기간 : 2026. 12. 1.(화) ~ 12. 3.(목)"}
     m = R.fill({"source": "sh", "title": "t", "types": [], "deadline": ""}, res)
     assert m["types"] == [] or m["types"] is None or not m["types"]
+
+
+def test_deadline_from_borderless_columns():
+    """선 없는 가로 일정 표(SH 청년 매입임대 315686, 2026-12-29 failures.jsonl): '인터넷 / 신청접수' 머리 아래에
+    '27.1.18.(월) / ~ / 1.20.(수)' 가 세 줄로 쌓임 → 원문 대조 마감 1/20(수). 글자 줄 읽기로는 못 고른다."""
+    data = (FIX / "sh-315686-notice.pdf").read_bytes()
+    kind, text, _ = R.extract("sh-315686-notice.pdf", data)
+    assert R.deadline_from_text(text) == ""
+    assert R.deadline_from_pdf_columns(data) == "1/20(수)"
+    assert R.deadline_from_pdf_columns((FIX / "hillstate-32.pdf").read_bytes()) == ""   # 발표 열과 섞인 표는 그대로 '마감' 실패

@@ -542,6 +542,8 @@ def _deadline_from_detail(lines: list[str]) -> str:
                 break
             if re.search(r"결과|게시|발표|가능\s*여부", ln2):
                 continue
+            if re.search(r"입주\s*(?:예정|기간|지정)|계약\s*체결", ln2):
+                continue                            # 청년안심주택 315688: 세부일정 표 바로 아래 '■ 입주예정 : 2027.07.01 ~ 07.30' 은 접수가 아님
             ds += [_date_of(m) for m in YMD.finditer(ln2) if _ok(m)]
         if ds:
             return _fmt(max(ds))
@@ -671,6 +673,43 @@ def deadline_from_pdf_tables(data: bytes, pages: int = 20) -> str:
     except Exception:
         return ""
     return ""
+
+
+COL_HEAD = re.compile(r"(?:인터넷)?(?:신청|청약)접수")
+COL_DATE = re.compile(r"(?:(?:20)?(\d{2})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:[（(]\s*([월화수목금토일])\s*[)）])?")
+
+
+def deadline_from_pdf_columns(data: bytes, pages: int = 20) -> str:
+    """선 없는 가로 일정 표(SH 청년 매입임대 315686): 머리 칸 '인터넷 / 신청접수' 바로 아래에 같은 가로 위치로
+    '27.1.18.(월) / ~ / 1.20.(수)' 가 세 줄로 쌓여 있어 글자 줄로는 칸이 섞이고 PDF 표로도 칸이 안 잡힌다.
+    낱말 위치로 머리 낱말과 가로로 겹치는 바로 아래(90pt 안) 낱말만 모아 'A ~ B' 일 때 B 를 마감으로 쓴다.
+    A 에는 연도가 있어야 한다(날짜 칸이 아닌 글을 잘못 읽지 않게). 접수 칸이 여럿(특별·일반 등)이고 마감이 서로 다르면
+    어느 것이 마감인지 알 수 없어 ''(관문이 '마감' 실패로 표시, 검수 1/2). 못 찾으면 ''."""
+    from pdfparse import open_pdf
+    found = set()
+    try:
+        with open_pdf(data) as pdf:
+            for page in pdf.pages[:pages]:
+                if not COL_HEAD.search(_sp((page.extract_text() or "").replace("\x00", " "))):
+                    continue
+                words = page.extract_words()
+                for h in words:
+                    if not COL_HEAD.fullmatch(_sp(h["text"].replace("\x00", " "))):
+                        continue
+                    x0, x1 = h["x0"] - 8, h["x1"] + 8
+                    below = sorted((w for w in words if h["bottom"] < w["top"] < h["bottom"] + 90
+                                    and x0 <= (w["x0"] + w["x1"]) / 2 <= x1), key=lambda w: w["top"])
+                    joined = " ".join(w["text"].replace("\x00", " ") for w in below)
+                    if joined.count("~") != 1 or re.search(r"[가-힣]{2,}", re.sub(r"[（(][월화수목금토일][)）]", "", joined)):
+                        continue                    # 날짜·물결표만 있는 칸만(다른 글이 섞이면 칸을 잘못 잡은 것)
+                    a, b = joined.split("~")
+                    ma, mb = COL_DATE.search(a), COL_DATE.search(b)
+                    if not (ma and ma.group(1) and mb and _ok(ma) and _ok(mb)):
+                        continue
+                    found.add(f"{int(mb.group(2))}/{int(mb.group(3))}" + (f"({mb.group(4)})" if mb.group(4) else ""))
+    except Exception:
+        return ""
+    return found.pop() if len(found) == 1 else ""
 
 
 def _ok(m) -> bool:
@@ -918,6 +957,106 @@ def happy_rows_from_pdf(data: bytes, pages: int = 40) -> list[dict]:
     return out
 
 
+SAFE_RATIO = re.compile(r"(?:^|\n)\s*([A-D])\s+시중\s*시세\s*(\d{2})\s*%")
+
+
+def safe_rows_from_pdf(data: bytes, pages: int = 40) -> list[dict]:
+    """SH 청년안심주택(공공임대) 공급표(2026년 3차 315688): '단지명(+주소) | 공급유형 | 평면유형(㎡) | 신청자격 | 공급호수 |
+    임대료구분(A·B·C·D) | 임대보증금(천원) 계·계약금(20%)·잔금(80%) | 월임대료(원)'. 단지명 칸(여러 행 합침)과 월임대료 칸은
+    표 칸 선이 없어 pdfplumber 표에 글자가 안 들어온다 → 그 두 칸만 낱말 위치로 읽는다(행의 세로 범위 안 낱말 = 그 행 값,
+    단지 경계 = 단지명 칸을 가로지르는 가로선). 유형·면적·자격은 위 행 값을 이어 쓴다. 계 = 계약금 + 잔금 일 때만 한 가격.
+    임대료구분은 공고문 앞 'A 시중시세 30%' 줄로 비율을 붙인다. 돌려주는 값 (행, 전부 읽었나). 없으면 ([], False)."""
+    from pdfparse import open_pdf, _clean
+    out, complete = [], True
+    typ = area = who = prev_name = ""                # 쪽이 바뀌어도 이어 쓴다(한 단지·유형이 두 쪽에 걸칠 수 있음, 검수 1/2)
+    last = None
+    try:
+        with open_pdf(data) as pdf:
+            ratio = {}
+            for page in pdf.pages[:pages]:
+                raw = page.extract_text() or ""
+                ratio.update({k: v + "%" for k, v in SAFE_RATIO.findall(raw)})
+                txt = _sp(raw)
+                if not ("임대보증금(천원)" in txt and "평면" in txt and "월임대료" in txt):
+                    continue
+                words = page.extract_words()
+                for tb in page.find_tables():
+                    t = tb.extract()
+                    if len(t) < 4 or len(t[0]) < 10:
+                        continue
+                    head = [_sp(" ".join(_clean(r[k]) for r in t[:3] if k < len(r))) for k in range(len(t[0]))]
+                    c_name, c_type, c_area = _hcol(head, r"단지명"), _hcol(head, r"공급유형"), _hcol(head, r"평면유형")
+                    c_who, c_cls, c_dep = _hcol(head, r"신청자격"), _hcol(head, r"임대료구분"), _hcol(head, r"임대보증금\(천원\)")
+                    c_rent = _hcol(head, r"월임대료\(원\)")
+                    if None in (c_name, c_type, c_area, c_who, c_cls, c_dep, c_rent):
+                        continue
+                    if not (re.search(r"계약금", head[c_dep + 1]) and re.search(r"잔금", head[c_dep + 2])):
+                        continue
+                    xs = sorted({round(c[0], 1) for c in tb.cells} | {round(tb.bbox[2], 1)})
+                    if len(xs) != len(t[0]) + 1:
+                        continue                    # 칸 경계를 못 맞추면 낱말 위치로 읽을 수 없다
+                    nx0, nx1, rx0, rx1 = xs[c_name], xs[c_name + 1], xs[c_rent], xs[c_rent + 1]
+                    cuts = sorted({round(e["top"], 1) for e in page.horizontal_edges
+                                   if e["x0"] <= nx0 + 3 and e["x1"] >= nx1 - 3 and tb.bbox[1] - 1 <= e["top"] <= tb.bbox[3] + 1})
+                    seg = lambda y: sum(1 for c in cuts if c <= y)
+                    names = {}
+                    for w in words:
+                        cx, cy = (w["x0"] + w["x1"]) / 2, (w["top"] + w["bottom"]) / 2
+                        if nx0 <= cx <= nx1 and tb.bbox[1] < cy < tb.bbox[3]:
+                            names.setdefault(seg(cy), []).append(w)
+                    for ri, row in enumerate(tb.rows):
+                        if ri < 3 or ri >= len(t):
+                            continue
+                        r = t[ri]
+                        cell = lambda k: _clean(r[k]) if k < len(r) and r[k] is not None else ""
+                        dc = row.cells[c_dep] if c_dep < len(row.cells) else None
+                        if not dc:
+                            continue
+                        top, bot = dc[1], dc[3]             # 행 범위는 보증금 칸으로(합쳐진 유형 칸이 행 범위를 넓힌다)
+                        if cell(c_type):
+                            typ, area, who = cell(c_type), cell(c_area), _sp(cell(c_who))
+                        try:
+                            tot, down, rest = (int(_sp(cell(k)).replace(",", "")) for k in (c_dep, c_dep + 1, c_dep + 2))
+                            rw = [w["text"] for w in words if rx0 <= (w["x0"] + w["x1"]) / 2 <= rx1
+                                  and top <= (w["top"] + w["bottom"]) / 2 <= bot]
+                            rent = int(_sp("".join(rw)).replace(",", ""))
+                        except ValueError:
+                            continue
+                        # 계약금·잔금은 천원 아래를 버려 계와 1 차이 날 수 있다(서교동 효성해링턴 85,364 = 17,072 + 68,291 + 1).
+                        # 잔금 칸 오기(휘경제이스카이시티 B 60,200 = 12,040 + 48,168?)는 계약금이 계의 20% 이면 계를 믿는다
+                        if (abs(tot - down - rest) > 1 and abs(tot * 0.2 - down) > 1) or not (1_000 <= tot <= 1_500_000 and 10_000 <= rent <= 3_000_000):
+                            continue
+                        # 평면유형 칸: '36.49A' → 36.49, '16.25A\n16.25B'(같은 면적 두 평면) → 16.25.
+                        # 면적이 아닌 평면 이름('33B'·'18AA'·'14A-1')은 지어내지 않고 비운다(카드에 면적 확인 필요)
+                        vals = {float(x) for x in re.findall(r"(?<![\d.])(\d{1,3}\.\d{1,4})", area or "")}
+                        ar = f"{vals.pop():.2f}" if len(vals) == 1 else ""
+                        ws = sorted(names.get(seg((top + bot) / 2), []), key=lambda w: (round(w["top"]), w["x0"]))
+                        lines = {}
+                        for w in ws:
+                            lines.setdefault(round(w["top"]), []).append(w["text"])
+                        nm = " ".join(" ".join(v) for v in lines.values() if not re.match(r"\(?[가-힣]+구\s", " ".join(v)))
+                        nm = re.sub(r"\s*\([^)]*구\s[^)]*\)?", "", nm).strip()     # 재공급 표는 주소가 이름 옆 괄호
+                        if not nm and lines:                # 이름 자체가 주소인 단지('동대문구 장안동 418-1')
+                            nm = re.sub(r"\s*\(.*", "", " ".join(next(iter(lines.values())))).strip()
+                        if not lines:                       # 쪽이 바뀌어 단지명이 앞 쪽에만 있음
+                            nm = prev_name
+                        if not nm or not typ:
+                            complete = False                # 이어 쓸 값이 없는 행 — 지어내지 않고 '일부 못 읽음'으로
+                            continue
+                        prev_name = nm
+                        cls = cell(c_cls)
+                        price = {"ratio": ratio.get(cls, cls or "-"), "deposit": round(tot / 10, 2), "rent": round(rent / 10_000, 2)}
+                        label = f"{nm[:20]} {typ}".strip()
+                        if last and last["label"] == label and last["area"] == ar and last["kind"] == who:
+                            last["prices"].append(price)
+                        else:
+                            last = {"kind": who, "label": label, "area": ar, "prices": [price]}
+                            out.append(last)
+    except Exception:
+        return [], False
+    return out, complete
+
+
 def _man(v: float) -> str:
     return f"{int(v):,}" if float(v).is_integer() else f"{v:,.1f}"
 
@@ -1142,6 +1281,14 @@ def fill(n: dict, res: dict) -> dict:
                         m["types"], m["types_complete"] = rows, True
                         how.append("임대조건: PDF 공급표(천원)")
                         break
+        if not m.get("types") and re.search(r"임대료\s*구분", res["text"] or ""):
+            for f in res["files"]:                  # SH 청년안심주택(공공임대) 공급표(단지명·월임대료 칸에 선 없음) — 낱말 위치로 읽는다
+                if f.get("kind") == "pdf" and f.get("data"):
+                    rows, whole = safe_rows_from_pdf(f["data"])
+                    if rows:
+                        m["types"], m["types_complete"] = rows, whole
+                        how.append("임대조건: PDF 공급표(청년안심주택)")
+                        break
         if not m.get("types"):
             rows = rent_rule_rows_from_text(res["text"])
             if rows:
@@ -1204,7 +1351,7 @@ def fill(n: dict, res: dict) -> dict:
         if not d:                                   # 글자 줄로 못 고르면 PDF 표의 '신청기간' 칸(세로로 쪼개진 일정 표)
             for f in res["files"]:
                 if f.get("kind") == "pdf" and f.get("data"):
-                    d = deadline_from_pdf_tables(f["data"])
+                    d = deadline_from_pdf_tables(f["data"]) or deadline_from_pdf_columns(f["data"])
                     if d:
                         break
         if d:
