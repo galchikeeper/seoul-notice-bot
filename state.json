@@ -584,6 +584,7 @@
     "19833",
     "19832",
     "19631",
+    "21709",
     "21700",
     "21681",
     "21629",
@@ -709,6 +710,7 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "군포시영구임대주택예비입주자모집공고20261228",
     "서울공릉서울양원S1BL행복주택예비입주자모집공고",
     "2026하남시장기전세예비입주자모집공고",
     "하남풍산3단지국민임대예비입주자모집",
@@ -725,6 +727,56 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21709|new|2026-12-29",
+      "kind": "new",
+      "queued": "2026-12-29",
+      "n": {
+        "board_id": "myhome:21709",
+        "source": "myhome",
+        "title": "마이홈 — 군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+        "name": "군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+        "raw_title": "군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+        "kicker": "LH 영구임대",
+        "addr": "경기도 군포시",
+        "deadline": "2027-01-29",
+        "days_left": 31,
+        "dday": "D-31",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "영구임대",
+            "label": "산본매화1",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 280.1,
+                "rent": 5.58
+              }
+            ]
+          },
+          {
+            "kind": "영구임대",
+            "label": "산본가야2",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 280.8,
+                "rent": 5.58
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21709&houseSn=2",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21709&houseSn=2",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:19834|urgent|2026-12-29",
       "kind": "urgent",
@@ -1968,6 +2020,7 @@
       "6953",
       "6954",
       "myhome:19834",
+      "myhome:21709",
       "sh:315678",
       "sh:315686",
       "sh:315688"
@@ -3805,6 +3858,76 @@
       "light": false,
       "updated": "2026-12-29T11:09",
       "seen": "2026-12-29"
+    },
+    "myhome:21709": {
+      "key": "myhome:21709",
+      "slug": "myhome-21709",
+      "src": "myhome",
+      "src_label": "마이홈·LH",
+      "name": "군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+      "start": "",
+      "start_t": false,
+      "end": "2027-01-29T00:00",
+      "end_t": false,
+      "supply": "",
+      "supply_full": "",
+      "deposit": "280.1~280.8",
+      "rent": "5.6",
+      "types": [
+        {
+          "type": "산본매화1",
+          "area": "공고문 확인",
+          "kind": "영구임대",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "280.1",
+              "5.58"
+            ]
+          ]
+        },
+        {
+          "type": "산본가야2",
+          "area": "공고문 확인",
+          "kind": "영구임대",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "280.8",
+              "5.58"
+            ]
+          ]
+        }
+      ],
+      "missing": [
+        "전용면적"
+      ],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 마감",
+          "1/29(금)"
+        ],
+        [
+          "발표·계약",
+          "공고문 확인"
+        ]
+      ],
+      "gate": [],
+      "check": "mac",
+      "flags": [],
+      "note": "예비임차인",
+      "addr": "경기도 군포시",
+      "station": "",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21709&houseSn=2",
+      "notice_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21709&houseSn=2",
+      "file": null,
+      "light": true,
+      "updated": "2026-12-29T13:26",
+      "seen": "2026-12-29",
+      "tried": "2026-12-29"
     }
   }
 }
