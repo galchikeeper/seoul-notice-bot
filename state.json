@@ -123,6 +123,105 @@
       "pdf": null
     },
     {
+      "board_id": "myhome:21715",
+      "source": "myhome",
+      "title": "마이홈 — [서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+      "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+      "raw_title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+      "kicker": "LH 매입임대",
+      "addr": "서울특별시 은평구",
+      "deadline": "2027-01-13",
+      "days_left": 13,
+      "dday": "D-13",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "매입임대",
+          "label": "다가구주택",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": null,
+              "rent": null
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+      "site": "",
+      "pdf": null
+    },
+    {
+      "board_id": "myhome:21714",
+      "source": "myhome",
+      "title": "마이홈 — [서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+      "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+      "raw_title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+      "kicker": "LH 매입임대",
+      "addr": "서울특별시 강서구",
+      "deadline": "2027-01-13",
+      "days_left": 13,
+      "dday": "D-13",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "매입임대",
+          "label": "다가구주택",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": null,
+              "rent": null
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+      "site": "",
+      "pdf": null
+    },
+    {
+      "board_id": "myhome:21722",
+      "source": "myhome",
+      "title": "마이홈 — 의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+      "name": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+      "raw_title": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+      "kicker": "LH 통합공공임대",
+      "addr": "경기도 의왕시",
+      "deadline": "2027-01-13",
+      "days_left": 13,
+      "dday": "D-13",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "통합공공임대",
+          "label": "의왕초평 A-4블록",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": 1908.7,
+              "rent": 14.47
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722&houseSn=1",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722&houseSn=1",
+      "site": "",
+      "pdf": null
+    },
+    {
       "board_id": "myhome:21709",
       "source": "myhome",
       "title": "마이홈 — 군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
@@ -227,6 +326,7 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "315668",
     "315839",
     "315648",
     "315472",
