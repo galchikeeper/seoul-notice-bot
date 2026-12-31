@@ -1,5 +1,5 @@
 {
-  "soco_last_board_id": 6954,
+  "soco_last_board_id": 6963,
   "hillstate_count": 28,
   "spacereits": {
     "seongdong": "26.10.12|성동스페이스 7차 예비자 추첨 결과",
@@ -41,41 +41,229 @@
       "dday": "D-14",
       "urgent": false,
       "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 615,
+      "board_id": 6963,
+      "title": "[민간임대] 청량리역 퀸즈W 청량리역 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "(주)우리대성문위탁관리부동산투자회사",
+      "file_id": "bf3772249a334915b39d76aa0ee5c6ed",
+      "body": "청량리역 퀸즈W 청량리역 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 퀸즈W 청량리역\n■주택위치 : 서울특별시 동대문구 전농동 127-359 (1호선, 경의중앙선 청량리역 3번 출구)\n■공급호수 : 총 206세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■사업주체 : (주)우리대성문위탁관리부동산투자회사\n■시공사 : (주)대성문\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 04. (월) 00:00 ~ 01. 05. (화) 23:00\n■서류심사 대상자 발표 :\n‘27. 01. 06. (수) 17:00\n■당첨자서류사본 제출 (이메일) : 추후 개별 연락\n■계약체결 및 원본서류제출 :\n추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/5If8a9Q2\n■ 문의전화 : 02-6213-5150\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6963&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=bf3772249a334915b39d76aa0ee5c6ed&fileSn=1",
+      "addr": "서울특별시 동대문구 전농동 127-359",
+      "station": "1호선, 경의중앙선 청량리역 3번 출구",
+      "supply": "총 206세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "apply_raw": "‘27. 01. 04. (월) 00:00 ~ 01. 05. (화) 23:00",
+      "deadline": "1/5(화) 23:00",
+      "apply_start": "1/4(월) 00:00",
+      "site": "https://naver.me/5If8a9Q2",
+      "apply_url": "https://naver.me/5If8a9Q2",
+      "tel": "02-6213-5150",
+      "days_left": 4,
+      "dday": "D-4",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 614,
+      "board_id": 6962,
+      "title": "[민간임대] 연신내역 루체스테이션 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "(주)위드웰에셋",
+      "file_id": "690e070049944aee8a023033c07b2d29",
+      "body": "연신내\n역 루체스테이션\n청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 연신내역 루체스테이션\n■주택위치 : 서울특별시 은평구 통일로 838-21 (3,6호선 연신내역 3번 출구)\n■공급호수 : 총 264세대 중 금회 추가공급 공공지원민간임대 1세대 (일반공급 1세대)\n■사업주체 : 주식회사 위드웰에셋\n■시공사 : 새천년종합건설 주식회사\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 04. (월) 10:00 ~ 01. 05. (화) 23:00\n■서류심사 대상자 발표 :\n‘27. 01. 07. (목)\n17:00\n■서류사본제출(이메일) :\n‘27. 01. 11. (월) ~ 01. 13. (수)\n■계약체결 및 원본서류제출 :\n‘27. 01. 18. (월) ~ 01. 20. (수) 10:00 ~ 17:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/xaTtpugD\n■ 문의전화 : 02-356-7106\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6962&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=690e070049944aee8a023033c07b2d29&fileSn=1",
+      "addr": "서울특별시 은평구 통일로 838-21",
+      "station": "3,6호선 연신내역 3번 출구",
+      "supply": "총 264세대 중 금회 추가공급 공공지원민간임대 1세대 (일반공급 1세대)",
+      "apply_raw": "‘27. 01. 04. (월) 10:00 ~ 01. 05. (화) 23:00",
+      "deadline": "1/5(화) 23:00",
+      "apply_start": "1/4(월) 10:00",
+      "site": "https://naver.me/xaTtpugD",
+      "apply_url": "https://naver.me/xaTtpugD",
+      "tel": "02-356-7106",
+      "days_left": 4,
+      "dday": "D-4",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 613,
+      "board_id": 6961,
+      "title": "[민간임대] 동묘앞역 동대문 영하우스 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "(주)포시즈",
+      "file_id": "9d4ea48cd80d473683902be30fbc7832",
+      "body": "동묘앞\n역 동대문 영하우스 청년안심주택\n공공지원민간임대\n입주자 추가모집공고를 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 숭인동 동대문 영하우스\n■주택위치 : 서울특별시 종로구 난계로 29길 55 (1,6호선 동묘앞역 2,3번 출구)\n■공급호수 : 총 238세대 중 금회 추가공급 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)\n■사업주체 : (주)포씨즈\n■시공사 : (주)포씨즈\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 :\n‘27. 01. 04. (월) 08:00 ~ 01. 05. (화) 23:00\n■서류심사 대상자 발표 : ‘27. 01. 06. (수) 17:00\n■서류사본제출 : ‘27. 01. 07. (목) ~ 01. 11. (월)\n■계약체결 및 원본서류제출 : ‘27. 01. 12. (화) ~ 01. 15. (금) 10:00 ~ 17:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/Ghw6XAZW\n■ 문의전화 : 02-2231-8800\n■ 운영시간 : 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6961&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9d4ea48cd80d473683902be30fbc7832&fileSn=1",
+      "addr": "서울특별시 종로구 난계로 29길 55",
+      "station": "1,6호선 동묘앞역 2,3번 출구",
+      "supply": "총 238세대 중 금회 추가공급 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)",
+      "apply_raw": "‘27. 01. 04. (월) 08:00 ~ 01. 05. (화) 23:00",
+      "deadline": "1/5(화) 23:00",
+      "apply_start": "1/4(월) 08:00",
+      "site": "https://naver.me/Ghw6XAZW",
+      "apply_url": "https://naver.me/Ghw6XAZW",
+      "tel": "02-2231-8800",
+      "days_left": 4,
+      "dday": "D-4",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 612,
+      "board_id": 6960,
+      "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "㈜하월곡동대한제43호위탁관리부동산투자회사",
+      "file_id": "bfa619253a5142fc924f05d7219adee2",
+      "body": "미아사거리역 미아 헤리츠타워 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 미아 헤리츠타워\n■주택위치 : 서울특별시 성북구 월계로 38 (4호선 미아사거리역 2번 출구)\n■공급호수 : 총 254세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■사업주체 : (주)하월곡동대한제43호위탁관리부동산투자회사\n■시공사 : 디앤시건설(주)\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 04. (월) 09:00 ~ 01. 06. (수) 16:00\n■서류심사 대상자 발표 :\n‘27. 01. 07. (목) 17:00\n■당첨자 서류 제출(이메일) : 추후 개별 연락\n■세대 확인 및 계약체결 : 추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/551MTZ6O\n■ 문의전화 :\n02-909-4601\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6960&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=bfa619253a5142fc924f05d7219adee2&fileSn=1",
+      "addr": "서울특별시 성북구 월계로 38",
+      "station": "4호선 미아사거리역 2번 출구",
+      "supply": "총 254세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "apply_raw": "‘27. 01. 04. (월) 09:00 ~ 01. 06. (수) 16:00",
+      "deadline": "1/6(수) 16:00",
+      "apply_start": "1/4(월) 09:00",
+      "site": "https://naver.me/551MTZ6O",
+      "apply_url": "https://naver.me/551MTZ6O",
+      "tel": "02-909-4601",
+      "days_left": 5,
+      "dday": "D-5",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 611,
+      "board_id": 6959,
+      "title": "[민간임대] 서초역 서초꽃마을 주얼리 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "서초꽃마을 주얼리 황인 외 3명",
+      "file_id": "661186390fbe47c89cf5444f8fcb256a",
+      "body": "서초역 서초꽃마을 주얼리 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 서초꽃마을 주얼리\n■주택위치 : 서울특별시 서초구 반포대로 27길 13 (2호선 서초역 4번 출구)\n■공급호수 : 총 280세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)\n■사업주체 : 황인 외 3명\n■시공사 : (주)한양산업개발\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 04. (월) 10:00 ~ 17:00\n■서류심사 대상자 발표 :\n‘27. 01. 05. (화)\n15:00\n■서류사본제출(이메일) : 개별연락\n■계약체결 및 원본서류제출 : 개별연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://seocho1502.qshop.ai\n■ 문의전화 : 02-6241-1502\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:30~13:30)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6959&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=661186390fbe47c89cf5444f8fcb256a&fileSn=1",
+      "addr": "서울특별시 서초구 반포대로 27길 13",
+      "station": "2호선 서초역 4번 출구",
+      "supply": "총 280세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)",
+      "apply_raw": "‘27. 01. 04. (월) 10:00 ~ 17:00",
+      "deadline": "1/4(월) 17:00",
+      "apply_start": "1/4(월) 10:00",
+      "site": "https://seocho1502.qshop.ai",
+      "apply_url": "https://seocho1502.qshop.ai",
+      "tel": "02-6241-1502",
+      "days_left": 3,
+      "dday": "D-3",
+      "urgent": true,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 610,
+      "board_id": 6958,
+      "title": "[민간임대] 강변역 강변 스카이타워 추모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-05",
+      "operator": "문관욱, ㈜동인디앤씨",
+      "file_id": "8ee795a271154132ab2e90e3ad4082b3",
+      "body": "강변역 강변 스카이타워 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 강변 스카이타워\n■주택위치 : 서울특별시 광진구 강변역로 10 (2호선 강변역 4번, 구의역 3번 출구)\n■공급호수 : 총 174세대 중 금회 추가모집 공공지원민간임대 8세대 (일반공급 8세대)\n■사업주체 : 문관욱, (주)동인디앤씨\n■시공사 : 삼정건설(주)\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 05. (화) 10:00 ~  01. 07. (목) 23:00\n■서류심사 대상자 발표 :\n‘27. 01. 11. (월)\n15:00\n■서류사본제출(이메일) :\n‘27\n. 01. 12. (화) ~ 01. 15. (금)\n■계약체결 및 원본서류제출 : ‘27. 01. 18. (월) ~ 01. 25. (월) 10:00 ~ 17:00\n[청약신청]\n■ 청약신청 페이지 :\nhttps://www.gangbyeonskytower.co.kr\n■ 문의전화 : 02-455-3961\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6958&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ee795a271154132ab2e90e3ad4082b3&fileSn=1",
+      "addr": "서울특별시 광진구 강변역로 10",
+      "station": "2호선 강변역 4번, 구의역 3번 출구",
+      "supply": "총 174세대 중 금회 추가모집 공공지원민간임대 8세대 (일반공급 8세대)",
+      "apply_raw": "‘27. 01. 05. (화) 10:00 ~  01. 07. (목) 23:00",
+      "deadline": "1/7(목) 23:00",
+      "apply_start": "1/5(화) 10:00",
+      "site": "https://www.gangbyeonskytower.co.kr",
+      "apply_url": "https://www.gangbyeonskytower.co.kr",
+      "tel": "02-455-3961",
+      "days_left": 6,
+      "dday": "D-6",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 609,
+      "board_id": 6957,
+      "title": "[민간임대] 공덕역 e·seo(이서) 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "(주)엠지하우징",
+      "file_id": "1956ae975ee44321bad529bb5b996e63",
+      "body": "공덕역 e·seo(이서) 청년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : e·seo(이서)\n■주택위치 : 서울특별시 마포구 염리동 172-10번지 (5호선, 6호선, 경의중앙선, 공항철도 공덕역 1번 출구)\n■공급호수 : 총 299세대 중 금회 추가모집 공공지원민간임대 6세대 (일반공급 6세대)\n■사업주체 : (주)엠지하우징\n■시공사 : (주)디에이건설\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 04. (월) 00:00 ~ 01. 06. (수) 23:00\n■서류심사 대상자 발표 :\n‘27. 01. 07. (목) 17:00\n■\n서류사본제출(이메일)\n: 추후 개별 연락\n■계약체결\n및\n원본서류제출\n:\n추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/5g4jrtSj\n■ 문의전화 :\n02-333-3352\n■ 운영시간 : 월~금 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6957&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=1956ae975ee44321bad529bb5b996e63&fileSn=1",
+      "addr": "서울특별시 마포구 염리동 172-10번지",
+      "station": "5호선, 6호선, 경의중앙선, 공항철도 공덕역 1번 출구",
+      "supply": "총 299세대 중 금회 추가모집 공공지원민간임대 6세대 (일반공급 6세대)",
+      "apply_raw": "‘27. 01. 04. (월) 00:00 ~ 01. 06. (수) 23:00",
+      "deadline": "1/6(수) 23:00",
+      "apply_start": "1/4(월) 00:00",
+      "site": "https://naver.me/5g4jrtSj",
+      "apply_url": "https://naver.me/5g4jrtSj",
+      "tel": "02-333-3352",
+      "days_left": 5,
+      "dday": "D-5",
+      "urgent": false,
+      "is_recruit": true
+    },
+    {
+      "source": "soco",
+      "board_no": 608,
+      "board_id": 6956,
+      "title": "[민간임대] 상봉역 세이지움 상봉 추가모집공고",
+      "posted": "2026-12-31",
+      "apply_from": "2027-01-04",
+      "operator": "상봉아이알디피에프브이(주)",
+      "file_id": "b195f7d184534db392e5f6a288a6d268",
+      "body": "상봉역 세이지움 상봉\n청\n년안심주택 입주자 추가모집공고문(공공지원민간임대)을 붙임과 같이 게시합니다.\n자세한 내용은 첨부파일의 모집공고문을 확인하시기 바랍니다.\n[단지개요]\n■단지명 : 세이지움 상봉\n■주택위치 : 서울특별시 중랑구 상봉동 503 (7호선 상봉역 4번 출구)\n■공급호수 : 총 782세대 중 금회 추가모집 공공지원민간임대 예비자 모집\n■사업주체 : 상봉아이알디피에프브이(주)\n■시공사 : 태영건설\n[공급일정]\n■모집공고 : ‘26. 12. 31. (목)\n■청약신청 : ‘27. 01. 04. (월) 00:00 ~ 01. 07. (목) 23:00\n■서류심사 대상자 발표 :\n‘27. 01. 11. (월)\n17:00\n■서류사본제출(이메일) :\n추후 개별 연락\n■계약체결 및 원본서류제출 : 추후 개별 연락\n[청약신청]\n■ 청약신청 페이지 :\nhttps://naver.me/5t7wEJua\n■ 문의전화 : 070-4139-4885\n■ 운영시간 : 10:00~17:00 (점심시간 : 12:00~13:00)",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6956&menuNo=400008",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=b195f7d184534db392e5f6a288a6d268&fileSn=1",
+      "addr": "서울특별시 중랑구 상봉동 503",
+      "station": "7호선 상봉역 4번 출구",
+      "supply": "총 782세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "apply_raw": "‘27. 01. 04. (월) 00:00 ~ 01. 07. (목) 23:00",
+      "deadline": "1/7(목) 23:00",
+      "apply_start": "1/4(월) 00:00",
+      "site": "https://naver.me/5t7wEJua",
+      "apply_url": "https://naver.me/5t7wEJua",
+      "tel": "070-4139-4885",
+      "days_left": 6,
+      "dday": "D-6",
+      "urgent": false,
+      "is_recruit": true
     }
   ],
   "tracking": [
     {
-      "board_id": "myhome:19834",
-      "source": "myhome",
-      "title": "마이홈 — 2026 다자녀 전세임대 입주자 수시모집 공고",
-      "name": "2026 다자녀 전세임대 입주자 수시모집 공고",
-      "raw_title": "2026 다자녀 전세임대 입주자 수시모집 공고",
-      "kicker": "LH 전세임대",
-      "addr": "서울특별시",
-      "deadline": "2026-12-31",
-      "days_left": 0,
-      "dday": "D-DAY",
-      "urgent": true,
-      "is_recruit": true,
-      "types": [
-        {
-          "kind": "전세임대",
-          "label": "아파트",
-          "area": "",
-          "prices": [
-            {
-              "ratio": "기준",
-              "deposit": null,
-              "rent": null
-            }
-          ]
-        }
-      ],
-      "types_complete": true,
-      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19834",
-      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19834",
-      "site": "",
-      "pdf": null
+      "board_id": 6955,
+      "name": "화곡역 포르투나블루",
+      "deadline": "1/4(월) 23:00",
+      "apply_start": "1/1(금) 00:00",
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6955&menuNo=400008",
+      "addr": "서울특별시 강서구 화곡로 146",
+      "title": "[민간임대] 화곡역 포르투나블루 추가모집공고",
+      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=33f8a669cdf442cf8d2122ef08e6a71b&fileSn=1",
+      "apply_url": "https://naver.me/GhwGkM6d",
+      "days_left": 3,
+      "dday": "D-3"
     },
     {
       "board_id": "myhome:21693",
@@ -86,8 +274,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 노원구",
       "deadline": "2027-01-06",
-      "days_left": 6,
-      "dday": "D-6",
+      "days_left": 5,
+      "dday": "D-5",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -131,8 +319,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 은평구",
       "deadline": "2027-01-13",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -164,8 +352,8 @@
       "kicker": "LH 매입임대",
       "addr": "서울특별시 강서구",
       "deadline": "2027-01-13",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -197,8 +385,8 @@
       "kicker": "LH 통합공공임대",
       "addr": "경기도 의왕시",
       "deadline": "2027-01-13",
-      "days_left": 13,
-      "dday": "D-13",
+      "days_left": 12,
+      "dday": "D-12",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -230,8 +418,8 @@
       "kicker": "LH 영구임대",
       "addr": "경기도 군포시",
       "deadline": "2027-01-29",
-      "days_left": 29,
-      "dday": "D-29",
+      "days_left": 28,
+      "dday": "D-28",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -275,8 +463,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 90,
-      "dday": "D-90",
+      "days_left": 89,
+      "dday": "D-89",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -312,7 +500,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -694,6 +882,15 @@
     "21591"
   ],
   "alerted_titles": [
+    "민간임대청량리역퀸즈W청량리역추가모집공고",
+    "민간임대연신내역루체스테이션추가모집공고",
+    "민간임대동묘앞역동대문영하우스추가모집공고",
+    "민간임대미아사거리역미아헤리츠타워추가모집공고",
+    "민간임대서초역서초꽃마을주얼리추가모집공고",
+    "민간임대강변역강변스카이타워추모집공고",
+    "민간임대공덕역eseo이서추가모집공고",
+    "민간임대상봉역세이지움상봉추가모집공고",
+    "민간임대화곡역포르투나블루추가모집공고",
     "2026년3차청년안심주택공공임대입주자모집공고",
     "청년형특화형매입임대주택입주자모집공고운영기관유니버설하우징협동조합",
     "2026년2차청년매입임대주택입주자모집공고20261228",
@@ -713,8 +910,6 @@
     "제52차장기전세주택입주자모집공고20261221공고",
     "제9차장기전세주택2미리내집입주자모집공고20261221",
     "민간임대상봉역상봉동양엔파트추가모집공고",
-    "민간임대연신내역루체스테이션추가모집공고",
-    "민간임대미아사거리역미아헤리츠타워추가모집공고",
     "민간임대노량진역한강더퍼스트타워추가모집공고",
     "민간임대강변역비바힐스강변추가모집공고",
     "민간임대숭곡초교역예정성북펠릭스추가모집공고",
@@ -730,7 +925,6 @@
     "민간임대마장역한영스테이추가모집공고",
     "청년형특화형매입임대주택입주자모집공고운영기관백암복지재단",
     "민간임대태릉입구역와이엔타워추가모집공고",
-    "민간임대청량리역퀸즈W청량리역추가모집공고",
     "민간임대홍대입구역맹그로브창천추가모집공고",
     "민간임대대흥역리마크빌마포추가모집공고",
     "청년형특화형매입임대주택서초구입주자모집공고운영기관한지붕협동조합",
@@ -745,7 +939,6 @@
     "용산원효루미니추가모집공고접수일261215",
     "민간임대종암경찰서역예정라온프라이빗종암추가모집공고",
     "민간임대양재역도곡더써밋타워추가모집공고",
-    "민간임대공덕역eseo이서추가모집공고",
     "민간임대건대입구역더포디엄830추가모집공고",
     "민간임대고려대역리스트안암추가모집공고",
     "민간임대신대방삼거리역골드타워추가모집공고",
@@ -789,7 +982,6 @@
     "민간임대쌍문역인히어쌍문추가모집공고",
     "민간임대구로디지털단지역유벤투스240추가모집공고",
     "민간임대개봉역세이지움개봉추가모집공고",
-    "민간임대서초역서초꽃마을주얼리추가모집공고",
     "토지지원사회주택에어스페이스신림4호점어울리입주자모집공고",
     "토지지원사회주택에어스페이스신림3호점어울리입주자모집공고",
     "2026년하반기금천구신혼부부수요자맞춤형주택잔여세대입주자모집공고",
@@ -1890,12 +2082,15 @@
     }
   ],
   "sent_keys": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "keys": [
-      "myhome:19834",
-      "myhome:21714",
-      "myhome:21715",
-      "myhome:21722"
+      "6955",
+      "6957:preview",
+      "6959:preview",
+      "6960:preview",
+      "6961:preview",
+      "6962:preview",
+      "6963:preview"
     ]
   },
   "page_items": {
@@ -2023,7 +2218,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-20T06:45",
-      "seen": "2026-12-31",
+      "seen": "2027-01-01",
       "tried": "2026-12-20"
     },
     "myhome:21693": {
@@ -2093,189 +2288,8 @@
       "file": null,
       "light": true,
       "updated": "2026-12-23T08:35",
-      "seen": "2026-12-31",
+      "seen": "2027-01-01",
       "tried": "2026-12-23"
-    },
-    "sh:315316": {
-      "key": "sh:315316",
-      "slug": "sh-315316",
-      "src": "sh",
-      "src_label": "SH",
-      "name": "2026년 3차 행복주택 입주자 모집공고(2026.12.23. 공고)",
-      "start": "",
-      "start_t": false,
-      "end": "",
-      "end_t": false,
-      "supply": "",
-      "supply_full": "",
-      "deposit": "",
-      "rent": "",
-      "types": [],
-      "missing": [],
-      "elig": [
-        [
-          "대상",
-          "무주택"
-        ],
-        [
-          "소득·자산·차량",
-          "소득 월평균 100% 이하 · 자산 10,800만 원·25,100만 원 이하 · 차량 4,542만 원 이하"
-        ],
-        [
-          "공급",
-          "일반"
-        ],
-        [
-          "제한",
-          "외국인 불가"
-        ]
-      ],
-      "timeline": [
-        [
-          "신청 마감",
-          "공고문 확인"
-        ],
-        [
-          "발표·계약",
-          "공고문 확인"
-        ]
-      ],
-      "gate": [
-        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(pdf · PDF 글자 · 글자 18,417자)"
-      ],
-      "check": "fail",
-      "flags": [],
-      "note": "모집공고",
-      "addr": "",
-      "station": "",
-      "apply_url": "",
-      "notice_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315316",
-      "file": {
-        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/sh-315316-6e7c2cc5-1.pdf",
-        "kind": "PDF"
-      },
-      "light": false,
-      "updated": "2026-12-24T08:35",
-      "seen": "2026-12-24"
-    },
-    "sh:315476": {
-      "key": "sh:315476",
-      "slug": "sh-315476",
-      "src": "sh",
-      "src_label": "SH",
-      "name": "2027년 매력일자리(홈코디 주거상담가 인큐베이팅) 신규 참여자 모집공고",
-      "start": "",
-      "start_t": false,
-      "end": "",
-      "end_t": false,
-      "supply": "",
-      "supply_full": "",
-      "deposit": "",
-      "rent": "",
-      "types": [],
-      "missing": [],
-      "elig": [],
-      "timeline": [
-        [
-          "신청 마감",
-          "공고문 확인"
-        ],
-        [
-          "발표·계약",
-          "공고문 확인"
-        ]
-      ],
-      "gate": [
-        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(pdf · PDF 글자 · 글자 2,663자)",
-        "자격 — 공고문에서 자격 문장을 찾지 못함(pdf · PDF 글자 · 글자 2,663자)"
-      ],
-      "check": "fail",
-      "flags": [],
-      "note": "모집공고",
-      "addr": "",
-      "station": "",
-      "apply_url": "",
-      "notice_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=315476",
-      "file": {
-        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/sh-315476-70c96491-1.pdf",
-        "kind": "PDF"
-      },
-      "light": false,
-      "updated": "2026-12-24T11:57",
-      "seen": "2026-12-24"
-    },
-    "6953": {
-      "key": "6953",
-      "slug": "soco-6953",
-      "src": "soco",
-      "src_label": "청년안심주택",
-      "name": "화랑대역 에이트플레이스",
-      "start": "2026-12-28T09:00",
-      "start_t": true,
-      "end": "2026-12-30T23:00",
-      "end_t": true,
-      "supply": "",
-      "supply_full": "",
-      "deposit": "9,300~21,740",
-      "rent": "33~78",
-      "types": [
-        {
-          "type": "39S",
-          "area": "39.51",
-          "kind": "청년 일반",
-          "extra": [],
-          "prices": [
-            [
-              "30%",
-              "9,300",
-              "78"
-            ],
-            [
-              "50%",
-              "15,500",
-              "55"
-            ],
-            [
-              "70%",
-              "21,740",
-              "33"
-            ]
-          ]
-        }
-      ],
-      "missing": [],
-      "elig": [],
-      "timeline": [
-        [
-          "신청 시작",
-          "12/28(월) 09:00"
-        ],
-        [
-          "신청 마감",
-          "12/30(수) 23:00"
-        ],
-        [
-          "발표·계약",
-          "공고문 확인"
-        ]
-      ],
-      "gate": [
-        "링크 — 봇 실행 서버(GitHub·해외)에서 접속 안 됨(SSLError) — 휴대폰에서는 열릴 수 있음",
-        "파일 — 공고문.pdf: 내려받기 실패(ConnectionError)",
-        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)",
-        "자격 — 공고문에서 자격 문장을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)"
-      ],
-      "check": "fail",
-      "flags": [],
-      "note": "추가모집",
-      "addr": "서울특별시 중랑구 신내로 267",
-      "station": "",
-      "apply_url": "https://naver.me/xwoXWHSH",
-      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6953&menuNo=400008",
-      "file": null,
-      "light": false,
-      "updated": "2026-12-30T08:58",
-      "seen": "2026-12-30"
     },
     "6952": {
       "key": "6952",
@@ -2375,70 +2389,7 @@
       },
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-31"
-    },
-    "6947": {
-      "key": "6947",
-      "slug": "soco-6947",
-      "src": "soco",
-      "src_label": "청년안심주택",
-      "name": "천호역 천호한강청년주택",
-      "start": "2026-12-28T09:00",
-      "start_t": true,
-      "end": "2026-12-30T23:00",
-      "end_t": true,
-      "supply": "",
-      "supply_full": "",
-      "deposit": "9,425",
-      "rent": "54.9",
-      "types": [
-        {
-          "type": "D타입",
-          "area": "32.72",
-          "kind": "청년 일반",
-          "extra": [],
-          "prices": [
-            [
-              "",
-              "9,425",
-              "54.9"
-            ]
-          ]
-        }
-      ],
-      "missing": [],
-      "elig": [],
-      "timeline": [
-        [
-          "신청 시작",
-          "12/28(월) 09:00"
-        ],
-        [
-          "신청 마감",
-          "12/30(수) 23:00"
-        ],
-        [
-          "발표·계약",
-          "공고문 확인"
-        ]
-      ],
-      "gate": [
-        "링크 — 봇 실행 서버(GitHub·해외)에서 접속 안 됨(SSLError) — 휴대폰에서는 열릴 수 있음",
-        "파일 — 공고문.pdf: 내려받기 실패(ConnectionError)",
-        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)",
-        "자격 — 공고문에서 자격 문장을 찾지 못함(? · 내려받기 실패(ConnectionError) · 글자 0자)"
-      ],
-      "check": "fail",
-      "flags": [],
-      "note": "추가모집",
-      "addr": "서울특별시 강동구 천호대로 989",
-      "station": "",
-      "apply_url": "https://naver.me/GkISjzrb",
-      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6947&menuNo=400008",
-      "file": null,
-      "light": false,
-      "updated": "2026-12-30T08:58",
-      "seen": "2026-12-30"
+      "seen": "2027-01-01"
     },
     "sh:315491": {
       "key": "sh:315491",
@@ -3249,7 +3200,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-29T13:26",
-      "seen": "2026-12-31",
+      "seen": "2027-01-01",
       "tried": "2026-12-29"
     },
     "sh:315784": {
@@ -3565,7 +3516,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-31T09:08",
-      "seen": "2026-12-31",
+      "seen": "2027-01-01",
       "tried": "2026-12-31"
     },
     "myhome:21714": {
@@ -3622,7 +3573,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-31T09:08",
-      "seen": "2026-12-31",
+      "seen": "2027-01-01",
       "tried": "2026-12-31"
     },
     "myhome:21722": {
@@ -3679,8 +3630,702 @@
       "file": null,
       "light": true,
       "updated": "2026-12-31T09:08",
-      "seen": "2026-12-31",
+      "seen": "2027-01-01",
       "tried": "2026-12-31"
+    },
+    "6955": {
+      "key": "6955",
+      "slug": "soco-6955",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "화곡역 포르투나블루",
+      "start": "2027-01-01T00:00",
+      "start_t": true,
+      "end": "2027-01-04T23:00",
+      "end_t": true,
+      "supply": "5세대",
+      "supply_full": "총 82세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)",
+      "deposit": "",
+      "rent": "",
+      "types": [],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "소득·자산·차량",
+          "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 · 차량 4,542만 원 이하"
+        ],
+        [
+          "거주",
+          "1순위 강서구(소득 같을 때)"
+        ],
+        [
+          "공급",
+          "특별·일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/1(금) 00:00"
+        ],
+        [
+          "신청 마감",
+          "1/4(월) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/6(수) 11:00"
+        ],
+        [
+          "서류사본제출",
+          "~ 1/7(목)"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "1/11(월) ~ 1/15(금) 11:00 ~ 15:00"
+        ]
+      ],
+      "gate": [
+        "임대조건 — 공고문에서 금액 표·줄을 찾지 못함(pdf · PDF 글자 · 글자 8,064자)"
+      ],
+      "check": "fail",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 강서구 화곡로 146",
+      "station": "5호선 화곡역 6번 출구",
+      "apply_url": "https://naver.me/GhwGkM6d",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6955&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-6955-4fc535ff-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01",
+      "tried": "2027-01-01"
+    },
+    "6963": {
+      "key": "6963",
+      "slug": "soco-6963",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "청량리역 퀸즈W",
+      "start": "2027-01-04T00:00",
+      "start_t": true,
+      "end": "2027-01-05T23:00",
+      "end_t": true,
+      "supply": "예비자 모집",
+      "supply_full": "총 206세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "deposit": "16,200~20,200",
+      "rent": "84~100",
+      "types": [
+        {
+          "type": "52A",
+          "area": "41.48",
+          "kind": "청년 일반",
+          "extra": [],
+          "prices": [
+            [
+              "40%",
+              "16,200",
+              "100"
+            ],
+            [
+              "45%",
+              "18,200",
+              "92"
+            ],
+            [
+              "50%",
+              "20,200",
+              "84"
+            ]
+          ]
+        },
+        {
+          "type": "53A",
+          "area": "41.12",
+          "kind": "청년 일반",
+          "extra": [],
+          "prices": [
+            [
+              "40%",
+              "16,200",
+              "100"
+            ],
+            [
+              "45%",
+              "18,200",
+              "92"
+            ],
+            [
+              "50%",
+              "20,200",
+              "84"
+            ]
+          ]
+        }
+      ],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "차량",
+          "4,542만 원 이하"
+        ],
+        [
+          "공급",
+          "일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 00:00"
+        ],
+        [
+          "신청 마감",
+          "1/5(화) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/6(수) 17:00"
+        ],
+        [
+          "당첨자서류사본 제출 (이메일)",
+          "추후 개별 연락"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "추후 개별 연락"
+        ]
+      ],
+      "gate": [],
+      "check": "ok",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 동대문구 전농동 127-359",
+      "station": "1호선, 경의중앙선 청량리역 3번 출구",
+      "apply_url": "https://naver.me/5If8a9Q2",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6963&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-preview-46a15530-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01"
+    },
+    "6962": {
+      "key": "6962",
+      "slug": "soco-6962",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "연신내역 루체스테이션",
+      "start": "2027-01-04T10:00",
+      "start_t": true,
+      "end": "2027-01-05T23:00",
+      "end_t": true,
+      "supply": "1세대",
+      "supply_full": "총 264세대 중 금회 추가공급 공공지원민간임대 1세대 (일반공급 1세대)",
+      "deposit": "11,000",
+      "rent": "47.1",
+      "types": [
+        {
+          "type": "53B",
+          "area": "35.60",
+          "kind": "청년 일반",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "11,000",
+              "47.1"
+            ]
+          ]
+        }
+      ],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "차량",
+          "4,542만 원 이하"
+        ],
+        [
+          "공급",
+          "특별·일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 10:00"
+        ],
+        [
+          "신청 마감",
+          "1/5(화) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/7(목) 17:00"
+        ],
+        [
+          "서류사본제출(이메일)",
+          "1/11(월) ~ 1/13(수)"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "1/18(월) ~ 1/20(수) 10:00 ~ 17:00"
+        ]
+      ],
+      "gate": [],
+      "check": "ok",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 은평구 통일로 838-21",
+      "station": "3,6호선 연신내역 3번 출구",
+      "apply_url": "https://naver.me/xaTtpugD",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6962&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-preview-04970069-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01"
+    },
+    "6961": {
+      "key": "6961",
+      "slug": "soco-6961",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "동묘앞역 동대문 영하우스",
+      "start": "2027-01-04T08:00",
+      "start_t": true,
+      "end": "2027-01-05T23:00",
+      "end_t": true,
+      "supply": "5세대",
+      "supply_full": "총 238세대 중 금회 추가공급 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)",
+      "deposit": "3,700",
+      "rent": "44.7~49.2",
+      "types": [
+        {
+          "type": "701호",
+          "area": "공고문 확인",
+          "kind": "공고문 확인",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "3,700",
+              "45.5"
+            ]
+          ]
+        },
+        {
+          "type": "1202호",
+          "area": "공고문 확인",
+          "kind": "공고문 확인",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "3,700",
+              "47.3"
+            ]
+          ]
+        },
+        {
+          "type": "공고문 확인",
+          "area": "공고문 확인",
+          "kind": "공고문 확인",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "3,700",
+              "49.2"
+            ]
+          ]
+        },
+        {
+          "type": "특별 1709호",
+          "area": "공고문 확인",
+          "kind": "공고문 확인",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "3,700",
+              "44.7"
+            ]
+          ]
+        }
+      ],
+      "missing": [
+        "전용면적",
+        "대상"
+      ],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "소득·자산·차량",
+          "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 · 차량 4,542만 원 이하"
+        ],
+        [
+          "거주",
+          "1순위 종로구(소득 같을 때)"
+        ],
+        [
+          "공급",
+          "특별·일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 08:00"
+        ],
+        [
+          "신청 마감",
+          "1/5(화) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/6(수) 17:00"
+        ],
+        [
+          "서류사본제출",
+          "1/7(목) ~ 1/11(월)"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "1/12(화) ~ 1/15(금) 10:00 ~ 17:00"
+        ]
+      ],
+      "gate": [],
+      "check": "ok",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 종로구 난계로 29길 55",
+      "station": "1,6호선 동묘앞역 2,3번 출구",
+      "apply_url": "https://naver.me/Ghw6XAZW",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6961&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-preview-388527d8-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01"
+    },
+    "6960": {
+      "key": "6960",
+      "slug": "soco-6960",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "미아사거리역 미아 헤리츠타워",
+      "start": "2027-01-04T09:00",
+      "start_t": true,
+      "end": "2027-01-06T16:00",
+      "end_t": true,
+      "supply": "예비자 모집",
+      "supply_full": "총 254세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "deposit": "20,400~28,600",
+      "rent": "48~81",
+      "types": [
+        {
+          "type": "36TYPE",
+          "area": "36.93",
+          "kind": "청년 일반",
+          "extra": [],
+          "prices": [
+            [
+              "50%",
+              "20,400",
+              "81"
+            ],
+            [
+              "60%",
+              "24,500",
+              "65"
+            ],
+            [
+              "70%",
+              "28,600",
+              "48"
+            ]
+          ]
+        }
+      ],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "차량",
+          "4,542만 원 이하"
+        ],
+        [
+          "공급",
+          "일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 09:00"
+        ],
+        [
+          "신청 마감",
+          "1/6(수) 16:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/7(목) 17:00"
+        ],
+        [
+          "당첨자 서류 제출(이메일)",
+          "추후 개별 연락"
+        ],
+        [
+          "세대 확인 및 계약체결",
+          "추후 개별 연락"
+        ]
+      ],
+      "gate": [],
+      "check": "ok",
+      "flags": [],
+      "note": "추가모집 · 내 조건 밖 1개 타입 제외",
+      "addr": "서울특별시 성북구 월계로 38",
+      "station": "4호선 미아사거리역 2번 출구",
+      "apply_url": "https://naver.me/551MTZ6O",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6960&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-preview-78a7a1ab-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01"
+    },
+    "6959": {
+      "key": "6959",
+      "slug": "soco-6959",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "서초역 서초꽃마을 주얼리",
+      "start": "2027-01-04T10:00",
+      "start_t": true,
+      "end": "2027-01-04T17:00",
+      "end_t": true,
+      "supply": "5세대",
+      "supply_full": "총 280세대 중 금회 추가모집 공공지원민간임대 5세대 (특별공급 1세대, 일반공급 4세대)",
+      "deposit": "8,800",
+      "rent": "81.2",
+      "types": [
+        {
+          "type": "B타입",
+          "area": "30.89",
+          "kind": "청년 일반",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "8,800",
+              "81.2"
+            ]
+          ]
+        }
+      ],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "소득·자산·차량",
+          "소득 월평균 100·110·120%(1~3순위) · 자산 청년 2억 5,100만 · 차량 4,542만 원 이하"
+        ],
+        [
+          "공급",
+          "특별·일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 10:00"
+        ],
+        [
+          "신청 마감",
+          "1/4(월) 17:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/5(화) 15:00"
+        ],
+        [
+          "서류사본제출(이메일)",
+          "개별연락"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "개별연락"
+        ]
+      ],
+      "gate": [],
+      "check": "ok",
+      "flags": [],
+      "note": "추가모집 · 전용 30㎡ 미만 2개 타입 제외",
+      "addr": "서울특별시 서초구 반포대로 27길 13",
+      "station": "2호선 서초역 4번 출구",
+      "apply_url": "https://seocho1502.qshop.ai",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6959&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-preview-36e1186a-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01"
+    },
+    "6957": {
+      "key": "6957",
+      "slug": "soco-6957",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "공덕역 e·seo(이서)",
+      "start": "2027-01-04T00:00",
+      "start_t": true,
+      "end": "2027-01-06T23:00",
+      "end_t": true,
+      "supply": "6세대",
+      "supply_full": "총 299세대 중 금회 추가모집 공공지원민간임대 6세대 (일반공급 6세대)",
+      "deposit": "14,560~19,410",
+      "rent": "107~124",
+      "types": [
+        {
+          "type": "42 TYPE",
+          "area": "42.57",
+          "kind": "청년 일반",
+          "extra": [],
+          "prices": [
+            [
+              "30%",
+              "14,560",
+              "124"
+            ],
+            [
+              "35%",
+              "16,990",
+              "116"
+            ],
+            [
+              "40%",
+              "19,410",
+              "107"
+            ]
+          ]
+        }
+      ],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "차량",
+          "4,542만 원 이하"
+        ],
+        [
+          "공급",
+          "일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 00:00"
+        ],
+        [
+          "신청 마감",
+          "1/6(수) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/7(목) 17:00"
+        ],
+        [
+          "서류사본제출(이메일)",
+          "추후 개별 연락"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "추후 개별 연락"
+        ]
+      ],
+      "gate": [],
+      "check": "ok",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 마포구 염리동 172-10번지",
+      "station": "5호선, 6호선, 경의중앙선, 공항철도 공덕역 1번 출구",
+      "apply_url": "https://naver.me/5g4jrtSj",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6957&menuNo=400008",
+      "file": {
+        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-preview-35fb5057-1.pdf",
+        "kind": "PDF"
+      },
+      "light": false,
+      "updated": "2027-01-01T08:57",
+      "seen": "2027-01-01"
     }
   }
 }
