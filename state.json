@@ -45,32 +45,6 @@
   ],
   "tracking": [
     {
-      "board_id": 6953,
-      "name": "화랑대역 에이트플레이스",
-      "deadline": "12/30(수) 23:00",
-      "apply_start": "12/28(월) 09:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6953&menuNo=400008",
-      "addr": "서울특별시 중랑구 신내로 267",
-      "title": "[민간임대] 화랑대역 에이트플레이스 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=9c749ab6050c4f6ca52c10fc14b6132e&fileSn=1",
-      "apply_url": "https://naver.me/xwoXWHSH",
-      "days_left": 0,
-      "dday": "D-DAY"
-    },
-    {
-      "board_id": 6947,
-      "name": "천호역 천호한강청년주택",
-      "deadline": "12/30(수) 23:00",
-      "apply_start": "12/28(월) 09:00",
-      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6947&menuNo=400008",
-      "addr": "서울특별시 강동구 천호대로 989",
-      "title": "[민간임대] 천호역 천호한강청년주택 추가모집공고",
-      "pdf": "https://soco.seoul.go.kr/coHouse/cmmn/file/fileDown.do?atchFileId=8ba2476247174612aeb083132cb9633f&fileSn=1",
-      "apply_url": "https://naver.me/GkISjzrb",
-      "days_left": 0,
-      "dday": "D-DAY"
-    },
-    {
       "board_id": "myhome:19834",
       "source": "myhome",
       "title": "마이홈 — 2026 다자녀 전세임대 입주자 수시모집 공고",
@@ -79,8 +53,8 @@
       "kicker": "LH 전세임대",
       "addr": "서울특별시",
       "deadline": "2026-12-31",
-      "days_left": 1,
-      "dday": "D-1",
+      "days_left": 0,
+      "dday": "D-DAY",
       "urgent": true,
       "is_recruit": true,
       "types": [
@@ -112,8 +86,8 @@
       "kicker": "LH 행복주택",
       "addr": "서울특별시 노원구",
       "deadline": "2027-01-06",
-      "days_left": 7,
-      "dday": "D-7",
+      "days_left": 6,
+      "dday": "D-6",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -157,8 +131,8 @@
       "kicker": "LH 영구임대",
       "addr": "경기도 군포시",
       "deadline": "2027-01-29",
-      "days_left": 30,
-      "dday": "D-30",
+      "days_left": 29,
+      "dday": "D-29",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -202,8 +176,8 @@
       "kicker": "안양도시공사 행복주택",
       "addr": "경기도 안양시 동안구",
       "deadline": "2027-03-31",
-      "days_left": 91,
-      "dday": "D-91",
+      "days_left": 90,
+      "dday": "D-90",
       "urgent": false,
       "is_recruit": true,
       "types": [
@@ -239,7 +213,7 @@
       "pdf": null
     }
   ],
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "hillstate_seen": [
     "2025-12-19|예비임차인 모집 당첨자 발표(25.12.19)",
     "2024-02-26|[힐스테이트 관악 뉴포레] 건물 등기절차 진행 완료 공지",
@@ -253,6 +227,7 @@
     "2024-07-17|[힐스테이트 관악 뉴포레] 예비당첨자 명단 공지"
   ],
   "sh_seen": [
+    "315839",
     "315648",
     "315472",
     "315749",
@@ -588,16 +563,19 @@
     "CITGjX+rFSbSmjmx8GBuwA=="
   ],
   "myhome_seen": [
+    "21715",
+    "21714",
     "21693",
     "21692",
     "19834",
     "19833",
     "19832",
     "19631",
+    "21722",
     "21709",
     "21700",
-    "21681",
     "21629",
+    "21681",
     "21605",
     "21604",
     "21680",
@@ -720,6 +698,9 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "서울지역본부집주인임대주택예비입주자모집공고건설개량형",
+    "서울지역본부집주인임대주택예비입주자모집공고매입형",
+    "의왕초평A4블록통합공공임대주택최초입주자모집공고",
     "군포시영구임대주택예비입주자모집공고20261228",
     "서울공릉서울양원S1BL행복주택예비입주자모집공고",
     "2026하남시장기전세예비입주자모집공고",
@@ -737,6 +718,158 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:19834|urgent|2026-12-31",
+      "kind": "urgent",
+      "queued": "2026-12-31",
+      "n": {
+        "board_id": "myhome:19834",
+        "source": "myhome",
+        "title": "마이홈 — 2026 다자녀 전세임대 입주자 수시모집 공고",
+        "name": "2026 다자녀 전세임대 입주자 수시모집 공고",
+        "raw_title": "2026 다자녀 전세임대 입주자 수시모집 공고",
+        "kicker": "LH 전세임대",
+        "addr": "서울특별시",
+        "deadline": "2026-12-31",
+        "days_left": 0,
+        "dday": "D-DAY",
+        "urgent": true,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "전세임대",
+            "label": "아파트",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19834",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=19834",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21715|new|2026-12-31",
+      "kind": "new",
+      "queued": "2026-12-31",
+      "n": {
+        "board_id": "myhome:21715",
+        "source": "myhome",
+        "title": "마이홈 — [서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+        "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+        "raw_title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+        "kicker": "LH 매입임대",
+        "addr": "서울특별시 은평구",
+        "deadline": "2027-01-13",
+        "days_left": 13,
+        "dday": "D-13",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21714|new|2026-12-31",
+      "kind": "new",
+      "queued": "2026-12-31",
+      "n": {
+        "board_id": "myhome:21714",
+        "source": "myhome",
+        "title": "마이홈 — [서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+        "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+        "raw_title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+        "kicker": "LH 매입임대",
+        "addr": "서울특별시 강서구",
+        "deadline": "2027-01-13",
+        "days_left": 13,
+        "dday": "D-13",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+        "site": "",
+        "pdf": null
+      }
+    },
+    {
+      "key": "myhome:21722|new|2026-12-31",
+      "kind": "new",
+      "queued": "2026-12-31",
+      "n": {
+        "board_id": "myhome:21722",
+        "source": "myhome",
+        "title": "마이홈 — 의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+        "name": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+        "raw_title": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+        "kicker": "LH 통합공공임대",
+        "addr": "경기도 의왕시",
+        "deadline": "2027-01-13",
+        "days_left": 13,
+        "dday": "D-13",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "통합공공임대",
+            "label": "의왕초평 A-4블록",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": 1908.7,
+                "rent": 14.47
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722&houseSn=1",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722&houseSn=1",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:19834|urgent|2026-12-30",
       "kind": "urgent",
@@ -1654,217 +1787,15 @@
         "site": "",
         "pdf": null
       }
-    },
-    {
-      "key": "myhome:21680|new|2026-12-16",
-      "kind": "new",
-      "queued": "2026-12-16",
-      "n": {
-        "board_id": "myhome:21680",
-        "source": "myhome",
-        "title": "마이홈 — 2026 하남시 장기전세 예비입주자 모집공고",
-        "name": "2026 하남시 장기전세 예비입주자 모집공고",
-        "raw_title": "2026 하남시 장기전세 예비입주자 모집공고",
-        "kicker": "LH 장기전세",
-        "addr": "경기도 하남시",
-        "deadline": "2026-12-23",
-        "days_left": 7,
-        "dday": "D-7",
-        "urgent": false,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "장기전세",
-            "label": "하남감일 2단지",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 32877.6,
-                "rent": null
-              }
-            ]
-          },
-          {
-            "kind": "장기전세",
-            "label": "하남미사 26단지",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 20143.0,
-                "rent": null
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21680&houseSn=1",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21680&houseSn=1",
-        "site": "",
-        "pdf": null
-      }
-    },
-    {
-      "key": "myhome:21637|urgent|2026-12-16",
-      "kind": "urgent",
-      "queued": "2026-12-16",
-      "n": {
-        "board_id": "myhome:21637",
-        "source": "myhome",
-        "title": "마이홈 — [서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
-        "name": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
-        "raw_title": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집공고",
-        "kicker": "LH 매입임대",
-        "addr": "서울특별시 송파구",
-        "deadline": "2026-12-16",
-        "days_left": 0,
-        "dday": "D-DAY",
-        "urgent": true,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "매입임대",
-            "label": "다가구주택",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": null,
-                "rent": null
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21637",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21637",
-        "site": "",
-        "pdf": null
-      }
-    },
-    {
-      "key": "myhome:21636|urgent|2026-12-16",
-      "kind": "urgent",
-      "queued": "2026-12-16",
-      "n": {
-        "board_id": "myhome:21636",
-        "source": "myhome",
-        "title": "마이홈 — [서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-        "name": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-        "raw_title": "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 공고",
-        "kicker": "LH 매입임대",
-        "addr": "서울특별시 서대문구",
-        "deadline": "2026-12-16",
-        "days_left": 0,
-        "dday": "D-DAY",
-        "urgent": true,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "매입임대",
-            "label": "다가구주택",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": null,
-                "rent": null
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21636",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21636",
-        "site": "",
-        "pdf": null
-      }
-    },
-    {
-      "key": "myhome:21641|urgent|2026-12-16",
-      "kind": "urgent",
-      "queued": "2026-12-16",
-      "n": {
-        "board_id": "myhome:21641",
-        "source": "myhome",
-        "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
-        "name": "하남풍산3단지 국민임대 예비입주자 모집",
-        "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
-        "kicker": "LH 국민임대",
-        "addr": "경기도 하남시",
-        "deadline": "2026-12-16",
-        "days_left": 0,
-        "dday": "D-DAY",
-        "urgent": false,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "국민임대",
-            "label": "하남풍산3",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 2568.8,
-                "rent": 21.98
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21641&houseSn=1",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21641&houseSn=1",
-        "site": "",
-        "pdf": null
-      }
-    },
-    {
-      "key": "myhome:21665|urgent|2026-12-16",
-      "kind": "urgent",
-      "queued": "2026-12-16",
-      "n": {
-        "board_id": "myhome:21665",
-        "source": "myhome",
-        "title": "마이홈 — 하남풍산3단지 국민임대 예비입주자 모집",
-        "name": "하남풍산3단지 국민임대 예비입주자 모집",
-        "raw_title": "하남풍산3단지 국민임대 예비입주자 모집",
-        "kicker": "LH 국민임대",
-        "addr": "경기도 하남시",
-        "deadline": "2026-12-16",
-        "days_left": 0,
-        "dday": "D-DAY",
-        "urgent": true,
-        "is_recruit": true,
-        "types": [
-          {
-            "kind": "국민임대",
-            "label": "하남풍산3",
-            "area": "",
-            "prices": [
-              {
-                "ratio": "기준",
-                "deposit": 2568.8,
-                "rent": 21.98
-              }
-            ]
-          }
-        ],
-        "types_complete": true,
-        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
-        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21665&houseSn=1",
-        "site": "",
-        "pdf": null
-      }
     }
   ],
   "sent_keys": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "keys": [
-      "6947",
-      "6953",
       "myhome:19834",
-      "sh:315784"
+      "myhome:21714",
+      "myhome:21715",
+      "myhome:21722"
     ]
   },
   "page_items": {
@@ -1922,7 +1853,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-20T06:45",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "tried": "2026-12-20"
     },
     "myhome:21629": {
@@ -1992,7 +1923,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-20T06:45",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "tried": "2026-12-20"
     },
     "myhome:21693": {
@@ -2062,7 +1993,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-23T08:35",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "tried": "2026-12-23"
     },
     "sh:315316": {
@@ -2172,113 +2103,6 @@
       "light": false,
       "updated": "2026-12-24T11:57",
       "seen": "2026-12-24"
-    },
-    "6954": {
-      "key": "6954",
-      "slug": "soco-6954",
-      "src": "soco",
-      "src_label": "청년안심주택",
-      "name": "상봉역 상봉생활",
-      "start": "2026-12-28T09:00",
-      "start_t": true,
-      "end": "2026-12-29T18:00",
-      "end_t": true,
-      "supply": "",
-      "supply_full": "",
-      "deposit": "11,670~29,890",
-      "rent": "41~107",
-      "types": [
-        {
-          "type": "54형",
-          "area": "43.61",
-          "kind": "청년 일반",
-          "extra": [],
-          "prices": [
-            [
-              "30%",
-              "12,810",
-              "107"
-            ],
-            [
-              "50%",
-              "21,350",
-              "76"
-            ],
-            [
-              "70%",
-              "29,890",
-              "45"
-            ]
-          ]
-        },
-        {
-          "type": "57형",
-          "area": "39.66",
-          "kind": "청년 일반",
-          "extra": [],
-          "prices": [
-            [
-              "30%",
-              "11,670",
-              "97"
-            ],
-            [
-              "50%",
-              "19,460",
-              "69"
-            ],
-            [
-              "70%",
-              "27,240",
-              "41"
-            ]
-          ]
-        }
-      ],
-      "missing": [],
-      "elig": [
-        [
-          "대상",
-          "19~39세 · 무주택(세대원 전부)"
-        ],
-        [
-          "차량",
-          "4,542만 원 이하"
-        ],
-        [
-          "공급",
-          "일반"
-        ]
-      ],
-      "timeline": [
-        [
-          "신청 시작",
-          "12/28(월) 09:00"
-        ],
-        [
-          "신청 마감",
-          "12/29(화) 18:00"
-        ],
-        [
-          "발표·계약",
-          "공고문 확인"
-        ]
-      ],
-      "gate": [],
-      "check": "ok",
-      "flags": [],
-      "note": "추가모집",
-      "addr": "서울특별시 중랑구 상봉동 116-49번지",
-      "station": "",
-      "apply_url": "https://naver.me/FDcgkPiy",
-      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6954&menuNo=400008",
-      "file": {
-        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-6954-da133068-1.pdf",
-        "kind": "PDF"
-      },
-      "light": false,
-      "updated": "2026-12-29T11:09",
-      "seen": "2026-12-29"
     },
     "6953": {
       "key": "6953",
@@ -2451,91 +2275,7 @@
       },
       "light": false,
       "updated": "2026-12-25T08:19",
-      "seen": "2026-12-30"
-    },
-    "6951": {
-      "key": "6951",
-      "slug": "soco-6951",
-      "src": "soco",
-      "src_label": "청년안심주택",
-      "name": "가좌역 스타타워 입주자",
-      "start": "2026-12-28T09:00",
-      "start_t": true,
-      "end": "2026-12-29T18:00",
-      "end_t": true,
-      "supply": "",
-      "supply_full": "",
-      "deposit": "9,000~18,050",
-      "rent": "42~80",
-      "types": [
-        {
-          "type": "30㎡형",
-          "area": "30",
-          "kind": "청년 일반",
-          "extra": [],
-          "prices": [
-            [
-              "",
-              "9,000",
-              "79.95"
-            ],
-            [
-              "",
-              "15,450",
-              "54.67"
-            ],
-            [
-              "",
-              "18,050",
-              "41.95"
-            ]
-          ]
-        }
-      ],
-      "missing": [],
-      "elig": [
-        [
-          "대상",
-          "19~39세 · 무주택(세대원 전부)"
-        ],
-        [
-          "차량",
-          "4,542만 원 이하"
-        ],
-        [
-          "공급",
-          "일반"
-        ]
-      ],
-      "timeline": [
-        [
-          "신청 시작",
-          "12/28(월) 09:00"
-        ],
-        [
-          "신청 마감",
-          "12/29(화) 18:00"
-        ],
-        [
-          "발표·계약",
-          "공고문 확인"
-        ]
-      ],
-      "gate": [],
-      "check": "ok",
-      "flags": [],
-      "note": "추가모집",
-      "addr": "서울시",
-      "station": "",
-      "apply_url": "http://www.stkaja.co.kr",
-      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6951&menuNo=400008",
-      "file": {
-        "url": "https://github.com/galchikeeper/seoul-notice-bot/releases/download/notice-files/soco-6951-d3cce3cd-1.pdf",
-        "kind": "PDF"
-      },
-      "light": false,
-      "updated": "2026-12-29T11:09",
-      "seen": "2026-12-29"
+      "seen": "2026-12-31"
     },
     "6947": {
       "key": "6947",
@@ -3409,7 +3149,7 @@
       "file": null,
       "light": true,
       "updated": "2026-12-29T13:26",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "tried": "2026-12-29"
     },
     "sh:315784": {
@@ -3670,6 +3410,177 @@
       "light": false,
       "updated": "2026-12-30T08:58",
       "seen": "2026-12-30"
+    },
+    "myhome:21715": {
+      "key": "myhome:21715",
+      "slug": "myhome-21715",
+      "src": "myhome",
+      "src_label": "마이홈·LH",
+      "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+      "start": "",
+      "start_t": false,
+      "end": "2027-01-13T00:00",
+      "end_t": false,
+      "supply": "",
+      "supply_full": "",
+      "deposit": "",
+      "rent": "",
+      "types": [
+        {
+          "type": "다가구주택",
+          "area": "공고문 확인",
+          "kind": "매입임대",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "공고문 확인",
+              "공고문 확인"
+            ]
+          ]
+        }
+      ],
+      "missing": [
+        "전용면적"
+      ],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 마감",
+          "1/13(수)"
+        ],
+        [
+          "발표·계약",
+          "공고문 확인"
+        ]
+      ],
+      "gate": [],
+      "check": "mac",
+      "flags": [],
+      "note": "예비임차인",
+      "addr": "서울특별시 은평구",
+      "station": "",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+      "notice_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+      "file": null,
+      "light": true,
+      "updated": "2026-12-31T09:08",
+      "seen": "2026-12-31",
+      "tried": "2026-12-31"
+    },
+    "myhome:21714": {
+      "key": "myhome:21714",
+      "slug": "myhome-21714",
+      "src": "myhome",
+      "src_label": "마이홈·LH",
+      "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+      "start": "",
+      "start_t": false,
+      "end": "2027-01-13T00:00",
+      "end_t": false,
+      "supply": "",
+      "supply_full": "",
+      "deposit": "",
+      "rent": "",
+      "types": [
+        {
+          "type": "다가구주택",
+          "area": "공고문 확인",
+          "kind": "매입임대",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "공고문 확인",
+              "공고문 확인"
+            ]
+          ]
+        }
+      ],
+      "missing": [
+        "전용면적"
+      ],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 마감",
+          "1/13(수)"
+        ],
+        [
+          "발표·계약",
+          "공고문 확인"
+        ]
+      ],
+      "gate": [],
+      "check": "mac",
+      "flags": [],
+      "note": "예비임차인",
+      "addr": "서울특별시 강서구",
+      "station": "",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+      "notice_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+      "file": null,
+      "light": true,
+      "updated": "2026-12-31T09:08",
+      "seen": "2026-12-31",
+      "tried": "2026-12-31"
+    },
+    "myhome:21722": {
+      "key": "myhome:21722",
+      "slug": "myhome-21722",
+      "src": "myhome",
+      "src_label": "마이홈·LH",
+      "name": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+      "start": "",
+      "start_t": false,
+      "end": "2027-01-13T00:00",
+      "end_t": false,
+      "supply": "",
+      "supply_full": "",
+      "deposit": "1,908.7",
+      "rent": "14.5",
+      "types": [
+        {
+          "type": "의왕초평 A-4블록",
+          "area": "공고문 확인",
+          "kind": "통합공공임대",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "1,908.7",
+              "14.47"
+            ]
+          ]
+        }
+      ],
+      "missing": [
+        "전용면적"
+      ],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 마감",
+          "1/13(수)"
+        ],
+        [
+          "발표·계약",
+          "공고문 확인"
+        ]
+      ],
+      "gate": [],
+      "check": "mac",
+      "flags": [],
+      "note": "최초모집",
+      "addr": "경기도 의왕시",
+      "station": "",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722&houseSn=1",
+      "notice_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21722&houseSn=1",
+      "file": null,
+      "light": true,
+      "updated": "2026-12-31T09:08",
+      "seen": "2026-12-31",
+      "tried": "2026-12-31"
     }
   }
 }
