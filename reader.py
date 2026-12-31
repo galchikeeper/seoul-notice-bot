@@ -896,6 +896,74 @@ def jeonse_rows_from_files(files: list[dict], pages: int = 80) -> list[dict]:
     return []
 
 
+BUY_HEAD = re.compile(r"주택형\s+전용면적\s+1\s*순위\s*\(\s*시세\s*(\d{1,2})\s*%\s*적용\s*\)\s+"
+                      r"(\d)\s*[~∼～\-·]\s*(\d)\s*순위\s*\(\s*시세\s*(\d{1,2})\s*%\s*적용\s*\)")
+BUY_ROW = re.compile(r"^\s*\d+\s+(?:신규|재)공급\s+\S+구\s+.*\s(\d{1,3}(?:\.\d{1,3})?)\s+"
+                     + r"\s+".join([r"(\d{1,3}(?:,\d{3})+)"] * 8) + r"\s*$")
+
+
+BUY_CAND = re.compile(r"^\s*\d+\s+(?:신규|재)공급\s", re.M)
+
+
+def _buy_list_rows(text: str) -> tuple[list[dict], bool]:
+    """SH 청년 매입임대 주택목록(2026-2차 315686): 한 줄 = 한 호(700호) '연번 구분 자치구 호 주택명 주소 주택형 구조 성별 전용면적 |
+    1순위(시세 30%) 청년 보증금·임대료, 대학생·취업준비생 보증금·임대료 | 2~3순위(시세 50%) 같은 네 칸'(원).
+    호마다 금액이 달라 카드 한 장에 다 못 싣는다 → 전용면적 10㎡ 단위(20㎡대·30㎡대…)로 묶어 한 행:
+    면적은 그 묶음의 가장 작은 값(30㎡ 기준 판정용), 가격은 청년 칸만 순위별로 보증금·임대료 최저~최고(만원).
+    2~3순위 보증금 ÷ 1순위 보증금 이 머리글의 시세 비율(50/30)과 2% 안에서 맞을 때만 한 호로 본다(다른 표 줄을 잘못 읽지 않게)."""
+    h = BUY_HEAD.search(text or "")
+    if not h:
+        return [], False
+    r1, a, b, r2 = int(h.group(1)), h.group(2), h.group(3), int(h.group(4))
+    groups: dict[int, dict] = {}
+    for ln in (text or "").split("\n"):
+        m = BUY_ROW.match(ln)
+        if not m:
+            continue
+        area = float(m.group(1))
+        d1, w1, _, _, d2, w2, _, _ = (int(m.group(k).replace(",", "")) for k in range(2, 10))
+        if not (1_000_000 <= d1 <= 1_500_000_000 and 10_000 <= w1 <= 3_000_000 and 10_000 <= w2 <= 3_000_000 and 10 <= area <= 200):
+            continue
+        if abs(d2 / d1 - r2 / r1) > 0.02 * r2 / r1:
+            continue
+        g = groups.setdefault(int(area // 10) * 10, {"areas": [], "d1": [], "w1": [], "d2": [], "w2": []})
+        for k, v in (("areas", m.group(1)), ("d1", d1), ("w1", w1), ("d2", d2), ("w2", w2)):
+            g[k].append(v)
+
+    def rng(xs):
+        lo, hi = round(min(xs) / 10_000, 1), round(max(xs) / 10_000, 1)   # 원→만원(소수 한 자리)
+        return lo if lo == hi else f"{_man(lo)}~{_man(hi)}"
+    out, got = [], 0
+    for k in sorted(groups):
+        g = groups[k]
+        got += len(g["d1"])
+        out.append({"kind": "", "label": f"{k}㎡대 {len(g['d1'])}호", "area": min(g["areas"], key=float),
+                    "prices": [{"ratio": f"1순위 시세 {r1}%", "deposit": rng(g["d1"]), "rent": rng(g["w1"])},
+                               {"ratio": f"{a}~{b}순위 시세 {r2}%", "deposit": rng(g["d2"]), "rent": rng(g["w2"])}]})
+    return out, got == len(BUY_CAND.findall(text))      # 못 읽은 호 줄이 있으면 '일부 표를 읽지 못함'(범위가 좁게 나올 수 있음)
+
+
+def buy_list_rows_from_files(files: list[dict], pages: int = 80) -> tuple[list[dict], bool]:
+    """read() 는 PDF 앞 20쪽만 읽는다. 주택목록이 더 길 수 있어 머리글이 있는 PDF 는 전체 쪽으로 다시 읽는다.
+    → (행, 모든 호 줄을 읽었는지). 없으면 ([], False)."""
+    for f in files or []:
+        if f.get("kind") != "pdf" or not f.get("data"):
+            continue
+        try:
+            t, _ = pdf_text(f["data"], pages=pages)
+        except Exception:
+            continue
+        rows, whole = _buy_list_rows(t)
+        if rows:
+            try:
+                import pypdfium2 as pdfium
+                whole = whole and len(pdfium.PdfDocument(f["data"])) <= pages    # 뒤쪽을 못 읽었으면 일부만
+            except Exception:
+                pass
+            return rows, whole
+    return [], False
+
+
 def _hcol(head: list[str], pat: str, start: int = 0) -> int | None:
     return next((k for k in range(start, len(head)) if re.search(pat, head[k])), None)
 
@@ -1273,6 +1341,11 @@ def fill(n: dict, res: dict) -> dict:
             if rows:
                 m["types"], m["types_complete"] = rows, True
                 how.append("임대조건: 공고문 글자 줄")
+        if not m.get("types") and BUY_HEAD.search(res["text"] or ""):
+            rows, whole = buy_list_rows_from_files(res["files"])   # SH 청년 매입임대 주택목록(호마다 금액) — 면적 10㎡ 단위로 묶음
+            if rows:
+                m["types"], m["types_complete"] = rows, whole
+                how.append("임대조건: 주택목록(면적대별 최저~최고)")
         if not m.get("types") and re.search(r"임대보증금\s*\(\s*천\s*원\s*\)", res["text"] or ""):
             for f in res["files"]:                  # SH 행복주택 공급표(보증금 천원·머리글 3줄) — PDF 표 칸으로 읽는다
                 if f.get("kind") == "pdf" and f.get("data"):
