@@ -317,7 +317,7 @@
       "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
       "raw_title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
       "kicker": "LH 매입임대",
-      "addr": "서울특별시 은평구",
+      "addr": "서울특별시 서대문구",
       "deadline": "2027-01-13",
       "days_left": 12,
       "dday": "D-12",
@@ -855,14 +855,17 @@
     "21714",
     "21693",
     "21692",
-    "19834",
-    "19833",
-    "19832",
-    "19631",
+    "21739",
+    "21729",
+    "21728",
     "21722",
     "21709",
     "21700",
     "21629",
+    "19834",
+    "19833",
+    "19832",
+    "19631",
     "21681",
     "21605",
     "21604",
@@ -990,6 +993,7 @@
     "어바니엘한강공실세대모집공고접수기간11201122"
   ],
   "myhome_alerted": [
+    "경기군포안산시26년3차기숙사형청년주택예비입주자모집공고",
     "서울지역본부집주인임대주택예비입주자모집공고건설개량형",
     "서울지역본부집주인임대주택예비입주자모집공고매입형",
     "의왕초평A4블록통합공공임대주택최초입주자모집공고",
@@ -1010,6 +1014,44 @@
     "2026년서울특별시영구임대주택예비입주자모집"
   ],
   "myhome_queue": [
+    {
+      "key": "myhome:21739|new|2027-01-01",
+      "kind": "new",
+      "queued": "2027-01-01",
+      "n": {
+        "board_id": "myhome:21739",
+        "source": "myhome",
+        "title": "마이홈 — [경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+        "name": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+        "raw_title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+        "kicker": "LH 매입임대",
+        "addr": "경기도 군포시",
+        "deadline": "2027-01-13",
+        "days_left": 12,
+        "dday": "D-12",
+        "urgent": false,
+        "is_recruit": true,
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739",
+        "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739",
+        "site": "",
+        "pdf": null
+      }
+    },
     {
       "key": "myhome:19834|urgent|2026-12-31",
       "kind": "urgent",
@@ -2090,7 +2132,8 @@
       "6960:preview",
       "6961:preview",
       "6962:preview",
-      "6963:preview"
+      "6963:preview",
+      "myhome:21739"
     ]
   },
   "page_items": {
@@ -4326,6 +4369,190 @@
       "light": false,
       "updated": "2027-01-01T08:57",
       "seen": "2027-01-01"
+    },
+    "6958": {
+      "key": "6958",
+      "slug": "soco-6958",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "강변역 강변 스카이타워 추",
+      "start": "2027-01-05T10:00",
+      "start_t": true,
+      "end": "2027-01-07T23:00",
+      "end_t": true,
+      "supply": "8세대",
+      "supply_full": "총 174세대 중 금회 추가모집 공공지원민간임대 8세대 (일반공급 8세대)",
+      "deposit": "",
+      "rent": "",
+      "types": [],
+      "missing": [],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/5(화) 10:00"
+        ],
+        [
+          "신청 마감",
+          "1/7(목) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/11(월) 15:00"
+        ],
+        [
+          "서류사본제출(이메일)",
+          "‘27 . 1/12(화) ~ 1/15(금)"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "1/18(월) ~ 1/25(월) 10:00 ~ 17:00"
+        ]
+      ],
+      "gate": [],
+      "check": "pending",
+      "flags": [],
+      "note": "모집공고",
+      "addr": "서울특별시 광진구 강변역로 10",
+      "station": "2호선 강변역 4번, 구의역 3번 출구",
+      "apply_url": "https://www.gangbyeonskytower.co.kr",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6958&menuNo=400008",
+      "file": null,
+      "light": true,
+      "updated": "2027-01-01T12:16",
+      "seen": "2027-01-01",
+      "tried": "2027-01-01"
+    },
+    "6956": {
+      "key": "6956",
+      "slug": "soco-6956",
+      "src": "soco",
+      "src_label": "청년안심주택",
+      "name": "상봉역 세이지움 상봉",
+      "start": "2027-01-04T00:00",
+      "start_t": true,
+      "end": "2027-01-07T23:00",
+      "end_t": true,
+      "supply": "예비자 모집",
+      "supply_full": "총 782세대 중 금회 추가모집 공공지원민간임대 예비자 모집",
+      "deposit": "",
+      "rent": "",
+      "types": [],
+      "missing": [],
+      "elig": [
+        [
+          "대상",
+          "19~39세 · 무주택(세대원 전부)"
+        ],
+        [
+          "차량",
+          "4,542만 원 이하"
+        ],
+        [
+          "공급",
+          "일반"
+        ]
+      ],
+      "timeline": [
+        [
+          "신청 시작",
+          "1/4(월) 00:00"
+        ],
+        [
+          "신청 마감",
+          "1/7(목) 23:00"
+        ],
+        [
+          "모집공고",
+          "12/31(목)"
+        ],
+        [
+          "서류심사 대상자 발표",
+          "1/11(월) 17:00"
+        ],
+        [
+          "서류사본제출(이메일)",
+          "추후 개별 연락"
+        ],
+        [
+          "계약체결 및 원본서류제출",
+          "추후 개별 연락"
+        ]
+      ],
+      "gate": [],
+      "check": "pending",
+      "flags": [],
+      "note": "추가모집",
+      "addr": "서울특별시 중랑구 상봉동 503",
+      "station": "7호선 상봉역 4번 출구",
+      "apply_url": "https://naver.me/5t7wEJua",
+      "notice_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6956&menuNo=400008",
+      "file": null,
+      "light": true,
+      "updated": "2027-01-01T12:16",
+      "seen": "2027-01-01",
+      "tried": "2027-01-01"
+    },
+    "myhome:21739": {
+      "key": "myhome:21739",
+      "slug": "myhome-21739",
+      "src": "myhome",
+      "src_label": "마이홈·LH",
+      "name": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+      "start": "",
+      "start_t": false,
+      "end": "2027-01-13T00:00",
+      "end_t": false,
+      "supply": "",
+      "supply_full": "",
+      "deposit": "",
+      "rent": "",
+      "types": [
+        {
+          "type": "다가구주택",
+          "area": "공고문 확인",
+          "kind": "매입임대",
+          "extra": [],
+          "prices": [
+            [
+              "",
+              "공고문 확인",
+              "공고문 확인"
+            ]
+          ]
+        }
+      ],
+      "missing": [
+        "전용면적"
+      ],
+      "elig": [],
+      "timeline": [
+        [
+          "신청 마감",
+          "1/13(수)"
+        ],
+        [
+          "발표·계약",
+          "공고문 확인"
+        ]
+      ],
+      "gate": [],
+      "check": "mac",
+      "flags": [],
+      "note": "예비임차인",
+      "addr": "경기도 군포시",
+      "station": "",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739",
+      "notice_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739",
+      "file": null,
+      "light": true,
+      "updated": "2027-01-01T12:16",
+      "seen": "2027-01-01",
+      "tried": "2027-01-01"
     }
   }
 }
