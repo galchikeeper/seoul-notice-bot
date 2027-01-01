@@ -1175,19 +1175,36 @@ def lh_rule_rows_from_text(text: str) -> tuple[list[dict], str]:
 def _man_rows(lines: list[str]) -> list[dict]:
     """'단위 : 만 원' 표가 칸마다 줄로 풀린 경우(청년안심주택 6806): '9,700 53' 처럼 숫자 2개만 있는 줄 = 보증금·월세.
     전용면적·타입은 위로 6줄 안의 '36.12㎡'·'(40A)'."""
-    out = []
+    out, seen = [], set()
     for i, ln in enumerate(lines):
         m = re.fullmatch(r"\s*(\d{1,3}(?:,\d{3})|\d{3,6})\s+(\d{1,3}(?:\.\d+)?)\s*", ln)
+        lab = None
         if not m:
-            continue
-        dep, rent = float(m.group(1).replace(",", "")), float(m.group(2))
-        if not (100 <= dep <= 100_000 and 1 <= rent <= 500 and rent < dep):
-            continue
+            # 화곡역 포르투나블루(soco 6955): '청년 일반 (일반B타입) 1 9,830 38.5' — 공급유형·타입 글자 + 호수 + 보증금 + 임대료 한 줄.
+            # 전세형 특별공급은 임대료가 0 으로 적혀 있다(공고문 그대로 0). 글자 칸에는 숫자가 없을 때만(다른 표 줄 오인 방지).
+            m = re.fullmatch(r"\s*([^\d\n]*[가-힣][^\d\n]*?)\s+\d{1,3}\s+(\d{1,3}(?:,\d{3})|\d{3,6})\s+(\d{1,3}(?:\.\d+)?)\s*", ln)
+            if not m:
+                continue
+            lab = re.sub(r"\s*\(\s*", "(", re.sub(r"\s+", " ", m.group(1).strip()))
+            dep, rent = float(m.group(2).replace(",", "")), float(m.group(3))
+            if not (100 <= dep <= 100_000 and 0 <= rent <= 500 and rent < dep):
+                continue
+        else:
+            dep, rent = float(m.group(1).replace(",", "")), float(m.group(2))
+            if not (100 <= dep <= 100_000 and 1 <= rent <= 500 and rent < dep):
+                continue
         near = "\n".join(lines[max(0, i - 6):i])
         area = re.findall(r"(\d{2,3}\.\d{1,2})\s*(?:㎡|m2|m²)", near)
         label = re.findall(r"\(([0-9]{2,3}[A-Z]{0,2})\)", near)
-        out.append({"kind": "", "label": label[-1] if label else "", "area": area[-1] if area else "",
-                    "prices": [{"ratio": "-", "deposit": dep, "rent": rent}]})
+        if lab is not None:
+            label = [lab]
+        row = {"kind": "", "label": label[-1] if label else "", "area": area[-1] if area else "",
+               "prices": [{"ratio": "-", "deposit": dep, "rent": rent}]}
+        key = (row["label"], row["area"], dep, rent)
+        if lab is not None and key in seen:       # 같은 타입·금액의 호실(305·507·805호)은 한 행
+            continue
+        seen.add(key)
+        out.append(row)
     return out
 
 
