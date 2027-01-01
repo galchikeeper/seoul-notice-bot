@@ -1328,6 +1328,41 @@ def image_rent_rows_from_pdf(data: bytes, pages: int = 20, max_pages: int = 3) -
     return []
 
 
+HOUSE_TYPE = re.compile(r"(\d)\s*형\s*\(\s*전용\s*면적\s*(\d{2,3})\s*㎡\s*(이하|초과|미만)\s*\)")
+
+
+def _owner_rows(m: dict, res: dict, ts: list, how: list) -> None:
+    """마이홈 집주인 임대주택(21714·21715): API 행은 금액 없는 자리표시(다가구주택, 보증금·월세 None)이고
+    공고문에 가구원수 기준·시세 비율 문장이 없다. ① 공고문 PDF 임대조건 표(호마다 전용·보증금·월임대료)가 있으면 그 표,
+    ② 표 없이 '세부 임대조건은 첨부 주택내역 참조'면(마이홈에는 그 첨부가 없음) 주택유형별 면적 기준 행('주택별 상이')."""
+    from pdfparse import parse_pdf_bytes
+    kind = next((t.get("kind") for t in ts if t.get("kind")), "")
+    for f in res["files"]:
+        if f.get("kind") == "pdf" and f.get("data"):
+            try:
+                rows, why = parse_pdf_bytes(f["data"])
+            except Exception:
+                rows, why = [], "오류"
+            if rows and all(isinstance(p.get("deposit"), (int, float)) for r in rows for p in r.get("prices") or []):
+                m["types"], m["types_complete"] = rows, not why
+                how.append("임대조건: PDF 표(마이홈 API 금액 없음)")
+                return
+    text = res.get("text") or ""
+    if not re.search(r"주택\s*내역", text):
+        return
+    seen, rows = set(), []
+    for typ, area, op in HOUSE_TYPE.findall(text):
+        if typ in seen:
+            continue
+        seen.add(typ)
+        rows.append({"kind": kind, "label": f"{typ}형", "area": f"{area}㎡ {op}",
+                     "prices": [{"ratio": "기준", "deposit": "주택별 상이", "rent": "주택별 상이"}]})
+    if rows:
+        m["types"], m["types_complete"] = rows, True
+        m["area_rule"] = " · ".join(f"{r['label']} {r['area']}" for r in rows)
+        how.append("임대조건: 주택유형별 면적 기준(집별 금액은 첨부 주택내역)")
+
+
 def fill(n: dict, res: dict) -> dict:
     """읽은 결과로 빈 칸만 채운 사본. 이미 값이 있는 칸(출처가 준 값)은 건드리지 않는다."""
     import eligibility as ELIG
@@ -1431,6 +1466,8 @@ def fill(n: dict, res: dict) -> dict:
                     if rule:
                         m["area_rule"] = rule
                     how.append("임대조건: 전세임대 지원 기준(집이 정해지지 않아 금액 표 없음)")
+                else:
+                    _owner_rows(m, res, ts, how)
     if not m.get("elig"):
         try:
             m["elig"] = ELIG.summarize(res["text"]) if res["text"] else []

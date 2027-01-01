@@ -4160,6 +4160,98 @@
         ],
         "text_method": "PDF 글자"
       }
+    },
+    {
+      "id": "myhome-21714",
+      "why": "마이홈 집주인 임대주택(매입형) 예비입주자(2027-01-01 맥 관문 실패) — API 행은 금액 없는 자리표시인데 공고문에 가구원수 기준·시세 비율 문장이 없어 PDF 임대조건 표(2형 24.06㎡ 16,708,000원·월 334,250원)를 안 읽고 '확인 실패'로 남음",
+      "source": "myhome",
+      "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21714",
+      "files": [
+        "myhome-21714.pdf"
+      ],
+      "n_extra": {
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "deadline": "2027-01-13"
+      },
+      "expect": {
+        "rows": [
+          [
+            "",
+            "24.06",
+            1670.8,
+            33.42
+          ]
+        ],
+        "elig_keys": [
+          "주택"
+        ],
+        "gate_ok": true,
+        "text_method": "PDF 글자"
+      }
+    },
+    {
+      "id": "myhome-21715",
+      "why": "마이홈 집주인 임대주택(건설개량형) 예비입주자(2027-01-01 맥 관문 실패) — 공고문은 '세부 임대조건은 첨부 주택내역 참조'이고 마이홈에는 그 첨부가 없음 → 주택유형별 면적 기준 행(1형 20㎡ 이하·2형 20㎡ 초과, 금액 주택별 상이)",
+      "source": "myhome",
+      "title": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(건설개량형)",
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21715",
+      "files": [
+        "myhome-21715.pdf"
+      ],
+      "n_extra": {
+        "types": [
+          {
+            "kind": "매입임대",
+            "label": "다가구주택",
+            "area": "",
+            "prices": [
+              {
+                "ratio": "기준",
+                "deposit": null,
+                "rent": null
+              }
+            ]
+          }
+        ],
+        "types_complete": true,
+        "deadline": "2027-01-13"
+      },
+      "expect": {
+        "rows": [
+          [
+            "1형",
+            "20㎡ 이하",
+            "주택별 상이",
+            "주택별 상이"
+          ],
+          [
+            "2형",
+            "20㎡ 초과",
+            "주택별 상이",
+            "주택별 상이"
+          ]
+        ],
+        "elig_keys": [
+          "주택"
+        ],
+        "gate_ok": true,
+        "text_method": "PDF 글자"
+      }
     }
   ],
   "live": [
