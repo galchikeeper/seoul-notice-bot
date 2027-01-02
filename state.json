@@ -410,6 +410,39 @@
       "pdf": null
     },
     {
+      "board_id": "myhome:21739",
+      "source": "myhome",
+      "title": "마이홈 — [경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+      "name": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+      "raw_title": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+      "kicker": "LH 매입임대",
+      "addr": "경기도 군포시",
+      "deadline": "2027-01-13",
+      "days_left": 11,
+      "dday": "D-11",
+      "urgent": false,
+      "is_recruit": true,
+      "types": [
+        {
+          "kind": "매입임대",
+          "label": "다가구주택",
+          "area": "",
+          "prices": [
+            {
+              "ratio": "기준",
+              "deposit": null,
+              "rent": null
+            }
+          ]
+        }
+      ],
+      "types_complete": true,
+      "url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739",
+      "apply_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21739",
+      "site": "",
+      "pdf": null
+    },
+    {
       "board_id": "myhome:21709",
       "source": "myhome",
       "title": "마이홈 — 군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
@@ -3892,7 +3925,7 @@
       "file": null,
       "light": true,
       "updated": "2027-01-01T12:16",
-      "seen": "2027-01-01",
+      "seen": "2027-01-02",
       "tried": "2027-01-01"
     }
   }
